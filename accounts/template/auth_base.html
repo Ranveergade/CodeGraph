@@ -1,0 +1,102 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}CodeGraph{% endblock %}</title>
+    <link rel="icon" type="image/svg+xml" href="{% static 'analyzer/favicon.svg' %}">
+    <link rel="stylesheet" href="{% static 'analyzer/css/tokens.css' %}">
+    <link rel="stylesheet" href="{% static 'analyzer/css/components.css' %}">
+    <link rel="stylesheet" href="{% static 'analyzer/css/auth.css' %}">
+</head>
+<body class="auth-body">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <main class="auth-shell" id="main-content">
+        <section class="auth-showcase" aria-labelledby="auth-showcase-heading">
+            <a href="{% url 'landing' %}" class="auth-brand" aria-label="CodeGraph home">
+                <span class="app-brand-mark" aria-hidden="true">&lt;/&gt;</span>
+                <span>CodeGraph</span>
+            </a>
+
+            <div class="auth-showcase-copy">
+                <p class="auth-kicker">Static Python analysis</p>
+                <p class="auth-showcase-title" id="auth-showcase-heading">Read your codebase as a graph.</p>
+                <p class="auth-showcase-lead">
+                    Explore repositories, understand relationships and see how the pieces
+                    of a Python project fit together — without executing any of it.
+                </p>
+                <ul class="auth-features" aria-label="What CodeGraph maps">
+                    <li>
+                        <span class="auth-feature-num" aria-hidden="true">01</span>
+                        <span class="auth-feature-copy">
+                            <strong>Repository to graph</strong>
+                            <span>Files, classes, functions, views and routes in one map.</span>
+                        </span>
+                    </li>
+                    <li>
+                        <span class="auth-feature-num" aria-hidden="true">02</span>
+                        <span class="auth-feature-copy">
+                            <strong>Relationships made visible</strong>
+                            <span>Imports, calls, inheritance, model relations and URL routing.</span>
+                        </span>
+                    </li>
+                    <li>
+                        <span class="auth-feature-num" aria-hidden="true">03</span>
+                        <span class="auth-feature-copy">
+                            <strong>Signals worth reviewing</strong>
+                            <span>Dead-code candidates and circular imports at file level.</span>
+                        </span>
+                    </li>
+                </ul>
+            </div>
+
+            <p class="auth-showcase-foot">
+                Python only &middot; AST-based &middot; Repository code is never executed
+            </p>
+        </section>
+
+        <section class="auth-panel" aria-label="Account access">
+            <div class="auth-panel-inner">
+                <div class="auth-panel-top">
+                    <a href="{% url 'landing' %}" class="auth-back">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M15 6l-6 6 6 6"/>
+                        </svg>
+                        Back to home
+                    </a>
+                    <span class="auth-panel-tag">Workspace access</span>
+                </div>
+
+                <div class="auth-card">
+                    {% if messages %}
+                    <div class="app-messages auth-messages" aria-live="polite">
+                        {% for message in messages %}
+                        {% with tag=message.tags|default:'info' %}
+                        <div class="app-message app-message-{{ tag }}"
+                             role="{% if tag == 'error' %}alert{% else %}status{% endif %}">
+                            <span class="app-message-label">
+                                {% if tag == 'error' %}Error{% elif tag == 'success' %}Success{% elif tag == 'warning' %}Warning{% else %}Notice{% endif %}
+                            </span>
+                            <span class="app-message-text">{{ message }}</span>
+                        </div>
+                        {% endwith %}
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+
+                    {% block auth_content %}{% endblock %}
+                </div>
+
+                <p class="auth-footnote">
+                    CodeGraph reads Python source with Python's <code>ast</code> module and
+                    stores the resulting graph for your account.
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <script src="{% static 'analyzer/js/auth.js' %}" defer></script>
+</body>
+</html>

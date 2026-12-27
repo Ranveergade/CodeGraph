@@ -59,7 +59,7 @@ def _format_upload_limit(num_bytes):
 def analyze(request):
 
     if request.method != 'POST':
-        return redirect('analyzer:index')
+        return redirect('analyzer:analysis')
 
     source = request.POST.get('source')
     tmp_dir = None
@@ -81,14 +81,14 @@ def analyze(request):
                     request,
                     'Please choose a .zip file to upload.'
                 )
-                return redirect('analyzer:index')
+                return redirect('analyzer:analysis')
 
             if not uploaded.name.lower().endswith('.zip'):
                 messages.error(
                     request,
                     'Only .zip files are supported.'
                 )
-                return redirect('analyzer:index')
+                return redirect('analyzer:analysis')
 
             max_upload_bytes = int(settings.UPLOAD_MAX_ARCHIVE_BYTES)
             uploaded_size = getattr(uploaded, 'size', 0) or 0
@@ -98,7 +98,7 @@ def analyze(request):
                     'That zip file is too large to upload. The maximum size is '
                     f'{_format_upload_limit(max_upload_bytes)}.'
                 )
-                return redirect('analyzer:index')
+                return redirect('analyzer:analysis')
 
             tmp_dir = tempfile.mkdtemp(
                 prefix='codegraph_'
@@ -134,13 +134,13 @@ def analyze(request):
                     'No .py files were found in that project — '
                     'check the zip contains your source code, not just assets.'
                 )
-                return redirect('analyzer:index')
+                return redirect('analyzer:analysis')
             except GitHubImportError as exc:
                 messages.error(
                     request,
                     exc.user_message
                 )
-                return redirect('analyzer:index')
+                return redirect('analyzer:analysis')
 
             root_path = find_effective_root(
                 extraction.extract_dir
@@ -156,7 +156,7 @@ def analyze(request):
                 'Unknown analysis source.'
             )
 
-            return redirect('analyzer:index')
+            return redirect('analyzer:analysis')
 
         has_py_files = any(
             f.endswith('.py')
@@ -172,7 +172,7 @@ def analyze(request):
                 'check the zip contains your source code, not just assets.'
             )
 
-            return redirect('analyzer:index')
+            return redirect('analyzer:analysis')
 
         try:
 
@@ -185,7 +185,7 @@ def analyze(request):
                 request,
                 'Something went wrong while analyzing that project. Try again.'
             )
-            return redirect('analyzer:index')
+            return redirect('analyzer:analysis')
 
         stats = result['stats']
 
@@ -219,7 +219,7 @@ def analyze(request):
 def github_import(request):
 
     if request.method != 'POST':
-        return redirect('analyzer:index')
+        return redirect('analyzer:analysis')
 
     repo_url = request.POST.get('github_url', '')
 
@@ -247,7 +247,7 @@ def github_import(request):
             request,
             exc.user_message
         )
-        return redirect('analyzer:index')
+        return redirect('analyzer:analysis')
 
     except Exception:
 
@@ -259,7 +259,7 @@ def github_import(request):
             'Something went wrong while importing that GitHub repository. '
             'Try again.'
         )
-        return redirect('analyzer:index')
+        return redirect('analyzer:analysis')
 
     return redirect(
         'analyzer:graph_detail',
@@ -284,6 +284,19 @@ def graph_detail(request, pk):
 
 
 @login_required
+def analysis(request):
+    max_upload_bytes = int(settings.UPLOAD_MAX_ARCHIVE_BYTES)
+    return render(
+        request,
+        'analyzer/analysis.html',
+        {
+            'max_upload_bytes': max_upload_bytes,
+            'upload_limit_label': _format_upload_limit(max_upload_bytes),
+        }
+    )
+
+
+@login_required
 def history(request):
 
     scans = Scan.objects.filter(
@@ -292,7 +305,7 @@ def history(request):
 
     return render(
         request,
-        'analyzer/index.html',
+        'analyzer/history.html',
         {
             'recent_scans': scans,
             'show_all': True
@@ -316,5 +329,7 @@ def delete_scan(request, pk):
             request,
             'Scan deleted.'
         )
+        if request.POST.get('next') == 'history':
+            return redirect('analyzer:history')
 
     return redirect('analyzer:index')

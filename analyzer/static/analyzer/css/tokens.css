@@ -116,4 +116,15 @@
     --cg-node-view: #35A875;
     --cg-node-function: #E8B94F;
     --cg-node-url: #FF6B35;
+
+    /* Extended graph category aliases (v2 palette) */
+    --cg-node-method: #1D6B4A;
+    --cg-node-test: #999994;
+    --cg-edge-import: #4C8DFF;
+    --cg-edge-call: #666661;
+    --cg-edge-inherit: #9270F5;
+    --cg-edge-relation: #5B3DB5;
+    --cg-edge-url: #35A875;
+    --cg-edge-contains: #999994;
+    --cg-focus-ring: 0 0 0 3px rgba(255, 107, 53, 0.2);
 }

@@ -1,92 +1,156 @@
 {% extends 'analyzer/app_base.html' %}
 {% load static %}
-{% block title %}CodeGraph — Codebase Knowledge Graph{% endblock %}
+{% block title %}Home — CodeGraph{% endblock %}
 
 {% block content %}
-<section class="hero">
-    <h1>See your codebase before you read a single file.</h1>
-    <p class="hero-sub">
-        Point CodeGraph at any Django / Python project and get an interactive
-        architecture graph &mdash; URL flow, model relationships, function call graph,
-        dead code, and circular dependencies &mdash; generated automatically.
-    </p>
-</section>
+<div class="home-page" data-home-page>
+    <header class="home-hero">
+        <div>
+            <p class="eyebrow">Workspace overview</p>
+            <h1>Welcome back, {{ request.user.username }}.</h1>
+            <p>
+                Track the Python repositories you have mapped and jump straight back into
+                their architecture graphs. Every number below comes from your saved scans.
+            </p>
+        </div>
+        <div class="home-actions">
+            <a href="{% url 'analyzer:analysis' %}" class="btn btn-primary">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 5v14M5 12h14"/>
+                </svg>
+                Analyse a repository
+            </a>
+            <a href="{% url 'analyzer:history' %}" class="btn btn-secondary">
+                View history
+            </a>
+        </div>
+    </header>
 
-<section class="analyze-grid" id="analysis">
-    <div class="card analyze-card">
-        <h2>1. Try the sample project</h2>
-        <p>A small Django app (models, views, urls, utils) with an intentional
-           dead function and a circular import, so you can see every feature
-           of the graph in one click.</p>
-        <form method="post" action="{% url 'analyzer:analyze' %}">
-            {% csrf_token %}
-            <input type="hidden" name="source" value="sample">
-            <button type="submit" class="btn btn-primary">Analyze sample project</button>
-        </form>
-    </div>
+    <section class="stat-grid" aria-label="Workspace totals">
+        <article class="stat-card">
+            <span class="stat-label">Total scans</span>
+            <strong class="stat-value">{{ stats.total_projects }}</strong>
+            <span class="stat-note">Saved in your workspace</span>
+        </article>
+        <article class="stat-card">
+            <span class="stat-label">Files analysed</span>
+            <strong class="stat-value">{{ stats.total_files }}</strong>
+            <span class="stat-note">Python files parsed with ast</span>
+        </article>
+        <article class="stat-card">
+            <span class="stat-label">Graph nodes</span>
+            <strong class="stat-value">{{ stats.total_nodes }}</strong>
+            <span class="stat-note">Across all saved scans</span>
+        </article>
+        <article class="stat-card">
+            <span class="stat-label">Dead-code candidates</span>
+            <strong class="stat-value">{{ stats.total_dead_code }}</strong>
+            <span class="stat-note">Signals worth reviewing</span>
+        </article>
+        <article class="stat-card">
+            <span class="stat-label">Circular imports</span>
+            <strong class="stat-value">{{ stats.total_cycles }}</strong>
+            <span class="stat-note">File-level cycles found</span>
+        </article>
+    </section>
 
-    <div class="card analyze-card">
-        <h2>2. Upload your own project</h2>
-        <p>Zip your Django project's source (skip venv / node_modules) and
-           upload it. Everything is parsed in-memory with Python's <code>ast</code>
-           module &mdash; nothing is executed.</p>
-        <form method="post" action="{% url 'analyzer:analyze' %}" enctype="multipart/form-data">
-            {% csrf_token %}
-            <input type="hidden" name="source" value="upload">
-            <input type="file" name="project_zip" accept=".zip" required>
-            <button type="submit" class="btn btn-secondary">Upload &amp; analyze</button>
-        </form>
-    </div>
-
-    <div class="card analyze-card">
-        <h2>3. Import from GitHub</h2>
-        <p>Paste the URL of a public GitHub repository. CodeGraph downloads
-           the source and parses its Python files with <code>ast</code>
-           &mdash; nothing is executed.</p>
-        <p class="card-hint">Public repositories only. Add
-           <code>/tree/&lt;branch&gt;</code> to analyze a specific branch.</p>
-        <form method="post" action="{% url 'analyzer:github_import' %}"
-              id="github-import-form" class="github-import-form"
-              data-github-import-form data-loading-text="Importing from GitHub...">
-            {% csrf_token %}
-            <label for="github-url-input" class="sr-only">Public GitHub repository URL</label>
-            <input type="url" id="github-url-input" name="github_url"
-                   class="github-url-input"
-                   placeholder="https://github.com/owner/repository"
-                   autocomplete="url" maxlength="2048" required>
-            <button type="submit" class="btn btn-primary"
-                    data-github-import-submit>Import from GitHub</button>
-            <p class="import-status" data-github-import-status
-               role="status" aria-live="polite"></p>
-        </form>
-    </div>
-</section>
-
-<section class="history-section">
-    <h2>{% if show_all %}All scans{% else %}Recent scans{% endif %}</h2>
-    {% if recent_scans %}
-    <div class="scan-list">
-        {% for scan in recent_scans %}
-        <a href="{% url 'analyzer:graph_detail' scan.pk %}" class="scan-row">
-            <div class="scan-row-main">
-                <span class="scan-name">{{ scan.name }}</span>
-                <span class="scan-meta">{{ scan.source_label }} &middot; {{ scan.created_at|date:"M d, H:i" }}</span>
+    <div class="home-grid">
+        <section class="home-panel" aria-labelledby="recent-scans-heading">
+            <div class="home-panel-head">
+                <div>
+                    <p class="eyebrow">Activity</p>
+                    <h2 id="recent-scans-heading">Recent scans</h2>
+                </div>
+                {% if recent_scans %}
+                <a href="{% url 'analyzer:history' %}" class="text-link">View all history</a>
+                {% endif %}
             </div>
-            <div class="scan-row-stats">
-                <span title="files">{{ scan.total_files }} files</span>
-                <span title="nodes">{{ scan.total_nodes }} nodes</span>
-                <span class="{% if scan.dead_code_count %}stat-warn{% endif %}" title="dead code">{{ scan.dead_code_count }} dead</span>
-                <span class="{% if scan.cycle_count %}stat-danger{% endif %}" title="cycles">{{ scan.cycle_count }} cycles</span>
-            </div>
-        </a>
-        {% endfor %}
-    </div>
-    {% else %}
-    <p class="empty-state">No scans yet &mdash; run the sample project above to get started.</p>
-    {% endif %}
-</section>
-{% endblock %}
 
-{% block extra_scripts %}
-<script src="{% static 'analyzer/js/import.js' %}" defer></script>
+            {% if recent_scans %}
+            <div class="scan-list">
+                {% for scan in recent_scans %}
+                <a href="{% url 'analyzer:graph_detail' scan.pk %}" class="scan-row">
+                    <div class="scan-row-main">
+                        <span class="scan-name">{{ scan.name }}</span>
+                        <span class="scan-meta">{{ scan.source_label }} &middot; {{ scan.created_at|date:"M d, Y H:i" }}</span>
+                    </div>
+                    <div class="scan-row-stats">
+                        <span title="files">{{ scan.total_files }} files</span>
+                        <span title="nodes">{{ scan.total_nodes }} nodes</span>
+                        <span class="{% if scan.dead_code_count %}stat-warn{% endif %}" title="dead-code candidates">{{ scan.dead_code_count }} dead</span>
+                        <span class="{% if scan.cycle_count %}stat-danger{% endif %}" title="circular imports">{{ scan.cycle_count }} cycles</span>
+                    </div>
+                </a>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="empty-state-card">
+                <span class="empty-state-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M4 7.5A2.5 2.5 0 0 1 6.5 5h3l2 2h6A2.5 2.5 0 0 1 20 9.5v7A2.5 2.5 0 0 1 17.5 19h-11A2.5 2.5 0 0 1 4 16.5z"/>
+                        <path d="M8 12h8M8 15h5"/>
+                    </svg>
+                </span>
+                <h3>No scans yet</h3>
+                <p>
+                    Import a public GitHub repository or upload a ZIP of a Python project.
+                    Your completed scans will appear here.
+                </p>
+                <a href="{% url 'analyzer:analysis' %}" class="btn btn-primary btn-small">Start an analysis</a>
+            </div>
+            {% endif %}
+        </section>
+
+        <aside class="home-panel" aria-labelledby="quick-links-heading">
+            <div class="home-panel-head">
+                <div>
+                    <p class="eyebrow">Navigate</p>
+                    <h2 id="quick-links-heading">Quick links</h2>
+                </div>
+            </div>
+            <div class="home-quick-links">
+                <a href="{% url 'analyzer:analysis' %}" class="home-quick-link">
+                    <span class="home-quick-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 5v14M5 12h14"/>
+                        </svg>
+                    </span>
+                    <span>
+                        <strong>New analysis</strong>
+                        <span>Import from GitHub or upload a ZIP archive.</span>
+                    </span>
+                </a>
+                <a href="{% url 'analyzer:history' %}" class="home-quick-link">
+                    <span class="home-quick-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M4 12a8 8 0 1 0 2.3-5.6L4 8.5"/>
+                            <path d="M4 4.5v4h4"/>
+                            <path d="M12 8v4l3 2"/>
+                        </svg>
+                    </span>
+                    <span>
+                        <strong>Scan history</strong>
+                        <span>Search, reopen or remove previous analyses.</span>
+                    </span>
+                </a>
+                {% if recent_scans %}
+                <a href="{% url 'analyzer:graph_detail' recent_scans.0.pk %}" class="home-quick-link">
+                    <span class="home-quick-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24">
+                            <circle cx="6" cy="12" r="2.2"/>
+                            <circle cx="18" cy="6" r="2.2"/>
+                            <circle cx="18" cy="18" r="2.2"/>
+                            <path d="M8 11l8-4M8 13l8 4"/>
+                        </svg>
+                    </span>
+                    <span>
+                        <strong>Continue latest scan</strong>
+                        <span>Open the graph for {{ recent_scans.0.name }}.</span>
+                    </span>
+                </a>
+                {% endif %}
+            </div>
+        </aside>
+    </div>
+</div>
 {% endblock %}

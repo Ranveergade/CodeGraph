@@ -49,6 +49,7 @@ class GitHubImportViewTests(TestCase):
         self.client.force_login(self.user)
         self.url = reverse('analyzer:github_import')
         self.index_url = reverse('analyzer:index')
+        self.analysis_url = reverse('analyzer:analysis')
 
     def message_texts(self, response):
         return [str(message) for message in get_messages(response.wsgi_request)]
@@ -95,13 +96,13 @@ class GitHubImportViewTests(TestCase):
         import_mock.assert_not_called()
         self.assertEqual(Scan.objects.count(), 0)
 
-    def test_get_redirects_to_index_without_import(self):
+    def test_get_redirects_to_analysis_without_import(self):
         with mock.patch(
             'analyzer.views.import_github_repository'
         ) as import_mock:
             response = self.client.get(self.url)
         self.assertEqual(response.status_code, 302)
-        self.assertEqual(response.url, self.index_url)
+        self.assertEqual(response.url, self.analysis_url)
         import_mock.assert_not_called()
         self.assertEqual(Scan.objects.count(), 0)
 

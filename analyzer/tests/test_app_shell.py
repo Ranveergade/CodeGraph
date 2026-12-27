@@ -67,7 +67,7 @@ class AppShellTests(TestCase):
         self.assertEqual(links['home']['href'], reverse('analyzer:index'))
         self.assertEqual(
             links['analysis']['href'],
-            f'{reverse("analyzer:index")}?section=analysis#analysis',
+            reverse('analyzer:analysis'),
         )
         self.assertEqual(links['history']['href'], reverse('analyzer:history'))
 
@@ -92,18 +92,20 @@ class AppShellTests(TestCase):
         self.assertNotIn('aria-current', links['analysis'])
         self.assertNotIn('aria-current', links['history'])
 
-    def test_analysis_navigation_marks_analysis_active_without_new_backend_route(self):
-        response = self.client.get(
-            reverse('analyzer:index'), {'section': 'analysis'}
-        )
+    def test_analysis_route_uses_shell_and_marks_analysis_active(self):
+        response = self.client.get(reverse('analyzer:analysis'))
         links = parse_sidebar_links(response)
 
         self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.request['PATH_INFO'], '/analyzer/analysis/')
         self.assertIn('is-active', links['analysis']['class'])
         self.assertEqual(links['analysis'].get('aria-current'), 'page')
         self.assertNotIn('is-active', links['home']['class'])
         self.assertNotIn('aria-current', links['home'])
+        self.assertNotIn('is-active', links['history']['class'])
         self.assertContains(response, 'id="analysis"')
+        self.assertContains(response, 'id="github-import-form"')
+        self.assertContains(response, 'id="zip-upload-form"')
 
     def test_history_page_uses_shell_and_marks_history_active(self):
         response = self.client.get(reverse('analyzer:history'))
@@ -218,8 +220,8 @@ class AppShellTests(TestCase):
         ):
             self.assertIn(marker, script)
 
-    def test_workspace_shell_preserves_analysis_and_import_forms(self):
-        response = self.client.get(reverse('analyzer:index'))
+    def test_analysis_page_preserves_import_forms_without_sample_ui(self):
+        response = self.client.get(reverse('analyzer:analysis'))
 
         self.assertContains(
             response, f'action="{reverse("analyzer:github_import")}"'
@@ -229,14 +231,19 @@ class AppShellTests(TestCase):
         self.assertContains(response, 'data-github-import-submit')
         self.assertContains(response, 'data-github-import-status')
         self.assertContains(response, 'name="github_url"')
-        self.assertContains(response, f'action="{reverse("analyzer:analyze")}"', count=2)
-        self.assertContains(response, 'name="source" value="sample"')
+        self.assertContains(response, f'action="{reverse("analyzer:analyze")}"', count=1)
+        self.assertNotContains(response, 'name="source" value="sample"')
         self.assertContains(response, 'name="source" value="upload"')
         self.assertContains(response, 'name="project_zip"')
         self.assertContains(response, 'csrfmiddlewaretoken')
         self.assertContains(
             response,
             f'<script src="{static("analyzer/js/import.js")}" defer></script>',
+            html=True,
+        )
+        self.assertContains(
+            response,
+            f'<script src="{static("analyzer/js/analysis.js")}" defer></script>',
             html=True,
         )
 
@@ -271,7 +278,7 @@ class AppShellTests(TestCase):
         self.assertEqual(graph.status_code, 200)
         self.assertContains(graph, 'id="graph-data"')
 
-    def test_graph_page_keeps_legacy_template_and_internals(self):
+    def test_graph_page_uses_shell_and_keeps_graph_internals(self):
         scan = Scan.objects.create(
             user=self.user,
             name='Legacy graph scan',
@@ -285,18 +292,27 @@ class AppShellTests(TestCase):
 
         self.assertEqual(response.status_code, 200)
         self.assertTemplateUsed(response, 'analyzer/graph.html')
-        self.assertTemplateUsed(response, 'analyzer/base.html')
+        self.assertTemplateUsed(response, 'analyzer/app_base.html')
+        self.assertTemplateNotUsed(response, 'analyzer/base.html')
         self.assertContains(response, 'id="graph-data"')
         self.assertContains(response, 'id="network"')
         self.assertContains(response, 'id="detail-panel"')
         self.assertContains(response, 'class="graph-page"')
+        self.assertContains(response, 'data-graph-page')
+        self.assertContains(response, 'id="graph-controls"')
+        self.assertContains(response, 'id="graph-context-menu"')
+        self.assertContains(response, 'id="btn-export"')
         self.assertContains(response, static('analyzer/js/graph.js'))
+        self.assertContains(response, static('analyzer/css/graph.css'))
         self.assertContains(response, 'vis-network@9.1.9')
         self.assertContains(response, static('analyzer/favicon.svg'))
-        self.assertNotContains(response, 'data-app-sidebar')
-        self.assertNotContains(response, 'data-app-shell')
-        self.assertNotContains(response, static('analyzer/css/app-shell.css'))
-        self.assertNotContains(response, static('analyzer/js/sidebar.js'))
+        self.assertContains(response, 'data-app-sidebar')
+        self.assertContains(response, 'data-app-shell')
+        self.assertContains(response, static('analyzer/css/app-shell.css'))
+        self.assertContains(response, static('analyzer/js/sidebar.js'))
+        self.assertNotContains(response, static('analyzer/css/style.css'))
+        links = parse_sidebar_links(response)
+        self.assertIn('is-active', links['analysis']['class'])
 
     def test_public_and_auth_pages_do_not_render_workspace_shell(self):
         self.client.logout()
@@ -314,6 +330,7 @@ class AppShellTests(TestCase):
 
         for name, expected_path in (
             ('analyzer:index', '/analyzer/index/'),
+            ('analyzer:analysis', '/analyzer/analysis/'),
             ('analyzer:history', '/analyzer/history/'),
         ):
             with self.subTest(route=name):

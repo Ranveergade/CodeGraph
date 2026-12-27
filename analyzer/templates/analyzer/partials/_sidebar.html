@@ -1,4 +1,4 @@
-{% with url_name=request.resolver_match.url_name section=request.GET.section %}
+{% with url_name=request.resolver_match.url_name %}
 <aside class="app-sidebar" id="app-sidebar" data-app-sidebar aria-label="Workspace navigation">
     <div class="sidebar-header">
         <a href="{% url 'analyzer:index' %}" class="sidebar-brand" aria-label="CodeGraph home">
@@ -31,11 +31,11 @@
         <ul class="sidebar-nav-list">
             <li>
                 <a href="{% url 'analyzer:index' %}"
-                   class="sidebar-link{% if url_name == 'index' and section != 'analysis' %} is-active{% endif %}"
+                   class="sidebar-link{% if url_name == 'index' %} is-active{% endif %}"
                    data-nav-key="home"
                    title="Home"
                    aria-label="Home"
-                   {% if url_name == 'index' and section != 'analysis' %}aria-current="page"{% endif %}>
+                   {% if url_name == 'index' %}aria-current="page"{% endif %}>
                     <svg viewBox="0 0 24 24" aria-hidden="true">
                         <path d="M3.5 10.5 12 3.5l8.5 7"/>
                         <path d="M5.5 9.5V20h13V9.5"/>
@@ -45,12 +45,12 @@
                 </a>
             </li>
             <li>
-                <a href="{% url 'analyzer:index' %}?section=analysis#analysis"
-                   class="sidebar-link{% if url_name == 'index' and section == 'analysis' %} is-active{% endif %}"
+                <a href="{% url 'analyzer:analysis' %}"
+                   class="sidebar-link{% if url_name == 'analysis' or url_name == 'graph_detail' %} is-active{% endif %}"
                    data-nav-key="analysis"
                    title="Analysis"
                    aria-label="Analysis"
-                   {% if url_name == 'index' and section == 'analysis' %}aria-current="page"{% endif %}>
+                   {% if url_name == 'analysis' or url_name == 'graph_detail' %}aria-current="page"{% endif %}>
                     <svg viewBox="0 0 24 24" aria-hidden="true">
                         <path d="M8 5H5v14h3M16 5h3v14h-3"/>
                         <path d="M10 9h4M10 12h4M10 15h3"/>

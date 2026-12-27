@@ -1,15 +1,27 @@
-{% extends 'analyzer/base.html' %}
+{% extends 'analyzer/app_base.html' %}
+{% load static %}
 {% block title %}Scan failed — CodeGraph{% endblock %}
+
 {% block content %}
-<section class="hero" style="text-align:left; max-width: 900px;">
-    <h1 style="font-size:24px;">Couldn't finish analyzing "{{ name }}"</h1>
-    <p class="hero-sub">
+<section class="scan-error-page" aria-labelledby="scan-error-heading">
+    <p class="eyebrow">Analysis interrupted</p>
+    <h1 id="scan-error-heading">Couldn't finish analyzing “{{ name }}”</h1>
+    <p class="scan-error-lead">
         The scanner hit an unexpected construct somewhere in this codebase.
-        Here's the exact Python error and where it happened — this is usually
-        a quick fix in <code>code_scanner.py</code>. Copy this and send it
-        over if you're stuck.
+        Here is the exact Python error and where it happened — this is usually
+        a quick fix in <code>code_scanner.py</code>. Copy this and send it over
+        if you're stuck.
     </p>
-    <div class="detail-source" style="max-height:520px; text-align:left;">{{ traceback }}</div>
-    <p style="margin-top:20px;"><a href="{% url 'analyzer:index' %}" class="btn btn-outline">&larr; Back to analyze</a></p>
+    <div class="panel scan-error-panel">
+        <div class="panel-header">
+            <h2>Error traceback</h2>
+            <span class="badge badge-danger">Scanner error</span>
+        </div>
+        <pre class="error-trace" tabindex="0">{{ traceback }}</pre>
+    </div>
+    <div class="scan-error-actions">
+        <a href="{% url 'analyzer:analysis' %}" class="btn btn-primary">&larr; Back to analysis</a>
+        <a href="{% url 'analyzer:history' %}" class="btn btn-secondary">View history</a>
+    </div>
 </section>
 {% endblock %}

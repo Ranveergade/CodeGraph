@@ -46,7 +46,7 @@
             </header>
 
             <main class="app-main" id="main-content" tabindex="-1">
-                <div class="app-content">
+                <div class="{% block app_content_class %}app-content{% endblock %}">
                     {% include 'analyzer/partials/_messages.html' %}
                     {% block content %}{% endblock %}
                 </div>
@@ -54,6 +54,7 @@
         </div>
     </div>
 
+    <script src="{% static 'analyzer/js/ui.js' %}" defer></script>
     <script src="{% static 'analyzer/js/sidebar.js' %}" defer></script>
     {% block extra_scripts %}{% endblock %}
 </body>
