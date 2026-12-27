@@ -26,6 +26,7 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'analyzer',
+    'accounts',
 ]
 
 MIDDLEWARE = [
@@ -44,7 +45,7 @@ ROOT_URLCONF = 'codegraph.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [],
+        'DIRS': [BASE_DIR/"accounts/template"],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
@@ -97,3 +98,31 @@ STORAGES = {
            "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
        },
    }
+
+SESSION_EXPIRE_AT_BROWSER_CLOSE = True
+LOGIN_URL = 'accounts:login'
+
+
+# ---------------------------------------------------------------------------
+# GitHub repository import (server-side only)
+# ---------------------------------------------------------------------------
+# Optional token raises GitHub API rate limits. Never expose it in templates,
+# logs, or error messages. Public repositories work without a token.
+GITHUB_TOKEN = os.environ.get('GITHUB_TOKEN', '')
+
+GITHUB_IMPORT_API_TIMEOUT = 10
+GITHUB_IMPORT_DOWNLOAD_TIMEOUT = 30
+GITHUB_IMPORT_MAX_DOWNLOAD_SECONDS = 120
+GITHUB_IMPORT_MAX_ARCHIVE_BYTES = 50 * 1024 * 1024
+GITHUB_IMPORT_MAX_EXTRACTED_BYTES = 200 * 1024 * 1024
+GITHUB_IMPORT_MAX_SINGLE_FILE_BYTES = 20 * 1024 * 1024
+GITHUB_IMPORT_MAX_ENTRIES = 10_000
+GITHUB_IMPORT_MAX_FILES = 10_000
+GITHUB_IMPORT_MAX_COMPRESSION_RATIO = 200
+GITHUB_IMPORT_MAX_REDIRECTS = 5
+GITHUB_IMPORT_MAX_METADATA_BYTES = 1024 * 1024
+GITHUB_IMPORT_ALLOWED_HOSTS = ('api.github.com', 'codeload.github.com')
+GITHUB_IMPORT_MAX_PATH_LENGTH = 512
+
+# Existing ZIP upload form (shared hardened extraction path).
+UPLOAD_MAX_ARCHIVE_BYTES = 50 * 1024 * 1024

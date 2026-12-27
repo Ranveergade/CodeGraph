@@ -1,0 +1,5506 @@
+{
+  "baseUrl": "http://127.0.0.1:8017",
+  "shots": {
+    "landingHero": "docs/phase-2/landing-1440-hero.png",
+    "landingStoryFolder": "docs/phase-2/landing-1440-story-folder.png",
+    "landingStoryStructure": "docs/phase-2/landing-1440-story-structure.png",
+    "landingStoryRelations": "docs/phase-2/landing-1440-story-relations.png",
+    "landingStoryGraph": "docs/phase-2/landing-1440-story-graph.png",
+    "landingStoryImport": "docs/phase-2/landing-1440-story-import.png",
+    "landingFeatures": "docs/phase-2/landing-1440-features.png",
+    "landingPreview": "docs/phase-2/landing-1440-preview.png",
+    "landingFinalCta": "docs/phase-2/landing-1440-final-cta.png",
+    "landingNoJs": "docs/phase-2/landing-1440-no-js.png",
+    "landingReduced": "docs/phase-2/landing-1440-reduced-motion.png",
+    "landingMobileNavOpen": "docs/phase-2/landing-768-nav-open.png",
+    "landingMobileHero": "docs/phase-2/landing-390-hero.png",
+    "landingMobileStory": "docs/phase-2/landing-390-story.png",
+    "desktopExpanded": "docs/phase-2/desktop-1440-expanded.png",
+    "desktopCollapsed": "docs/phase-2/desktop-1440-collapsed.png",
+    "desktopAnalysis": "docs/phase-2/desktop-1440-analysis.png",
+    "desktopMessage": "docs/phase-2/desktop-1440-message.png",
+    "graphLegacy": "docs/phase-2/desktop-graph-legacy.png",
+    "desktopHistory": "docs/phase-2/desktop-1440-history.png",
+    "mobileClosed": "docs/phase-2/mobile-390-closed.png",
+    "mobileOpen": "docs/phase-2/mobile-390-drawer-open.png",
+    "mobileAnalysis": "docs/phase-2/mobile-390-analysis.png"
+  },
+  "checks": {
+    "landing1440": {
+      "initial": {
+        "url": "http://127.0.0.1:8017/",
+        "title": "CodeGraph — Your codebase has a structure. See it.",
+        "innerWidth": 1440,
+        "innerHeight": 1000,
+        "scrollY": 0,
+        "scrollWidth": 1425,
+        "clientWidth": 1425,
+        "bodyScrollWidth": 1425,
+        "horizontalOverflow": false,
+        "htmlClasses": "js reveal-ready story-ready",
+        "bodyClasses": "landing-page",
+        "jsEnabled": true,
+        "storyReady": true,
+        "revealReady": true,
+        "h1": "Your codebase has a structure. See it.",
+        "storyHeading": "From a repository folder to a readable graph.",
+        "storyLayoutDisplay": "grid",
+        "storyLayoutColumns": "639.391px 567px",
+        "stagePosition": "sticky",
+        "stageTop": 1574.4,
+        "stageFrameDisplay": "block",
+        "stageFrameColumns": "repeat(2, minmax(0px, 1fr))",
+        "stageFrameAspect": "4 / 3",
+        "layers": {
+          "folder": {
+            "display": "block",
+            "position": "absolute",
+            "opacity": "1",
+            "width": 637.4,
+            "height": 477.5
+          },
+          "structure": {
+            "display": "block",
+            "position": "absolute",
+            "opacity": "0",
+            "width": 637.4,
+            "height": 477.5
+          },
+          "relations": {
+            "display": "block",
+            "position": "absolute",
+            "opacity": "0",
+            "width": 637.4,
+            "height": 477.5
+          },
+          "graph": {
+            "display": "block",
+            "position": "absolute",
+            "opacity": "0",
+            "width": 637.4,
+            "height": 477.5
+          },
+          "import": {
+            "display": "block",
+            "position": "absolute",
+            "opacity": "0",
+            "width": 637.4,
+            "height": 477.5
+          }
+        },
+        "stageVars": {
+          "--p-open": "0",
+          "--p-emerge": "0",
+          "--p-structure": "0",
+          "--p-relations-draw": "0",
+          "--p-graph-edges": "0",
+          "--p-findings": "0",
+          "--p-import": "0",
+          "--o-folder": "1",
+          "--o-structure": "0",
+          "--o-relations": "0",
+          "--o-graph": "0",
+          "--o-import": "0"
+        },
+        "activeStepIndex": 0,
+        "activeStepTitle": "A repository is more than a folder of files.",
+        "sceneLabel": "Scene 02",
+        "titleLabel": "Folder opens",
+        "allSteps": [
+          {
+            "display": "flex",
+            "visible": true,
+            "active": true,
+            "innerOpacity": "1",
+            "title": "A repository is more than a folder of files."
+          },
+          {
+            "display": "flex",
+            "visible": true,
+            "active": false,
+            "innerOpacity": "0.557437",
+            "title": "Every file reveals its internal structure."
+          },
+          {
+            "display": "flex",
+            "visible": true,
+            "active": false,
+            "innerOpacity": "0.557437",
+            "title": "Connections become visible."
+          },
+          {
+            "display": "flex",
+            "visible": true,
+            "active": false,
+            "innerOpacity": "0.557437",
+            "title": "The codebase resolves into a graph."
+          },
+          {
+            "display": "flex",
+            "visible": true,
+            "active": false,
+            "innerOpacity": "0.557437",
+            "title": "Spot structure worth reviewing."
+          },
+          {
+            "display": "flex",
+            "visible": true,
+            "active": false,
+            "innerOpacity": "0.557437",
+            "title": "Start from a repository you already have."
+          }
+        ],
+        "folderOpacity": "1",
+        "folderTransform": "matrix(1, 0, 0, 1, -108.352, -69.2344)",
+        "lidTransform": "matrix(1, 0, 0, 1, 0, 0)",
+        "sheets": [
+          {
+            "opacity": "0",
+            "transform": "matrix(0.5, 0, 0, 0.5, -52.5781, -22.3203)",
+            "left": 373.9,
+            "top": 1850.1
+          },
+          {
+            "opacity": "0",
+            "transform": "matrix(0.5, 0, 0, 0.5, -52.5781, -22.3203)",
+            "left": 373.9,
+            "top": 1850.1
+          },
+          {
+            "opacity": "0",
+            "transform": "matrix(0.5, 0, 0, 0.5, -52.5781, -22.3203)",
+            "left": 373.9,
+            "top": 1850.1
+          },
+          {
+            "opacity": "0",
+            "transform": "matrix(0.5, 0, 0, 0.5, -52.5781, -22.3203)",
+            "left": 373.9,
+            "top": 1850.1
+          },
+          {
+            "opacity": "0",
+            "transform": "matrix(0.5, 0, 0, 0.5, -52.5781, -22.3203)",
+            "left": 373.9,
+            "top": 1850.1
+          },
+          {
+            "opacity": "0",
+            "transform": "matrix(0.5, 0, 0, 0.5, -52.5781, -22.3203)",
+            "left": 373.9,
+            "top": 1850.1
+          }
+        ],
+        "codeCardTransform": "matrix(1, 0, 0, 1, -248.578, -94.125)",
+        "relationNodesVisibility": "visible",
+        "relationNamesOpacity": "0",
+        "relationDashoffset": "calc(1px)",
+        "graphDashoffset": "calc(1px)",
+        "findingsOpacity": "0",
+        "importOpacity": "0.35",
+        "featureStories": 4,
+        "featureTitles": [
+          "Bring in a repository your way.",
+          "Read the structure without reading every file.",
+          "Follow how the parts connect.",
+          "Surface structure worth a closer look."
+        ],
+        "revealTotal": 11,
+        "revealVisible": 0,
+        "sampleStats": {
+          "Python files": "6",
+          "Graph nodes": "33",
+          "Graph edges": "47",
+          "Dead-code candidates": "5",
+          "Circular imports": "1"
+        },
+        "navToggleDisplay": "none",
+        "navExpanded": "false",
+        "siteNavDisplay": "flex",
+        "siteNavOpen": false,
+        "navOpenClass": false,
+        "activeElementIsNavToggle": false
+      },
+      "story": [
+        {
+          "step": 0,
+          "activeStepIndex": 0,
+          "sceneLabel": "Scene 02",
+          "titleLabel": "Folder opens",
+          "stagePosition": "sticky",
+          "stageTop": 140.4,
+          "layers": {
+            "folder": {
+              "display": "block",
+              "position": "absolute",
+              "opacity": "1",
+              "width": 637.4,
+              "height": 477.5
+            },
+            "structure": {
+              "display": "block",
+              "position": "absolute",
+              "opacity": "0",
+              "width": 637.4,
+              "height": 477.5
+            },
+            "relations": {
+              "display": "block",
+              "position": "absolute",
+              "opacity": "0",
+              "width": 637.4,
+              "height": 477.5
+            },
+            "graph": {
+              "display": "block",
+              "position": "absolute",
+              "opacity": "0",
+              "width": 637.4,
+              "height": 477.5
+            },
+            "import": {
+              "display": "block",
+              "position": "absolute",
+              "opacity": "0",
+              "width": 637.4,
+              "height": 477.5
+            }
+          },
+          "stageVars": {
+            "--p-open": "1",
+            "--p-emerge": "1",
+            "--p-structure": "0",
+            "--p-relations-draw": "0",
+            "--p-graph-edges": "0",
+            "--p-findings": "0",
+            "--p-import": "0",
+            "--o-folder": "1",
+            "--o-structure": "0",
+            "--o-relations": "0",
+            "--o-graph": "0",
+            "--o-import": "0"
+          },
+          "folderOpacity": "0",
+          "sheets": [
+            {
+              "opacity": "1",
+              "transform": "matrix(0.99863, -0.052336, 0.052336, 0.99863, -52.5781, -22.3203)",
+              "left": 155.3,
+              "top": 201.2
+            },
+            {
+              "opacity": "1",
+              "transform": "matrix(0.999391, 0.0348995, -0.0348995, 0.999391, -52.5781, -22.3203)",
+              "left": 346.9,
+              "top": 188
+            },
+            {
+              "opacity": "1",
+              "transform": "matrix(0.997564, 0.0697565, -0.0697565, 0.997564, -52.5781, -22.3203)",
+              "left": 537.4,
+              "top": 200.3
+            },
+            {
+              "opacity": "1",
+              "transform": "matrix(0.999391, -0.0348995, 0.0348995, 0.999391, -52.5781, -22.3203)",
+              "left": 155.6,
+              "top": 342.3
+            },
+            {
+              "opacity": "1",
+              "transform": "matrix(0.999848, 0.0174524, -0.0174524, 0.999848, -52.5781, -22.3203)",
+              "left": 347.2,
+              "top": 329.2
+            },
+            {
+              "opacity": "1",
+              "transform": "matrix(0.99863, 0.052336, -0.052336, 0.99863, -52.5781, -22.3203)",
+              "left": 537.7,
+              "top": 341.4
+            }
+          ],
+          "relationDashoffset": "calc(1px)",
+          "graphDashoffset": "calc(1px)",
+          "findingsOpacity": "0",
+          "importOpacity": "0.35"
+        },
+        {
+          "step": 1,
+          "activeStepIndex": 1,
+          "sceneLabel": "Scene 03",
+          "titleLabel": "Code structure",
+          "stagePosition": "sticky",
+          "stageTop": 112,
+          "layers": {
+            "folder": {
+              "display": "block",
+              "position": "absolute",
+              "opacity": "0",
+              "width": 637.4,
+              "height": 477.5
+            },
+            "structure": {
+              "display": "block",
+              "position": "absolute",
+              "opacity": "1",
+              "width": 637.4,
+              "height": 477.5
+            },
+            "relations": {
+              "display": "block",
+              "position": "absolute",
+              "opacity": "0",
+              "width": 637.4,
+              "height": 477.5
+            },
+            "graph": {
+              "display": "block",
+              "position": "absolute",
+              "opacity": "0",
+              "width": 637.4,
+              "height": 477.5
+            },
+            "import": {
+              "display": "block",
+              "position": "absolute",
+              "opacity": "0",
+              "width": 637.4,
+              "height": 477.5
+            }
+          },
+          "stageVars": {
+            "--p-open": "1",
+            "--p-emerge": "1",
+            "--p-structure": "0.999",
+            "--p-relations-draw": "0",
+            "--p-graph-edges": "0",
+            "--p-findings": "0",
+            "--p-import": "0",
+            "--o-folder": "0",
+            "--o-structure": "1",
+            "--o-relations": "0",
+            "--o-graph": "0",
+            "--o-import": "0"
+          },
+          "folderOpacity": "0",
+          "sheets": [
+            {
+              "opacity": "1",
+              "transform": "matrix(0.99863, -0.052336, 0.052336, 0.99863, -52.5781, -22.3203)",
+              "left": 155.3,
+              "top": 172.8
+            },
+            {
+              "opacity": "1",
+              "transform": "matrix(0.999391, 0.0348995, -0.0348995, 0.999391, -52.5781, -22.3203)",
+              "left": 346.9,
+              "top": 159.6
+            },
+            {
+              "opacity": "1",
+              "transform": "matrix(0.997564, 0.0697565, -0.0697565, 0.997564, -52.5781, -22.3203)",
+              "left": 537.4,
+              "top": 171.9
+            },
+            {
+              "opacity": "1",
+              "transform": "matrix(0.999391, -0.0348995, 0.0348995, 0.999391, -52.5781, -22.3203)",
+              "left": 155.6,
+              "top": 313.9
+            },
+            {
+              "opacity": "1",
+              "transform": "matrix(0.999848, 0.0174524, -0.0174524, 0.999848, -52.5781, -22.3203)",
+              "left": 347.2,
+              "top": 300.8
+            },
+            {
+              "opacity": "1",
+              "transform": "matrix(0.99863, 0.052336, -0.052336, 0.99863, -52.5781, -22.3203)",
+              "left": 537.7,
+              "top": 313
+            }
+          ],
+          "relationDashoffset": "calc(1px)",
+          "graphDashoffset": "calc(1px)",
+          "findingsOpacity": "0",
+          "importOpacity": "0.35"
+        },
+        {
+          "step": 2,
+          "activeStepIndex": 2,
+          "sceneLabel": "Scene 04",
+          "titleLabel": "Relationships",
+          "stagePosition": "sticky",
+          "stageTop": 112,
+          "layers": {
+            "folder": {
+              "display": "block",
+              "position": "absolute",
+              "opacity": "0",
+              "width": 637.4,
+              "height": 477.5
+            },
+            "structure": {
+              "display": "block",
+              "position": "absolute",
+              "opacity": "0",
+              "width": 637.4,
+              "height": 477.5
+            },
+            "relations": {
+              "display": "block",
+              "position": "absolute",
+              "opacity": "1",
+              "width": 637.4,
+              "height": 477.5
+            },
+            "graph": {
+              "display": "block",
+              "position": "absolute",
+              "opacity": "0",
+              "width": 637.4,
+              "height": 477.5
+            },
+            "import": {
+              "display": "block",
+              "position": "absolute",
+              "opacity": "0",
+              "width": 637.4,
+              "height": 477.5
+            }
+          },
+          "stageVars": {
+            "--p-open": "1",
+            "--p-emerge": "1",
+            "--p-structure": "1",
+            "--p-relations-draw": "1",
+            "--p-graph-edges": "0",
+            "--p-findings": "0",
+            "--p-import": "0",
+            "--o-folder": "0",
+            "--o-structure": "0",
+            "--o-relations": "1",
+            "--o-graph": "0",
+            "--o-import": "0"
+          },
+          "folderOpacity": "0",
+          "sheets": [
+            {
+              "opacity": "1",
+              "transform": "matrix(0.99863, -0.052336, 0.052336, 0.99863, -52.5781, -22.3203)",
+              "left": 155.3,
+              "top": 172.8
+            },
+            {
+              "opacity": "1",
+              "transform": "matrix(0.999391, 0.0348995, -0.0348995, 0.999391, -52.5781, -22.3203)",
+              "left": 346.9,
+              "top": 159.6
+            },
+            {
+              "opacity": "1",
+              "transform": "matrix(0.997564, 0.0697565, -0.0697565, 0.997564, -52.5781, -22.3203)",
+              "left": 537.4,
+              "top": 171.9
+            },
+            {
+              "opacity": "1",
+              "transform": "matrix(0.999391, -0.0348995, 0.0348995, 0.999391, -52.5781, -22.3203)",
+              "left": 155.6,
+              "top": 313.9
+            },
+            {
+              "opacity": "1",
+              "transform": "matrix(0.999848, 0.0174524, -0.0174524, 0.999848, -52.5781, -22.3203)",
+              "left": 347.2,
+              "top": 300.8
+            },
+            {
+              "opacity": "1",
+              "transform": "matrix(0.99863, 0.052336, -0.052336, 0.99863, -52.5781, -22.3203)",
+              "left": 537.7,
+              "top": 313
+            }
+          ],
+          "relationDashoffset": "0%",
+          "graphDashoffset": "calc(1px)",
+          "findingsOpacity": "0",
+          "importOpacity": "0.35"
+        },
+        {
+          "step": 3,
+          "activeStepIndex": 3,
+          "sceneLabel": "Scene 05",
+          "titleLabel": "Dependency graph",
+          "stagePosition": "sticky",
+          "stageTop": 112,
+          "layers": {
+            "folder": {
+              "display": "block",
+              "position": "absolute",
+              "opacity": "0",
+              "width": 637.4,
+              "height": 477.5
+            },
+            "structure": {
+              "display": "block",
+              "position": "absolute",
+              "opacity": "0",
+              "width": 637.4,
+              "height": 477.5
+            },
+            "relations": {
+              "display": "block",
+              "position": "absolute",
+              "opacity": "0",
+              "width": 637.4,
+              "height": 477.5
+            },
+            "graph": {
+              "display": "block",
+              "position": "absolute",
+              "opacity": "1",
+              "width": 637.4,
+              "height": 477.5
+            },
+            "import": {
+              "display": "block",
+              "position": "absolute",
+              "opacity": "0",
+              "width": 637.4,
+              "height": 477.5
+            }
+          },
+          "stageVars": {
+            "--p-open": "1",
+            "--p-emerge": "1",
+            "--p-structure": "1",
+            "--p-relations-draw": "1",
+            "--p-graph-edges": "1",
+            "--p-findings": "0",
+            "--p-import": "0",
+            "--o-folder": "0",
+            "--o-structure": "0",
+            "--o-relations": "0",
+            "--o-graph": "1",
+            "--o-import": "0"
+          },
+          "folderOpacity": "0",
+          "sheets": [
+            {
+              "opacity": "1",
+              "transform": "matrix(0.99863, -0.052336, 0.052336, 0.99863, -52.5781, -22.3203)",
+              "left": 155.3,
+              "top": 172.8
+            },
+            {
+              "opacity": "1",
+              "transform": "matrix(0.999391, 0.0348995, -0.0348995, 0.999391, -52.5781, -22.3203)",
+              "left": 346.9,
+              "top": 159.6
+            },
+            {
+              "opacity": "1",
+              "transform": "matrix(0.997564, 0.0697565, -0.0697565, 0.997564, -52.5781, -22.3203)",
+              "left": 537.4,
+              "top": 171.9
+            },
+            {
+              "opacity": "1",
+              "transform": "matrix(0.999391, -0.0348995, 0.0348995, 0.999391, -52.5781, -22.3203)",
+              "left": 155.6,
+              "top": 313.9
+            },
+            {
+              "opacity": "1",
+              "transform": "matrix(0.999848, 0.0174524, -0.0174524, 0.999848, -52.5781, -22.3203)",
+              "left": 347.2,
+              "top": 300.8
+            },
+            {
+              "opacity": "1",
+              "transform": "matrix(0.99863, 0.052336, -0.052336, 0.99863, -52.5781, -22.3203)",
+              "left": 537.7,
+              "top": 313
+            }
+          ],
+          "relationDashoffset": "0%",
+          "graphDashoffset": "0%",
+          "findingsOpacity": "0",
+          "importOpacity": "0.35"
+        },
+        {
+          "step": 4,
+          "activeStepIndex": 4,
+          "sceneLabel": "Scene 06",
+          "titleLabel": "Problem detection",
+          "stagePosition": "sticky",
+          "stageTop": 112,
+          "layers": {
+            "folder": {
+              "display": "block",
+              "position": "absolute",
+              "opacity": "0",
+              "width": 637.4,
+              "height": 477.5
+            },
+            "structure": {
+              "display": "block",
+              "position": "absolute",
+              "opacity": "0",
+              "width": 637.4,
+              "height": 477.5
+            },
+            "relations": {
+              "display": "block",
+              "position": "absolute",
+              "opacity": "0",
+              "width": 637.4,
+              "height": 477.5
+            },
+            "graph": {
+              "display": "block",
+              "position": "absolute",
+              "opacity": "1",
+              "width": 637.4,
+              "height": 477.5
+            },
+            "import": {
+              "display": "block",
+              "position": "absolute",
+              "opacity": "0",
+              "width": 637.4,
+              "height": 477.5
+            }
+          },
+          "stageVars": {
+            "--p-open": "1",
+            "--p-emerge": "1",
+            "--p-structure": "1",
+            "--p-relations-draw": "1",
+            "--p-graph-edges": "1",
+            "--p-findings": "1",
+            "--p-import": "0",
+            "--o-folder": "0",
+            "--o-structure": "0",
+            "--o-relations": "0",
+            "--o-graph": "1",
+            "--o-import": "0"
+          },
+          "folderOpacity": "0",
+          "sheets": [
+            {
+              "opacity": "1",
+              "transform": "matrix(0.99863, -0.052336, 0.052336, 0.99863, -52.5781, -22.3203)",
+              "left": 155.3,
+              "top": 172.8
+            },
+            {
+              "opacity": "1",
+              "transform": "matrix(0.999391, 0.0348995, -0.0348995, 0.999391, -52.5781, -22.3203)",
+              "left": 346.9,
+              "top": 159.6
+            },
+            {
+              "opacity": "1",
+              "transform": "matrix(0.997564, 0.0697565, -0.0697565, 0.997564, -52.5781, -22.3203)",
+              "left": 537.4,
+              "top": 171.9
+            },
+            {
+              "opacity": "1",
+              "transform": "matrix(0.999391, -0.0348995, 0.0348995, 0.999391, -52.5781, -22.3203)",
+              "left": 155.6,
+              "top": 313.9
+            },
+            {
+              "opacity": "1",
+              "transform": "matrix(0.999848, 0.0174524, -0.0174524, 0.999848, -52.5781, -22.3203)",
+              "left": 347.2,
+              "top": 300.8
+            },
+            {
+              "opacity": "1",
+              "transform": "matrix(0.99863, 0.052336, -0.052336, 0.99863, -52.5781, -22.3203)",
+              "left": 537.7,
+              "top": 313
+            }
+          ],
+          "relationDashoffset": "0%",
+          "graphDashoffset": "0%",
+          "findingsOpacity": "1",
+          "importOpacity": "0.35"
+        },
+        {
+          "step": 5,
+          "activeStepIndex": 5,
+          "sceneLabel": "Scene 07",
+          "titleLabel": "Repository import",
+          "stagePosition": "sticky",
+          "stageTop": 112,
+          "layers": {
+            "folder": {
+              "display": "block",
+              "position": "absolute",
+              "opacity": "0",
+              "width": 637.4,
+              "height": 477.5
+            },
+            "structure": {
+              "display": "block",
+              "position": "absolute",
+              "opacity": "0",
+              "width": 637.4,
+              "height": 477.5
+            },
+            "relations": {
+              "display": "block",
+              "position": "absolute",
+              "opacity": "0",
+              "width": 637.4,
+              "height": 477.5
+            },
+            "graph": {
+              "display": "block",
+              "position": "absolute",
+              "opacity": "0",
+              "width": 637.4,
+              "height": 477.5
+            },
+            "import": {
+              "display": "block",
+              "position": "absolute",
+              "opacity": "1",
+              "width": 637.4,
+              "height": 477.5
+            }
+          },
+          "stageVars": {
+            "--p-open": "1",
+            "--p-emerge": "1",
+            "--p-structure": "1",
+            "--p-relations-draw": "1",
+            "--p-graph-edges": "1",
+            "--p-findings": "1",
+            "--p-import": "0.999",
+            "--o-folder": "0",
+            "--o-structure": "0",
+            "--o-relations": "0",
+            "--o-graph": "0",
+            "--o-import": "1"
+          },
+          "folderOpacity": "0",
+          "sheets": [
+            {
+              "opacity": "1",
+              "transform": "matrix(0.99863, -0.052336, 0.052336, 0.99863, -52.5781, -22.3203)",
+              "left": 155.3,
+              "top": 172.8
+            },
+            {
+              "opacity": "1",
+              "transform": "matrix(0.999391, 0.0348995, -0.0348995, 0.999391, -52.5781, -22.3203)",
+              "left": 346.9,
+              "top": 159.6
+            },
+            {
+              "opacity": "1",
+              "transform": "matrix(0.997564, 0.0697565, -0.0697565, 0.997564, -52.5781, -22.3203)",
+              "left": 537.4,
+              "top": 171.9
+            },
+            {
+              "opacity": "1",
+              "transform": "matrix(0.999391, -0.0348995, 0.0348995, 0.999391, -52.5781, -22.3203)",
+              "left": 155.6,
+              "top": 313.9
+            },
+            {
+              "opacity": "1",
+              "transform": "matrix(0.999848, 0.0174524, -0.0174524, 0.999848, -52.5781, -22.3203)",
+              "left": 347.2,
+              "top": 300.8
+            },
+            {
+              "opacity": "1",
+              "transform": "matrix(0.99863, 0.052336, -0.052336, 0.99863, -52.5781, -22.3203)",
+              "left": 537.7,
+              "top": 313
+            }
+          ],
+          "relationDashoffset": "0%",
+          "graphDashoffset": "0%",
+          "findingsOpacity": "1",
+          "importOpacity": "0.99935"
+        }
+      ],
+      "features": {
+        "url": "http://127.0.0.1:8017/",
+        "title": "CodeGraph — Your codebase has a structure. See it.",
+        "innerWidth": 1440,
+        "innerHeight": 1000,
+        "scrollY": 6255,
+        "scrollWidth": 1425,
+        "clientWidth": 1425,
+        "bodyScrollWidth": 1425,
+        "horizontalOverflow": false,
+        "htmlClasses": "js reveal-ready story-ready",
+        "bodyClasses": "landing-page",
+        "jsEnabled": true,
+        "storyReady": true,
+        "revealReady": true,
+        "h1": "Your codebase has a structure. See it.",
+        "storyHeading": "From a repository folder to a readable graph.",
+        "storyLayoutDisplay": "grid",
+        "storyLayoutColumns": "639.391px 567px",
+        "stagePosition": "sticky",
+        "stageTop": -630.1,
+        "stageFrameDisplay": "block",
+        "stageFrameColumns": "repeat(2, minmax(0px, 1fr))",
+        "stageFrameAspect": "4 / 3",
+        "layers": {
+          "folder": {
+            "display": "block",
+            "position": "absolute",
+            "opacity": "0",
+            "width": 637.4,
+            "height": 477.5
+          },
+          "structure": {
+            "display": "block",
+            "position": "absolute",
+            "opacity": "0",
+            "width": 637.4,
+            "height": 477.5
+          },
+          "relations": {
+            "display": "block",
+            "position": "absolute",
+            "opacity": "0",
+            "width": 637.4,
+            "height": 477.5
+          },
+          "graph": {
+            "display": "block",
+            "position": "absolute",
+            "opacity": "0",
+            "width": 637.4,
+            "height": 477.5
+          },
+          "import": {
+            "display": "block",
+            "position": "absolute",
+            "opacity": "1",
+            "width": 637.4,
+            "height": 477.5
+          }
+        },
+        "stageVars": {
+          "--p-open": "1",
+          "--p-emerge": "1",
+          "--p-structure": "1",
+          "--p-relations-draw": "1",
+          "--p-graph-edges": "1",
+          "--p-findings": "1",
+          "--p-import": "1",
+          "--o-folder": "0",
+          "--o-structure": "0",
+          "--o-relations": "0",
+          "--o-graph": "0",
+          "--o-import": "1"
+        },
+        "activeStepIndex": 5,
+        "activeStepTitle": "Start from a repository you already have.",
+        "sceneLabel": "Scene 07",
+        "titleLabel": "Repository import",
+        "allSteps": [
+          {
+            "display": "flex",
+            "visible": true,
+            "active": false,
+            "innerOpacity": "0.55",
+            "title": "A repository is more than a folder of files."
+          },
+          {
+            "display": "flex",
+            "visible": true,
+            "active": false,
+            "innerOpacity": "0.55",
+            "title": "Every file reveals its internal structure."
+          },
+          {
+            "display": "flex",
+            "visible": true,
+            "active": false,
+            "innerOpacity": "0.55",
+            "title": "Connections become visible."
+          },
+          {
+            "display": "flex",
+            "visible": true,
+            "active": false,
+            "innerOpacity": "0.55",
+            "title": "The codebase resolves into a graph."
+          },
+          {
+            "display": "flex",
+            "visible": true,
+            "active": false,
+            "innerOpacity": "0.55",
+            "title": "Spot structure worth reviewing."
+          },
+          {
+            "display": "flex",
+            "visible": true,
+            "active": true,
+            "innerOpacity": "1",
+            "title": "Start from a repository you already have."
+          }
+        ],
+        "folderOpacity": "0",
+        "folderTransform": "matrix(0.88, 0, 0, 0.88, -108.352, -58.1569)",
+        "lidTransform": "matrix3d(1, 0, 0, 0, 0, -0.469472, -0.882948, 0, 0, 0.882948, -0.469472, 0, 0, 0, 0, 1)",
+        "sheets": [
+          {
+            "opacity": "1",
+            "transform": "matrix(0.99863, -0.052336, 0.052336, 0.99863, -52.5781, -22.3203)",
+            "left": 155.3,
+            "top": -569.4
+          },
+          {
+            "opacity": "1",
+            "transform": "matrix(0.999391, 0.0348995, -0.0348995, 0.999391, -52.5781, -22.3203)",
+            "left": 346.9,
+            "top": -582.5
+          },
+          {
+            "opacity": "1",
+            "transform": "matrix(0.997564, 0.0697565, -0.0697565, 0.997564, -52.5781, -22.3203)",
+            "left": 537.4,
+            "top": -570.2
+          },
+          {
+            "opacity": "1",
+            "transform": "matrix(0.999391, -0.0348995, 0.0348995, 0.999391, -52.5781, -22.3203)",
+            "left": 155.6,
+            "top": -428.2
+          },
+          {
+            "opacity": "1",
+            "transform": "matrix(0.999848, 0.0174524, -0.0174524, 0.999848, -52.5781, -22.3203)",
+            "left": 347.2,
+            "top": -441.3
+          },
+          {
+            "opacity": "1",
+            "transform": "matrix(0.99863, 0.052336, -0.052336, 0.99863, -52.5781, -22.3203)",
+            "left": 537.7,
+            "top": -429.1
+          }
+        ],
+        "codeCardTransform": "matrix(1, 0, 0, 1, -248.578, -106.125)",
+        "relationNodesVisibility": "visible",
+        "relationNamesOpacity": "1",
+        "relationDashoffset": "0%",
+        "graphDashoffset": "0%",
+        "findingsOpacity": "1",
+        "importOpacity": "1",
+        "featureStories": 4,
+        "featureTitles": [
+          "Bring in a repository your way.",
+          "Read the structure without reading every file.",
+          "Follow how the parts connect.",
+          "Surface structure worth a closer look."
+        ],
+        "revealTotal": 11,
+        "revealVisible": 4,
+        "sampleStats": {
+          "Python files": "6",
+          "Graph nodes": "33",
+          "Graph edges": "47",
+          "Dead-code candidates": "5",
+          "Circular imports": "1"
+        },
+        "navToggleDisplay": "none",
+        "navExpanded": "false",
+        "siteNavDisplay": "flex",
+        "siteNavOpen": false,
+        "navOpenClass": false,
+        "activeElementIsNavToggle": false
+      },
+      "preview": {
+        "url": "http://127.0.0.1:8017/",
+        "title": "CodeGraph — Your codebase has a structure. See it.",
+        "innerWidth": 1440,
+        "innerHeight": 1000,
+        "scrollY": 8243,
+        "scrollWidth": 1425,
+        "clientWidth": 1425,
+        "bodyScrollWidth": 1425,
+        "horizontalOverflow": false,
+        "htmlClasses": "js reveal-ready story-ready",
+        "bodyClasses": "landing-page",
+        "jsEnabled": true,
+        "storyReady": true,
+        "revealReady": true,
+        "h1": "Your codebase has a structure. See it.",
+        "storyHeading": "From a repository folder to a readable graph.",
+        "storyLayoutDisplay": "grid",
+        "storyLayoutColumns": "639.391px 567px",
+        "stagePosition": "sticky",
+        "stageTop": -2618.1,
+        "stageFrameDisplay": "block",
+        "stageFrameColumns": "repeat(2, minmax(0px, 1fr))",
+        "stageFrameAspect": "4 / 3",
+        "layers": {
+          "folder": {
+            "display": "block",
+            "position": "absolute",
+            "opacity": "0",
+            "width": 637.4,
+            "height": 477.5
+          },
+          "structure": {
+            "display": "block",
+            "position": "absolute",
+            "opacity": "0",
+            "width": 637.4,
+            "height": 477.5
+          },
+          "relations": {
+            "display": "block",
+            "position": "absolute",
+            "opacity": "0",
+            "width": 637.4,
+            "height": 477.5
+          },
+          "graph": {
+            "display": "block",
+            "position": "absolute",
+            "opacity": "0",
+            "width": 637.4,
+            "height": 477.5
+          },
+          "import": {
+            "display": "block",
+            "position": "absolute",
+            "opacity": "1",
+            "width": 637.4,
+            "height": 477.5
+          }
+        },
+        "stageVars": {
+          "--p-open": "1",
+          "--p-emerge": "1",
+          "--p-structure": "1",
+          "--p-relations-draw": "1",
+          "--p-graph-edges": "1",
+          "--p-findings": "1",
+          "--p-import": "1",
+          "--o-folder": "0",
+          "--o-structure": "0",
+          "--o-relations": "0",
+          "--o-graph": "0",
+          "--o-import": "1"
+        },
+        "activeStepIndex": 5,
+        "activeStepTitle": "Start from a repository you already have.",
+        "sceneLabel": "Scene 07",
+        "titleLabel": "Repository import",
+        "allSteps": [
+          {
+            "display": "flex",
+            "visible": true,
+            "active": false,
+            "innerOpacity": "0.55",
+            "title": "A repository is more than a folder of files."
+          },
+          {
+            "display": "flex",
+            "visible": true,
+            "active": false,
+            "innerOpacity": "0.55",
+            "title": "Every file reveals its internal structure."
+          },
+          {
+            "display": "flex",
+            "visible": true,
+            "active": false,
+            "innerOpacity": "0.55",
+            "title": "Connections become visible."
+          },
+          {
+            "display": "flex",
+            "visible": true,
+            "active": false,
+            "innerOpacity": "0.55",
+            "title": "The codebase resolves into a graph."
+          },
+          {
+            "display": "flex",
+            "visible": true,
+            "active": false,
+            "innerOpacity": "0.55",
+            "title": "Spot structure worth reviewing."
+          },
+          {
+            "display": "flex",
+            "visible": true,
+            "active": true,
+            "innerOpacity": "1",
+            "title": "Start from a repository you already have."
+          }
+        ],
+        "folderOpacity": "0",
+        "folderTransform": "matrix(0.88, 0, 0, 0.88, -108.352, -58.1569)",
+        "lidTransform": "matrix3d(1, 0, 0, 0, 0, -0.469472, -0.882948, 0, 0, 0.882948, -0.469472, 0, 0, 0, 0, 1)",
+        "sheets": [
+          {
+            "opacity": "1",
+            "transform": "matrix(0.99863, -0.052336, 0.052336, 0.99863, -52.5781, -22.3203)",
+            "left": 155.3,
+            "top": -2557.4
+          },
+          {
+            "opacity": "1",
+            "transform": "matrix(0.999391, 0.0348995, -0.0348995, 0.999391, -52.5781, -22.3203)",
+            "left": 346.9,
+            "top": -2570.5
+          },
+          {
+            "opacity": "1",
+            "transform": "matrix(0.997564, 0.0697565, -0.0697565, 0.997564, -52.5781, -22.3203)",
+            "left": 537.4,
+            "top": -2558.2
+          },
+          {
+            "opacity": "1",
+            "transform": "matrix(0.999391, -0.0348995, 0.0348995, 0.999391, -52.5781, -22.3203)",
+            "left": 155.6,
+            "top": -2416.2
+          },
+          {
+            "opacity": "1",
+            "transform": "matrix(0.999848, 0.0174524, -0.0174524, 0.999848, -52.5781, -22.3203)",
+            "left": 347.2,
+            "top": -2429.3
+          },
+          {
+            "opacity": "1",
+            "transform": "matrix(0.99863, 0.052336, -0.052336, 0.99863, -52.5781, -22.3203)",
+            "left": 537.7,
+            "top": -2417.1
+          }
+        ],
+        "codeCardTransform": "matrix(1, 0, 0, 1, -248.578, -106.125)",
+        "relationNodesVisibility": "visible",
+        "relationNamesOpacity": "1",
+        "relationDashoffset": "0%",
+        "graphDashoffset": "0%",
+        "findingsOpacity": "1",
+        "importOpacity": "1",
+        "featureStories": 4,
+        "featureTitles": [
+          "Bring in a repository your way.",
+          "Read the structure without reading every file.",
+          "Follow how the parts connect.",
+          "Surface structure worth a closer look."
+        ],
+        "revealTotal": 11,
+        "revealVisible": 7,
+        "sampleStats": {
+          "Python files": "6",
+          "Graph nodes": "33",
+          "Graph edges": "47",
+          "Dead-code candidates": "5",
+          "Circular imports": "1"
+        },
+        "navToggleDisplay": "none",
+        "navExpanded": "false",
+        "siteNavDisplay": "flex",
+        "siteNavOpen": false,
+        "navOpenClass": false,
+        "activeElementIsNavToggle": false
+      },
+      "finalCta": {
+        "url": "http://127.0.0.1:8017/",
+        "title": "CodeGraph — Your codebase has a structure. See it.",
+        "innerWidth": 1440,
+        "innerHeight": 1000,
+        "scrollY": 9458,
+        "scrollWidth": 1425,
+        "clientWidth": 1425,
+        "bodyScrollWidth": 1425,
+        "horizontalOverflow": false,
+        "htmlClasses": "js reveal-ready story-ready",
+        "bodyClasses": "landing-page",
+        "jsEnabled": true,
+        "storyReady": true,
+        "revealReady": true,
+        "h1": "Your codebase has a structure. See it.",
+        "storyHeading": "From a repository folder to a readable graph.",
+        "storyLayoutDisplay": "grid",
+        "storyLayoutColumns": "639.391px 567px",
+        "stagePosition": "sticky",
+        "stageTop": -3833.1,
+        "stageFrameDisplay": "block",
+        "stageFrameColumns": "repeat(2, minmax(0px, 1fr))",
+        "stageFrameAspect": "4 / 3",
+        "layers": {
+          "folder": {
+            "display": "block",
+            "position": "absolute",
+            "opacity": "0",
+            "width": 637.4,
+            "height": 477.5
+          },
+          "structure": {
+            "display": "block",
+            "position": "absolute",
+            "opacity": "0",
+            "width": 637.4,
+            "height": 477.5
+          },
+          "relations": {
+            "display": "block",
+            "position": "absolute",
+            "opacity": "0",
+            "width": 637.4,
+            "height": 477.5
+          },
+          "graph": {
+            "display": "block",
+            "position": "absolute",
+            "opacity": "0",
+            "width": 637.4,
+            "height": 477.5
+          },
+          "import": {
+            "display": "block",
+            "position": "absolute",
+            "opacity": "1",
+            "width": 637.4,
+            "height": 477.5
+          }
+        },
+        "stageVars": {
+          "--p-open": "1",
+          "--p-emerge": "1",
+          "--p-structure": "1",
+          "--p-relations-draw": "1",
+          "--p-graph-edges": "1",
+          "--p-findings": "1",
+          "--p-import": "1",
+          "--o-folder": "0",
+          "--o-structure": "0",
+          "--o-relations": "0",
+          "--o-graph": "0",
+          "--o-import": "1"
+        },
+        "activeStepIndex": 5,
+        "activeStepTitle": "Start from a repository you already have.",
+        "sceneLabel": "Scene 07",
+        "titleLabel": "Repository import",
+        "allSteps": [
+          {
+            "display": "flex",
+            "visible": true,
+            "active": false,
+            "innerOpacity": "0.55",
+            "title": "A repository is more than a folder of files."
+          },
+          {
+            "display": "flex",
+            "visible": true,
+            "active": false,
+            "innerOpacity": "0.55",
+            "title": "Every file reveals its internal structure."
+          },
+          {
+            "display": "flex",
+            "visible": true,
+            "active": false,
+            "innerOpacity": "0.55",
+            "title": "Connections become visible."
+          },
+          {
+            "display": "flex",
+            "visible": true,
+            "active": false,
+            "innerOpacity": "0.55",
+            "title": "The codebase resolves into a graph."
+          },
+          {
+            "display": "flex",
+            "visible": true,
+            "active": false,
+            "innerOpacity": "0.55",
+            "title": "Spot structure worth reviewing."
+          },
+          {
+            "display": "flex",
+            "visible": true,
+            "active": true,
+            "innerOpacity": "1",
+            "title": "Start from a repository you already have."
+          }
+        ],
+        "folderOpacity": "0",
+        "folderTransform": "matrix(0.88, 0, 0, 0.88, -108.352, -58.1569)",
+        "lidTransform": "matrix3d(1, 0, 0, 0, 0, -0.469472, -0.882948, 0, 0, 0.882948, -0.469472, 0, 0, 0, 0, 1)",
+        "sheets": [
+          {
+            "opacity": "1",
+            "transform": "matrix(0.99863, -0.052336, 0.052336, 0.99863, -52.5781, -22.3203)",
+            "left": 155.3,
+            "top": -3772.4
+          },
+          {
+            "opacity": "1",
+            "transform": "matrix(0.999391, 0.0348995, -0.0348995, 0.999391, -52.5781, -22.3203)",
+            "left": 346.9,
+            "top": -3785.5
+          },
+          {
+            "opacity": "1",
+            "transform": "matrix(0.997564, 0.0697565, -0.0697565, 0.997564, -52.5781, -22.3203)",
+            "left": 537.4,
+            "top": -3773.2
+          },
+          {
+            "opacity": "1",
+            "transform": "matrix(0.999391, -0.0348995, 0.0348995, 0.999391, -52.5781, -22.3203)",
+            "left": 155.6,
+            "top": -3631.2
+          },
+          {
+            "opacity": "1",
+            "transform": "matrix(0.999848, 0.0174524, -0.0174524, 0.999848, -52.5781, -22.3203)",
+            "left": 347.2,
+            "top": -3644.3
+          },
+          {
+            "opacity": "1",
+            "transform": "matrix(0.99863, 0.052336, -0.052336, 0.99863, -52.5781, -22.3203)",
+            "left": 537.7,
+            "top": -3632.1
+          }
+        ],
+        "codeCardTransform": "matrix(1, 0, 0, 1, -248.578, -106.125)",
+        "relationNodesVisibility": "visible",
+        "relationNamesOpacity": "1",
+        "relationDashoffset": "0%",
+        "graphDashoffset": "0%",
+        "findingsOpacity": "1",
+        "importOpacity": "1",
+        "featureStories": 4,
+        "featureTitles": [
+          "Bring in a repository your way.",
+          "Read the structure without reading every file.",
+          "Follow how the parts connect.",
+          "Surface structure worth a closer look."
+        ],
+        "revealTotal": 11,
+        "revealVisible": 8,
+        "sampleStats": {
+          "Python files": "6",
+          "Graph nodes": "33",
+          "Graph edges": "47",
+          "Dead-code candidates": "5",
+          "Circular imports": "1"
+        },
+        "navToggleDisplay": "none",
+        "navExpanded": "false",
+        "siteNavDisplay": "flex",
+        "siteNavOpen": false,
+        "navOpenClass": false,
+        "activeElementIsNavToggle": false
+      },
+      "consoleErrors": [],
+      "logErrors": [],
+      "badResponses": []
+    },
+    "landingNoJs": {
+      "state": {
+        "url": "http://127.0.0.1:8017/",
+        "title": "CodeGraph — Your codebase has a structure. See it.",
+        "innerWidth": 1440,
+        "innerHeight": 1000,
+        "scrollY": 0,
+        "scrollWidth": 1425,
+        "clientWidth": 1425,
+        "bodyScrollWidth": 1425,
+        "horizontalOverflow": false,
+        "htmlClasses": "",
+        "bodyClasses": "landing-page",
+        "jsEnabled": false,
+        "storyReady": false,
+        "revealReady": false,
+        "h1": "Your codebase has a structure. See it.",
+        "storyHeading": "From a repository folder to a readable graph.",
+        "storyLayoutDisplay": "block",
+        "storyLayoutColumns": "none",
+        "stagePosition": "static",
+        "stageTop": 1574.4,
+        "stageFrameDisplay": "grid",
+        "stageFrameColumns": "532px 532px",
+        "stageFrameAspect": "auto",
+        "layers": {
+          "folder": {
+            "display": "block",
+            "position": "relative",
+            "opacity": "1",
+            "width": 532,
+            "height": 399
+          },
+          "structure": {
+            "display": "block",
+            "position": "relative",
+            "opacity": "1",
+            "width": 532,
+            "height": 399
+          },
+          "relations": {
+            "display": "block",
+            "position": "relative",
+            "opacity": "1",
+            "width": 532,
+            "height": 399
+          },
+          "graph": {
+            "display": "block",
+            "position": "relative",
+            "opacity": "1",
+            "width": 532,
+            "height": 399
+          },
+          "import": {
+            "display": "block",
+            "position": "relative",
+            "opacity": "1",
+            "width": 532,
+            "height": 399
+          }
+        },
+        "stageVars": {
+          "--p-open": "",
+          "--p-emerge": "",
+          "--p-structure": "",
+          "--p-relations-draw": "",
+          "--p-graph-edges": "",
+          "--p-findings": "",
+          "--p-import": "",
+          "--o-folder": "",
+          "--o-structure": "",
+          "--o-relations": "",
+          "--o-graph": "",
+          "--o-import": ""
+        },
+        "activeStepIndex": -1,
+        "activeStepTitle": null,
+        "sceneLabel": "Scene 02",
+        "titleLabel": "Folder opens",
+        "allSteps": [
+          {
+            "display": "list-item",
+            "visible": true,
+            "active": false,
+            "innerOpacity": "1",
+            "title": "A repository is more than a folder of files."
+          },
+          {
+            "display": "list-item",
+            "visible": true,
+            "active": false,
+            "innerOpacity": "1",
+            "title": "Every file reveals its internal structure."
+          },
+          {
+            "display": "list-item",
+            "visible": true,
+            "active": false,
+            "innerOpacity": "1",
+            "title": "Connections become visible."
+          },
+          {
+            "display": "list-item",
+            "visible": true,
+            "active": false,
+            "innerOpacity": "1",
+            "title": "The codebase resolves into a graph."
+          },
+          {
+            "display": "list-item",
+            "visible": true,
+            "active": false,
+            "innerOpacity": "1",
+            "title": "Spot structure worth reviewing."
+          },
+          {
+            "display": "list-item",
+            "visible": true,
+            "active": false,
+            "innerOpacity": "1",
+            "title": "Start from a repository you already have."
+          }
+        ],
+        "folderOpacity": "1",
+        "folderTransform": "matrix(1, 0, 0, 1, -90.0938, -57.5625)",
+        "lidTransform": "none",
+        "sheets": [
+          {
+            "opacity": "1",
+            "transform": "matrix(0.99863, -0.052336, 0.052336, 0.99863, -43.7188, -22.3203)",
+            "left": 234.7,
+            "top": 1622.8
+          },
+          {
+            "opacity": "1",
+            "transform": "matrix(0.999391, 0.0348995, -0.0348995, 0.999391, -43.7188, -22.3203)",
+            "left": 394,
+            "top": 1611.9
+          },
+          {
+            "opacity": "1",
+            "transform": "matrix(0.997564, 0.0697565, -0.0697565, 0.997564, -43.7188, -22.3203)",
+            "left": 552.3,
+            "top": 1622
+          },
+          {
+            "opacity": "1",
+            "transform": "matrix(0.999391, -0.0348995, 0.0348995, 0.999391, -43.7188, -22.3203)",
+            "left": 235,
+            "top": 1739.6
+          },
+          {
+            "opacity": "1",
+            "transform": "matrix(0.999848, 0.0174524, -0.0174524, 0.999848, -43.7188, -22.3203)",
+            "left": 394.4,
+            "top": 1728.7
+          },
+          {
+            "opacity": "1",
+            "transform": "matrix(0.99863, 0.052336, -0.052336, 0.99863, -43.7188, -22.3203)",
+            "left": 552.7,
+            "top": 1738.9
+          }
+        ],
+        "codeCardTransform": "matrix(1, 0, 0, 1, -206.695, -106.125)",
+        "relationNodesVisibility": "visible",
+        "relationNamesOpacity": "1",
+        "relationDashoffset": "0px",
+        "graphDashoffset": "0px",
+        "findingsOpacity": "1",
+        "importOpacity": "1",
+        "featureStories": 4,
+        "featureTitles": [
+          "Bring in a repository your way.",
+          "Read the structure without reading every file.",
+          "Follow how the parts connect.",
+          "Surface structure worth a closer look."
+        ],
+        "revealTotal": 11,
+        "revealVisible": 0,
+        "sampleStats": {
+          "Python files": "6",
+          "Graph nodes": "33",
+          "Graph edges": "47",
+          "Dead-code candidates": "5",
+          "Circular imports": "1"
+        },
+        "navToggleDisplay": "none",
+        "navExpanded": "false",
+        "siteNavDisplay": "flex",
+        "siteNavOpen": false,
+        "navOpenClass": false,
+        "activeElementIsNavToggle": false
+      },
+      "storyState": {
+        "url": "http://127.0.0.1:8017/",
+        "title": "CodeGraph — Your codebase has a structure. See it.",
+        "innerWidth": 1440,
+        "innerHeight": 1000,
+        "scrollY": 1149,
+        "scrollWidth": 1425,
+        "clientWidth": 1425,
+        "bodyScrollWidth": 1425,
+        "horizontalOverflow": false,
+        "htmlClasses": "",
+        "bodyClasses": "landing-page",
+        "jsEnabled": false,
+        "storyReady": false,
+        "revealReady": false,
+        "h1": "Your codebase has a structure. See it.",
+        "storyHeading": "From a repository folder to a readable graph.",
+        "storyLayoutDisplay": "block",
+        "storyLayoutColumns": "none",
+        "stagePosition": "static",
+        "stageTop": 425.4,
+        "stageFrameDisplay": "grid",
+        "stageFrameColumns": "532px 532px",
+        "stageFrameAspect": "auto",
+        "layers": {
+          "folder": {
+            "display": "block",
+            "position": "relative",
+            "opacity": "1",
+            "width": 532,
+            "height": 399
+          },
+          "structure": {
+            "display": "block",
+            "position": "relative",
+            "opacity": "1",
+            "width": 532,
+            "height": 399
+          },
+          "relations": {
+            "display": "block",
+            "position": "relative",
+            "opacity": "1",
+            "width": 532,
+            "height": 399
+          },
+          "graph": {
+            "display": "block",
+            "position": "relative",
+            "opacity": "1",
+            "width": 532,
+            "height": 399
+          },
+          "import": {
+            "display": "block",
+            "position": "relative",
+            "opacity": "1",
+            "width": 532,
+            "height": 399
+          }
+        },
+        "stageVars": {
+          "--p-open": "",
+          "--p-emerge": "",
+          "--p-structure": "",
+          "--p-relations-draw": "",
+          "--p-graph-edges": "",
+          "--p-findings": "",
+          "--p-import": "",
+          "--o-folder": "",
+          "--o-structure": "",
+          "--o-relations": "",
+          "--o-graph": "",
+          "--o-import": ""
+        },
+        "activeStepIndex": -1,
+        "activeStepTitle": null,
+        "sceneLabel": "Scene 02",
+        "titleLabel": "Folder opens",
+        "allSteps": [
+          {
+            "display": "list-item",
+            "visible": true,
+            "active": false,
+            "innerOpacity": "1",
+            "title": "A repository is more than a folder of files."
+          },
+          {
+            "display": "list-item",
+            "visible": true,
+            "active": false,
+            "innerOpacity": "1",
+            "title": "Every file reveals its internal structure."
+          },
+          {
+            "display": "list-item",
+            "visible": true,
+            "active": false,
+            "innerOpacity": "1",
+            "title": "Connections become visible."
+          },
+          {
+            "display": "list-item",
+            "visible": true,
+            "active": false,
+            "innerOpacity": "1",
+            "title": "The codebase resolves into a graph."
+          },
+          {
+            "display": "list-item",
+            "visible": true,
+            "active": false,
+            "innerOpacity": "1",
+            "title": "Spot structure worth reviewing."
+          },
+          {
+            "display": "list-item",
+            "visible": true,
+            "active": false,
+            "innerOpacity": "1",
+            "title": "Start from a repository you already have."
+          }
+        ],
+        "folderOpacity": "1",
+        "folderTransform": "matrix(1, 0, 0, 1, -90.0938, -57.5625)",
+        "lidTransform": "none",
+        "sheets": [
+          {
+            "opacity": "1",
+            "transform": "matrix(0.99863, -0.052336, 0.052336, 0.99863, -43.7188, -22.3203)",
+            "left": 234.7,
+            "top": 473.8
+          },
+          {
+            "opacity": "1",
+            "transform": "matrix(0.999391, 0.0348995, -0.0348995, 0.999391, -43.7188, -22.3203)",
+            "left": 394,
+            "top": 462.9
+          },
+          {
+            "opacity": "1",
+            "transform": "matrix(0.997564, 0.0697565, -0.0697565, 0.997564, -43.7188, -22.3203)",
+            "left": 552.3,
+            "top": 473
+          },
+          {
+            "opacity": "1",
+            "transform": "matrix(0.999391, -0.0348995, 0.0348995, 0.999391, -43.7188, -22.3203)",
+            "left": 235,
+            "top": 590.6
+          },
+          {
+            "opacity": "1",
+            "transform": "matrix(0.999848, 0.0174524, -0.0174524, 0.999848, -43.7188, -22.3203)",
+            "left": 394.4,
+            "top": 579.7
+          },
+          {
+            "opacity": "1",
+            "transform": "matrix(0.99863, 0.052336, -0.052336, 0.99863, -43.7188, -22.3203)",
+            "left": 552.7,
+            "top": 589.9
+          }
+        ],
+        "codeCardTransform": "matrix(1, 0, 0, 1, -206.695, -106.125)",
+        "relationNodesVisibility": "visible",
+        "relationNamesOpacity": "1",
+        "relationDashoffset": "0px",
+        "graphDashoffset": "0px",
+        "findingsOpacity": "1",
+        "importOpacity": "1",
+        "featureStories": 4,
+        "featureTitles": [
+          "Bring in a repository your way.",
+          "Read the structure without reading every file.",
+          "Follow how the parts connect.",
+          "Surface structure worth a closer look."
+        ],
+        "revealTotal": 11,
+        "revealVisible": 0,
+        "sampleStats": {
+          "Python files": "6",
+          "Graph nodes": "33",
+          "Graph edges": "47",
+          "Dead-code candidates": "5",
+          "Circular imports": "1"
+        },
+        "navToggleDisplay": "none",
+        "navExpanded": "false",
+        "siteNavDisplay": "flex",
+        "siteNavOpen": false,
+        "navOpenClass": false,
+        "activeElementIsNavToggle": false
+      },
+      "consoleErrors": [],
+      "logErrors": [],
+      "badResponses": []
+    },
+    "landingReducedMotion": {
+      "reducedMotionMatches": true,
+      "state": {
+        "url": "http://127.0.0.1:8017/",
+        "title": "CodeGraph — Your codebase has a structure. See it.",
+        "innerWidth": 1440,
+        "innerHeight": 1000,
+        "scrollY": 0,
+        "scrollWidth": 1425,
+        "clientWidth": 1425,
+        "bodyScrollWidth": 1425,
+        "horizontalOverflow": false,
+        "htmlClasses": "js",
+        "bodyClasses": "landing-page",
+        "jsEnabled": true,
+        "storyReady": false,
+        "revealReady": false,
+        "h1": "Your codebase has a structure. See it.",
+        "storyHeading": "From a repository folder to a readable graph.",
+        "storyLayoutDisplay": "block",
+        "storyLayoutColumns": "none",
+        "stagePosition": "static",
+        "stageTop": 1574.4,
+        "stageFrameDisplay": "grid",
+        "stageFrameColumns": "532px 532px",
+        "stageFrameAspect": "auto",
+        "layers": {
+          "folder": {
+            "display": "block",
+            "position": "relative",
+            "opacity": "1",
+            "width": 532,
+            "height": 399
+          },
+          "structure": {
+            "display": "block",
+            "position": "relative",
+            "opacity": "1",
+            "width": 532,
+            "height": 399
+          },
+          "relations": {
+            "display": "block",
+            "position": "relative",
+            "opacity": "1",
+            "width": 532,
+            "height": 399
+          },
+          "graph": {
+            "display": "block",
+            "position": "relative",
+            "opacity": "1",
+            "width": 532,
+            "height": 399
+          },
+          "import": {
+            "display": "block",
+            "position": "relative",
+            "opacity": "1",
+            "width": 532,
+            "height": 399
+          }
+        },
+        "stageVars": {
+          "--p-open": "",
+          "--p-emerge": "",
+          "--p-structure": "",
+          "--p-relations-draw": "",
+          "--p-graph-edges": "",
+          "--p-findings": "",
+          "--p-import": "",
+          "--o-folder": "",
+          "--o-structure": "",
+          "--o-relations": "",
+          "--o-graph": "",
+          "--o-import": ""
+        },
+        "activeStepIndex": -1,
+        "activeStepTitle": null,
+        "sceneLabel": "Scene 02",
+        "titleLabel": "Folder opens",
+        "allSteps": [
+          {
+            "display": "list-item",
+            "visible": true,
+            "active": false,
+            "innerOpacity": "1",
+            "title": "A repository is more than a folder of files."
+          },
+          {
+            "display": "list-item",
+            "visible": true,
+            "active": false,
+            "innerOpacity": "1",
+            "title": "Every file reveals its internal structure."
+          },
+          {
+            "display": "list-item",
+            "visible": true,
+            "active": false,
+            "innerOpacity": "1",
+            "title": "Connections become visible."
+          },
+          {
+            "display": "list-item",
+            "visible": true,
+            "active": false,
+            "innerOpacity": "1",
+            "title": "The codebase resolves into a graph."
+          },
+          {
+            "display": "list-item",
+            "visible": true,
+            "active": false,
+            "innerOpacity": "1",
+            "title": "Spot structure worth reviewing."
+          },
+          {
+            "display": "list-item",
+            "visible": true,
+            "active": false,
+            "innerOpacity": "1",
+            "title": "Start from a repository you already have."
+          }
+        ],
+        "folderOpacity": "1",
+        "folderTransform": "matrix(1, 0, 0, 1, -90.0938, -57.5625)",
+        "lidTransform": "none",
+        "sheets": [
+          {
+            "opacity": "1",
+            "transform": "matrix(0.99863, -0.052336, 0.052336, 0.99863, -43.7188, -22.3203)",
+            "left": 234.7,
+            "top": 1622.8
+          },
+          {
+            "opacity": "1",
+            "transform": "matrix(0.999391, 0.0348995, -0.0348995, 0.999391, -43.7188, -22.3203)",
+            "left": 394,
+            "top": 1611.9
+          },
+          {
+            "opacity": "1",
+            "transform": "matrix(0.997564, 0.0697565, -0.0697565, 0.997564, -43.7188, -22.3203)",
+            "left": 552.3,
+            "top": 1622
+          },
+          {
+            "opacity": "1",
+            "transform": "matrix(0.999391, -0.0348995, 0.0348995, 0.999391, -43.7188, -22.3203)",
+            "left": 235,
+            "top": 1739.6
+          },
+          {
+            "opacity": "1",
+            "transform": "matrix(0.999848, 0.0174524, -0.0174524, 0.999848, -43.7188, -22.3203)",
+            "left": 394.4,
+            "top": 1728.7
+          },
+          {
+            "opacity": "1",
+            "transform": "matrix(0.99863, 0.052336, -0.052336, 0.99863, -43.7188, -22.3203)",
+            "left": 552.7,
+            "top": 1738.9
+          }
+        ],
+        "codeCardTransform": "matrix(1, 0, 0, 1, -206.695, -106.125)",
+        "relationNodesVisibility": "visible",
+        "relationNamesOpacity": "1",
+        "relationDashoffset": "0px",
+        "graphDashoffset": "0px",
+        "findingsOpacity": "1",
+        "importOpacity": "1",
+        "featureStories": 4,
+        "featureTitles": [
+          "Bring in a repository your way.",
+          "Read the structure without reading every file.",
+          "Follow how the parts connect.",
+          "Surface structure worth a closer look."
+        ],
+        "revealTotal": 11,
+        "revealVisible": 11,
+        "sampleStats": {
+          "Python files": "6",
+          "Graph nodes": "33",
+          "Graph edges": "47",
+          "Dead-code candidates": "5",
+          "Circular imports": "1"
+        },
+        "navToggleDisplay": "none",
+        "navExpanded": "false",
+        "siteNavDisplay": "flex",
+        "siteNavOpen": false,
+        "navOpenClass": false,
+        "activeElementIsNavToggle": false
+      },
+      "storyState": {
+        "url": "http://127.0.0.1:8017/",
+        "title": "CodeGraph — Your codebase has a structure. See it.",
+        "innerWidth": 1440,
+        "innerHeight": 1000,
+        "scrollY": 1149,
+        "scrollWidth": 1425,
+        "clientWidth": 1425,
+        "bodyScrollWidth": 1425,
+        "horizontalOverflow": false,
+        "htmlClasses": "js",
+        "bodyClasses": "landing-page",
+        "jsEnabled": true,
+        "storyReady": false,
+        "revealReady": false,
+        "h1": "Your codebase has a structure. See it.",
+        "storyHeading": "From a repository folder to a readable graph.",
+        "storyLayoutDisplay": "block",
+        "storyLayoutColumns": "none",
+        "stagePosition": "static",
+        "stageTop": 425.4,
+        "stageFrameDisplay": "grid",
+        "stageFrameColumns": "532px 532px",
+        "stageFrameAspect": "auto",
+        "layers": {
+          "folder": {
+            "display": "block",
+            "position": "relative",
+            "opacity": "1",
+            "width": 532,
+            "height": 399
+          },
+          "structure": {
+            "display": "block",
+            "position": "relative",
+            "opacity": "1",
+            "width": 532,
+            "height": 399
+          },
+          "relations": {
+            "display": "block",
+            "position": "relative",
+            "opacity": "1",
+            "width": 532,
+            "height": 399
+          },
+          "graph": {
+            "display": "block",
+            "position": "relative",
+            "opacity": "1",
+            "width": 532,
+            "height": 399
+          },
+          "import": {
+            "display": "block",
+            "position": "relative",
+            "opacity": "1",
+            "width": 532,
+            "height": 399
+          }
+        },
+        "stageVars": {
+          "--p-open": "",
+          "--p-emerge": "",
+          "--p-structure": "",
+          "--p-relations-draw": "",
+          "--p-graph-edges": "",
+          "--p-findings": "",
+          "--p-import": "",
+          "--o-folder": "",
+          "--o-structure": "",
+          "--o-relations": "",
+          "--o-graph": "",
+          "--o-import": ""
+        },
+        "activeStepIndex": -1,
+        "activeStepTitle": null,
+        "sceneLabel": "Scene 02",
+        "titleLabel": "Folder opens",
+        "allSteps": [
+          {
+            "display": "list-item",
+            "visible": true,
+            "active": false,
+            "innerOpacity": "1",
+            "title": "A repository is more than a folder of files."
+          },
+          {
+            "display": "list-item",
+            "visible": true,
+            "active": false,
+            "innerOpacity": "1",
+            "title": "Every file reveals its internal structure."
+          },
+          {
+            "display": "list-item",
+            "visible": true,
+            "active": false,
+            "innerOpacity": "1",
+            "title": "Connections become visible."
+          },
+          {
+            "display": "list-item",
+            "visible": true,
+            "active": false,
+            "innerOpacity": "1",
+            "title": "The codebase resolves into a graph."
+          },
+          {
+            "display": "list-item",
+            "visible": true,
+            "active": false,
+            "innerOpacity": "1",
+            "title": "Spot structure worth reviewing."
+          },
+          {
+            "display": "list-item",
+            "visible": true,
+            "active": false,
+            "innerOpacity": "1",
+            "title": "Start from a repository you already have."
+          }
+        ],
+        "folderOpacity": "1",
+        "folderTransform": "matrix(1, 0, 0, 1, -90.0938, -57.5625)",
+        "lidTransform": "none",
+        "sheets": [
+          {
+            "opacity": "1",
+            "transform": "matrix(0.99863, -0.052336, 0.052336, 0.99863, -43.7188, -22.3203)",
+            "left": 234.7,
+            "top": 473.8
+          },
+          {
+            "opacity": "1",
+            "transform": "matrix(0.999391, 0.0348995, -0.0348995, 0.999391, -43.7188, -22.3203)",
+            "left": 394,
+            "top": 462.9
+          },
+          {
+            "opacity": "1",
+            "transform": "matrix(0.997564, 0.0697565, -0.0697565, 0.997564, -43.7188, -22.3203)",
+            "left": 552.3,
+            "top": 473
+          },
+          {
+            "opacity": "1",
+            "transform": "matrix(0.999391, -0.0348995, 0.0348995, 0.999391, -43.7188, -22.3203)",
+            "left": 235,
+            "top": 590.6
+          },
+          {
+            "opacity": "1",
+            "transform": "matrix(0.999848, 0.0174524, -0.0174524, 0.999848, -43.7188, -22.3203)",
+            "left": 394.4,
+            "top": 579.7
+          },
+          {
+            "opacity": "1",
+            "transform": "matrix(0.99863, 0.052336, -0.052336, 0.99863, -43.7188, -22.3203)",
+            "left": 552.7,
+            "top": 589.9
+          }
+        ],
+        "codeCardTransform": "matrix(1, 0, 0, 1, -206.695, -106.125)",
+        "relationNodesVisibility": "visible",
+        "relationNamesOpacity": "1",
+        "relationDashoffset": "0px",
+        "graphDashoffset": "0px",
+        "findingsOpacity": "1",
+        "importOpacity": "1",
+        "featureStories": 4,
+        "featureTitles": [
+          "Bring in a repository your way.",
+          "Read the structure without reading every file.",
+          "Follow how the parts connect.",
+          "Surface structure worth a closer look."
+        ],
+        "revealTotal": 11,
+        "revealVisible": 11,
+        "sampleStats": {
+          "Python files": "6",
+          "Graph nodes": "33",
+          "Graph edges": "47",
+          "Dead-code candidates": "5",
+          "Circular imports": "1"
+        },
+        "navToggleDisplay": "none",
+        "navExpanded": "false",
+        "siteNavDisplay": "flex",
+        "siteNavOpen": false,
+        "navOpenClass": false,
+        "activeElementIsNavToggle": false
+      },
+      "consoleErrors": [],
+      "logErrors": [],
+      "badResponses": []
+    },
+    "landingMobileNav": {
+      "closed": {
+        "url": "http://127.0.0.1:8017/",
+        "title": "CodeGraph — Your codebase has a structure. See it.",
+        "innerWidth": 768,
+        "innerHeight": 1024,
+        "scrollY": 0,
+        "scrollWidth": 753,
+        "clientWidth": 753,
+        "bodyScrollWidth": 753,
+        "horizontalOverflow": false,
+        "htmlClasses": "js reveal-ready",
+        "bodyClasses": "landing-page",
+        "jsEnabled": true,
+        "storyReady": false,
+        "revealReady": true,
+        "h1": "Your codebase has a structure. See it.",
+        "storyHeading": "From a repository folder to a readable graph.",
+        "storyLayoutDisplay": "block",
+        "storyLayoutColumns": "none",
+        "stagePosition": "static",
+        "stageTop": 1118.9,
+        "stageFrameDisplay": "grid",
+        "stageFrameColumns": "330.109px 330.109px",
+        "stageFrameAspect": "auto",
+        "layers": {
+          "folder": {
+            "display": "block",
+            "position": "relative",
+            "opacity": "1",
+            "width": 330.1,
+            "height": 247.6
+          },
+          "structure": {
+            "display": "block",
+            "position": "relative",
+            "opacity": "1",
+            "width": 330.1,
+            "height": 247.6
+          },
+          "relations": {
+            "display": "block",
+            "position": "relative",
+            "opacity": "1",
+            "width": 330.1,
+            "height": 247.6
+          },
+          "graph": {
+            "display": "block",
+            "position": "relative",
+            "opacity": "1",
+            "width": 330.1,
+            "height": 247.6
+          },
+          "import": {
+            "display": "block",
+            "position": "relative",
+            "opacity": "1",
+            "width": 330.1,
+            "height": 247.6
+          }
+        },
+        "stageVars": {
+          "--p-open": "",
+          "--p-emerge": "",
+          "--p-structure": "",
+          "--p-relations-draw": "",
+          "--p-graph-edges": "",
+          "--p-findings": "",
+          "--p-import": "",
+          "--o-folder": "",
+          "--o-structure": "",
+          "--o-relations": "",
+          "--o-graph": "",
+          "--o-import": ""
+        },
+        "activeStepIndex": -1,
+        "activeStepTitle": null,
+        "sceneLabel": "Scene 02",
+        "titleLabel": "Folder opens",
+        "allSteps": [
+          {
+            "display": "list-item",
+            "visible": true,
+            "active": false,
+            "innerOpacity": "1",
+            "title": "A repository is more than a folder of files."
+          },
+          {
+            "display": "list-item",
+            "visible": true,
+            "active": false,
+            "innerOpacity": "1",
+            "title": "Every file reveals its internal structure."
+          },
+          {
+            "display": "list-item",
+            "visible": true,
+            "active": false,
+            "innerOpacity": "1",
+            "title": "Connections become visible."
+          },
+          {
+            "display": "list-item",
+            "visible": true,
+            "active": false,
+            "innerOpacity": "1",
+            "title": "The codebase resolves into a graph."
+          },
+          {
+            "display": "list-item",
+            "visible": true,
+            "active": false,
+            "innerOpacity": "1",
+            "title": "Spot structure worth reviewing."
+          },
+          {
+            "display": "list-item",
+            "visible": true,
+            "active": false,
+            "innerOpacity": "1",
+            "title": "Start from a repository you already have."
+          }
+        ],
+        "folderOpacity": "1",
+        "folderTransform": "matrix(1, 0, 0, 1, -55.7734, -35.6016)",
+        "lidTransform": "none",
+        "sheets": [
+          {
+            "opacity": "1",
+            "transform": "matrix(0.99863, -0.052336, 0.052336, 0.99863, -37, -20.0859)",
+            "left": 67,
+            "top": 1145.6
+          },
+          {
+            "opacity": "1",
+            "transform": "matrix(0.999391, 0.0348995, -0.0348995, 0.999391, -37, -20.0859)",
+            "left": 165.8,
+            "top": 1139.1
+          },
+          {
+            "opacity": "1",
+            "transform": "matrix(0.997564, 0.0697565, -0.0697565, 0.997564, -37, -20.0859)",
+            "left": 263.6,
+            "top": 1144.9
+          },
+          {
+            "opacity": "1",
+            "transform": "matrix(0.999391, -0.0348995, 0.0348995, 0.999391, -37, -20.0859)",
+            "left": 67.3,
+            "top": 1216.9
+          },
+          {
+            "opacity": "1",
+            "transform": "matrix(0.999848, 0.0174524, -0.0174524, 0.999848, -37, -20.0859)",
+            "left": 166.1,
+            "top": 1210.4
+          },
+          {
+            "opacity": "1",
+            "transform": "matrix(0.99863, 0.052336, -0.052336, 0.99863, -37, -20.0859)",
+            "left": 263.9,
+            "top": 1216.2
+          }
+        ],
+        "codeCardTransform": "matrix(1, 0, 0, 1, -127.961, -107.898)",
+        "relationNodesVisibility": "visible",
+        "relationNamesOpacity": "1",
+        "relationDashoffset": "0px",
+        "graphDashoffset": "0px",
+        "findingsOpacity": "1",
+        "importOpacity": "1",
+        "featureStories": 4,
+        "featureTitles": [
+          "Bring in a repository your way.",
+          "Read the structure without reading every file.",
+          "Follow how the parts connect.",
+          "Surface structure worth a closer look."
+        ],
+        "revealTotal": 11,
+        "revealVisible": 1,
+        "sampleStats": {
+          "Python files": "6",
+          "Graph nodes": "33",
+          "Graph edges": "47",
+          "Dead-code candidates": "5",
+          "Circular imports": "1"
+        },
+        "navToggleDisplay": "flex",
+        "navExpanded": "false",
+        "siteNavDisplay": "none",
+        "siteNavOpen": false,
+        "navOpenClass": false,
+        "activeElementIsNavToggle": false
+      },
+      "open": {
+        "url": "http://127.0.0.1:8017/",
+        "title": "CodeGraph — Your codebase has a structure. See it.",
+        "innerWidth": 768,
+        "innerHeight": 1024,
+        "scrollY": 0,
+        "scrollWidth": 753,
+        "clientWidth": 753,
+        "bodyScrollWidth": 753,
+        "horizontalOverflow": false,
+        "htmlClasses": "js reveal-ready nav-open",
+        "bodyClasses": "landing-page",
+        "jsEnabled": true,
+        "storyReady": false,
+        "revealReady": true,
+        "h1": "Your codebase has a structure. See it.",
+        "storyHeading": "From a repository folder to a readable graph.",
+        "storyLayoutDisplay": "block",
+        "storyLayoutColumns": "none",
+        "stagePosition": "static",
+        "stageTop": 1118.9,
+        "stageFrameDisplay": "grid",
+        "stageFrameColumns": "330.109px 330.109px",
+        "stageFrameAspect": "auto",
+        "layers": {
+          "folder": {
+            "display": "block",
+            "position": "relative",
+            "opacity": "1",
+            "width": 330.1,
+            "height": 247.6
+          },
+          "structure": {
+            "display": "block",
+            "position": "relative",
+            "opacity": "1",
+            "width": 330.1,
+            "height": 247.6
+          },
+          "relations": {
+            "display": "block",
+            "position": "relative",
+            "opacity": "1",
+            "width": 330.1,
+            "height": 247.6
+          },
+          "graph": {
+            "display": "block",
+            "position": "relative",
+            "opacity": "1",
+            "width": 330.1,
+            "height": 247.6
+          },
+          "import": {
+            "display": "block",
+            "position": "relative",
+            "opacity": "1",
+            "width": 330.1,
+            "height": 247.6
+          }
+        },
+        "stageVars": {
+          "--p-open": "",
+          "--p-emerge": "",
+          "--p-structure": "",
+          "--p-relations-draw": "",
+          "--p-graph-edges": "",
+          "--p-findings": "",
+          "--p-import": "",
+          "--o-folder": "",
+          "--o-structure": "",
+          "--o-relations": "",
+          "--o-graph": "",
+          "--o-import": ""
+        },
+        "activeStepIndex": -1,
+        "activeStepTitle": null,
+        "sceneLabel": "Scene 02",
+        "titleLabel": "Folder opens",
+        "allSteps": [
+          {
+            "display": "list-item",
+            "visible": true,
+            "active": false,
+            "innerOpacity": "1",
+            "title": "A repository is more than a folder of files."
+          },
+          {
+            "display": "list-item",
+            "visible": true,
+            "active": false,
+            "innerOpacity": "1",
+            "title": "Every file reveals its internal structure."
+          },
+          {
+            "display": "list-item",
+            "visible": true,
+            "active": false,
+            "innerOpacity": "1",
+            "title": "Connections become visible."
+          },
+          {
+            "display": "list-item",
+            "visible": true,
+            "active": false,
+            "innerOpacity": "1",
+            "title": "The codebase resolves into a graph."
+          },
+          {
+            "display": "list-item",
+            "visible": true,
+            "active": false,
+            "innerOpacity": "1",
+            "title": "Spot structure worth reviewing."
+          },
+          {
+            "display": "list-item",
+            "visible": true,
+            "active": false,
+            "innerOpacity": "1",
+            "title": "Start from a repository you already have."
+          }
+        ],
+        "folderOpacity": "1",
+        "folderTransform": "matrix(1, 0, 0, 1, -55.7734, -35.6016)",
+        "lidTransform": "none",
+        "sheets": [
+          {
+            "opacity": "1",
+            "transform": "matrix(0.99863, -0.052336, 0.052336, 0.99863, -37, -20.0859)",
+            "left": 67,
+            "top": 1145.6
+          },
+          {
+            "opacity": "1",
+            "transform": "matrix(0.999391, 0.0348995, -0.0348995, 0.999391, -37, -20.0859)",
+            "left": 165.8,
+            "top": 1139.1
+          },
+          {
+            "opacity": "1",
+            "transform": "matrix(0.997564, 0.0697565, -0.0697565, 0.997564, -37, -20.0859)",
+            "left": 263.6,
+            "top": 1144.9
+          },
+          {
+            "opacity": "1",
+            "transform": "matrix(0.999391, -0.0348995, 0.0348995, 0.999391, -37, -20.0859)",
+            "left": 67.3,
+            "top": 1216.9
+          },
+          {
+            "opacity": "1",
+            "transform": "matrix(0.999848, 0.0174524, -0.0174524, 0.999848, -37, -20.0859)",
+            "left": 166.1,
+            "top": 1210.4
+          },
+          {
+            "opacity": "1",
+            "transform": "matrix(0.99863, 0.052336, -0.052336, 0.99863, -37, -20.0859)",
+            "left": 263.9,
+            "top": 1216.2
+          }
+        ],
+        "codeCardTransform": "matrix(1, 0, 0, 1, -127.961, -107.898)",
+        "relationNodesVisibility": "visible",
+        "relationNamesOpacity": "1",
+        "relationDashoffset": "0px",
+        "graphDashoffset": "0px",
+        "findingsOpacity": "1",
+        "importOpacity": "1",
+        "featureStories": 4,
+        "featureTitles": [
+          "Bring in a repository your way.",
+          "Read the structure without reading every file.",
+          "Follow how the parts connect.",
+          "Surface structure worth a closer look."
+        ],
+        "revealTotal": 11,
+        "revealVisible": 1,
+        "sampleStats": {
+          "Python files": "6",
+          "Graph nodes": "33",
+          "Graph edges": "47",
+          "Dead-code candidates": "5",
+          "Circular imports": "1"
+        },
+        "navToggleDisplay": "flex",
+        "navExpanded": "true",
+        "siteNavDisplay": "flex",
+        "siteNavOpen": true,
+        "navOpenClass": false,
+        "activeElementIsNavToggle": false
+      },
+      "afterEscape": {
+        "url": "http://127.0.0.1:8017/",
+        "title": "CodeGraph — Your codebase has a structure. See it.",
+        "innerWidth": 768,
+        "innerHeight": 1024,
+        "scrollY": 0,
+        "scrollWidth": 753,
+        "clientWidth": 753,
+        "bodyScrollWidth": 753,
+        "horizontalOverflow": false,
+        "htmlClasses": "js reveal-ready",
+        "bodyClasses": "landing-page",
+        "jsEnabled": true,
+        "storyReady": false,
+        "revealReady": true,
+        "h1": "Your codebase has a structure. See it.",
+        "storyHeading": "From a repository folder to a readable graph.",
+        "storyLayoutDisplay": "block",
+        "storyLayoutColumns": "none",
+        "stagePosition": "static",
+        "stageTop": 1118.9,
+        "stageFrameDisplay": "grid",
+        "stageFrameColumns": "330.109px 330.109px",
+        "stageFrameAspect": "auto",
+        "layers": {
+          "folder": {
+            "display": "block",
+            "position": "relative",
+            "opacity": "1",
+            "width": 330.1,
+            "height": 247.6
+          },
+          "structure": {
+            "display": "block",
+            "position": "relative",
+            "opacity": "1",
+            "width": 330.1,
+            "height": 247.6
+          },
+          "relations": {
+            "display": "block",
+            "position": "relative",
+            "opacity": "1",
+            "width": 330.1,
+            "height": 247.6
+          },
+          "graph": {
+            "display": "block",
+            "position": "relative",
+            "opacity": "1",
+            "width": 330.1,
+            "height": 247.6
+          },
+          "import": {
+            "display": "block",
+            "position": "relative",
+            "opacity": "1",
+            "width": 330.1,
+            "height": 247.6
+          }
+        },
+        "stageVars": {
+          "--p-open": "",
+          "--p-emerge": "",
+          "--p-structure": "",
+          "--p-relations-draw": "",
+          "--p-graph-edges": "",
+          "--p-findings": "",
+          "--p-import": "",
+          "--o-folder": "",
+          "--o-structure": "",
+          "--o-relations": "",
+          "--o-graph": "",
+          "--o-import": ""
+        },
+        "activeStepIndex": -1,
+        "activeStepTitle": null,
+        "sceneLabel": "Scene 02",
+        "titleLabel": "Folder opens",
+        "allSteps": [
+          {
+            "display": "list-item",
+            "visible": true,
+            "active": false,
+            "innerOpacity": "1",
+            "title": "A repository is more than a folder of files."
+          },
+          {
+            "display": "list-item",
+            "visible": true,
+            "active": false,
+            "innerOpacity": "1",
+            "title": "Every file reveals its internal structure."
+          },
+          {
+            "display": "list-item",
+            "visible": true,
+            "active": false,
+            "innerOpacity": "1",
+            "title": "Connections become visible."
+          },
+          {
+            "display": "list-item",
+            "visible": true,
+            "active": false,
+            "innerOpacity": "1",
+            "title": "The codebase resolves into a graph."
+          },
+          {
+            "display": "list-item",
+            "visible": true,
+            "active": false,
+            "innerOpacity": "1",
+            "title": "Spot structure worth reviewing."
+          },
+          {
+            "display": "list-item",
+            "visible": true,
+            "active": false,
+            "innerOpacity": "1",
+            "title": "Start from a repository you already have."
+          }
+        ],
+        "folderOpacity": "1",
+        "folderTransform": "matrix(1, 0, 0, 1, -55.7734, -35.6016)",
+        "lidTransform": "none",
+        "sheets": [
+          {
+            "opacity": "1",
+            "transform": "matrix(0.99863, -0.052336, 0.052336, 0.99863, -37, -20.0859)",
+            "left": 67,
+            "top": 1145.6
+          },
+          {
+            "opacity": "1",
+            "transform": "matrix(0.999391, 0.0348995, -0.0348995, 0.999391, -37, -20.0859)",
+            "left": 165.8,
+            "top": 1139.1
+          },
+          {
+            "opacity": "1",
+            "transform": "matrix(0.997564, 0.0697565, -0.0697565, 0.997564, -37, -20.0859)",
+            "left": 263.6,
+            "top": 1144.9
+          },
+          {
+            "opacity": "1",
+            "transform": "matrix(0.999391, -0.0348995, 0.0348995, 0.999391, -37, -20.0859)",
+            "left": 67.3,
+            "top": 1216.9
+          },
+          {
+            "opacity": "1",
+            "transform": "matrix(0.999848, 0.0174524, -0.0174524, 0.999848, -37, -20.0859)",
+            "left": 166.1,
+            "top": 1210.4
+          },
+          {
+            "opacity": "1",
+            "transform": "matrix(0.99863, 0.052336, -0.052336, 0.99863, -37, -20.0859)",
+            "left": 263.9,
+            "top": 1216.2
+          }
+        ],
+        "codeCardTransform": "matrix(1, 0, 0, 1, -127.961, -107.898)",
+        "relationNodesVisibility": "visible",
+        "relationNamesOpacity": "1",
+        "relationDashoffset": "0px",
+        "graphDashoffset": "0px",
+        "findingsOpacity": "1",
+        "importOpacity": "1",
+        "featureStories": 4,
+        "featureTitles": [
+          "Bring in a repository your way.",
+          "Read the structure without reading every file.",
+          "Follow how the parts connect.",
+          "Surface structure worth a closer look."
+        ],
+        "revealTotal": 11,
+        "revealVisible": 1,
+        "sampleStats": {
+          "Python files": "6",
+          "Graph nodes": "33",
+          "Graph edges": "47",
+          "Dead-code candidates": "5",
+          "Circular imports": "1"
+        },
+        "navToggleDisplay": "flex",
+        "navExpanded": "false",
+        "siteNavDisplay": "none",
+        "siteNavOpen": false,
+        "navOpenClass": false,
+        "activeElementIsNavToggle": true
+      },
+      "afterOutsideClick": {
+        "url": "http://127.0.0.1:8017/",
+        "title": "CodeGraph — Your codebase has a structure. See it.",
+        "innerWidth": 768,
+        "innerHeight": 1024,
+        "scrollY": 0,
+        "scrollWidth": 753,
+        "clientWidth": 753,
+        "bodyScrollWidth": 753,
+        "horizontalOverflow": false,
+        "htmlClasses": "js reveal-ready",
+        "bodyClasses": "landing-page",
+        "jsEnabled": true,
+        "storyReady": false,
+        "revealReady": true,
+        "h1": "Your codebase has a structure. See it.",
+        "storyHeading": "From a repository folder to a readable graph.",
+        "storyLayoutDisplay": "block",
+        "storyLayoutColumns": "none",
+        "stagePosition": "static",
+        "stageTop": 1118.9,
+        "stageFrameDisplay": "grid",
+        "stageFrameColumns": "330.109px 330.109px",
+        "stageFrameAspect": "auto",
+        "layers": {
+          "folder": {
+            "display": "block",
+            "position": "relative",
+            "opacity": "1",
+            "width": 330.1,
+            "height": 247.6
+          },
+          "structure": {
+            "display": "block",
+            "position": "relative",
+            "opacity": "1",
+            "width": 330.1,
+            "height": 247.6
+          },
+          "relations": {
+            "display": "block",
+            "position": "relative",
+            "opacity": "1",
+            "width": 330.1,
+            "height": 247.6
+          },
+          "graph": {
+            "display": "block",
+            "position": "relative",
+            "opacity": "1",
+            "width": 330.1,
+            "height": 247.6
+          },
+          "import": {
+            "display": "block",
+            "position": "relative",
+            "opacity": "1",
+            "width": 330.1,
+            "height": 247.6
+          }
+        },
+        "stageVars": {
+          "--p-open": "",
+          "--p-emerge": "",
+          "--p-structure": "",
+          "--p-relations-draw": "",
+          "--p-graph-edges": "",
+          "--p-findings": "",
+          "--p-import": "",
+          "--o-folder": "",
+          "--o-structure": "",
+          "--o-relations": "",
+          "--o-graph": "",
+          "--o-import": ""
+        },
+        "activeStepIndex": -1,
+        "activeStepTitle": null,
+        "sceneLabel": "Scene 02",
+        "titleLabel": "Folder opens",
+        "allSteps": [
+          {
+            "display": "list-item",
+            "visible": true,
+            "active": false,
+            "innerOpacity": "1",
+            "title": "A repository is more than a folder of files."
+          },
+          {
+            "display": "list-item",
+            "visible": true,
+            "active": false,
+            "innerOpacity": "1",
+            "title": "Every file reveals its internal structure."
+          },
+          {
+            "display": "list-item",
+            "visible": true,
+            "active": false,
+            "innerOpacity": "1",
+            "title": "Connections become visible."
+          },
+          {
+            "display": "list-item",
+            "visible": true,
+            "active": false,
+            "innerOpacity": "1",
+            "title": "The codebase resolves into a graph."
+          },
+          {
+            "display": "list-item",
+            "visible": true,
+            "active": false,
+            "innerOpacity": "1",
+            "title": "Spot structure worth reviewing."
+          },
+          {
+            "display": "list-item",
+            "visible": true,
+            "active": false,
+            "innerOpacity": "1",
+            "title": "Start from a repository you already have."
+          }
+        ],
+        "folderOpacity": "1",
+        "folderTransform": "matrix(1, 0, 0, 1, -55.7734, -35.6016)",
+        "lidTransform": "none",
+        "sheets": [
+          {
+            "opacity": "1",
+            "transform": "matrix(0.99863, -0.052336, 0.052336, 0.99863, -37, -20.0859)",
+            "left": 67,
+            "top": 1145.6
+          },
+          {
+            "opacity": "1",
+            "transform": "matrix(0.999391, 0.0348995, -0.0348995, 0.999391, -37, -20.0859)",
+            "left": 165.8,
+            "top": 1139.1
+          },
+          {
+            "opacity": "1",
+            "transform": "matrix(0.997564, 0.0697565, -0.0697565, 0.997564, -37, -20.0859)",
+            "left": 263.6,
+            "top": 1144.9
+          },
+          {
+            "opacity": "1",
+            "transform": "matrix(0.999391, -0.0348995, 0.0348995, 0.999391, -37, -20.0859)",
+            "left": 67.3,
+            "top": 1216.9
+          },
+          {
+            "opacity": "1",
+            "transform": "matrix(0.999848, 0.0174524, -0.0174524, 0.999848, -37, -20.0859)",
+            "left": 166.1,
+            "top": 1210.4
+          },
+          {
+            "opacity": "1",
+            "transform": "matrix(0.99863, 0.052336, -0.052336, 0.99863, -37, -20.0859)",
+            "left": 263.9,
+            "top": 1216.2
+          }
+        ],
+        "codeCardTransform": "matrix(1, 0, 0, 1, -127.961, -107.898)",
+        "relationNodesVisibility": "visible",
+        "relationNamesOpacity": "1",
+        "relationDashoffset": "0px",
+        "graphDashoffset": "0px",
+        "findingsOpacity": "1",
+        "importOpacity": "1",
+        "featureStories": 4,
+        "featureTitles": [
+          "Bring in a repository your way.",
+          "Read the structure without reading every file.",
+          "Follow how the parts connect.",
+          "Surface structure worth a closer look."
+        ],
+        "revealTotal": 11,
+        "revealVisible": 1,
+        "sampleStats": {
+          "Python files": "6",
+          "Graph nodes": "33",
+          "Graph edges": "47",
+          "Dead-code candidates": "5",
+          "Circular imports": "1"
+        },
+        "navToggleDisplay": "flex",
+        "navExpanded": "false",
+        "siteNavDisplay": "none",
+        "siteNavOpen": false,
+        "navOpenClass": false,
+        "activeElementIsNavToggle": true
+      },
+      "consoleErrors": [],
+      "logErrors": [],
+      "badResponses": []
+    },
+    "landingWidthSweep": [
+      {
+        "width": 1440,
+        "height": 1000,
+        "horizontalOverflow": false,
+        "scrollWidth": 1425,
+        "clientWidth": 1425,
+        "bodyScrollWidth": 1425,
+        "htmlClasses": "js reveal-ready story-ready",
+        "storyReady": true,
+        "storyLayoutDisplay": "grid",
+        "stageFrameDisplay": "block",
+        "stagePosition": "sticky",
+        "layerPositions": {
+          "folder": "absolute",
+          "structure": "absolute",
+          "relations": "absolute",
+          "graph": "absolute",
+          "import": "absolute"
+        },
+        "layerOpacities": {
+          "folder": "1",
+          "structure": "0",
+          "relations": "0",
+          "graph": "0",
+          "import": "0"
+        },
+        "navToggleDisplay": "none",
+        "siteNavDisplay": "flex",
+        "stepsVisible": 6,
+        "revealHiddenBecauseNoRevealReady": false,
+        "errors": {
+          "consoleErrors": [],
+          "logErrors": [],
+          "badResponses": []
+        }
+      },
+      {
+        "width": 1280,
+        "height": 900,
+        "horizontalOverflow": false,
+        "scrollWidth": 1265,
+        "clientWidth": 1265,
+        "bodyScrollWidth": 1265,
+        "htmlClasses": "js reveal-ready story-ready",
+        "storyReady": true,
+        "storyLayoutDisplay": "grid",
+        "stageFrameDisplay": "block",
+        "stagePosition": "sticky",
+        "layerPositions": {
+          "folder": "absolute",
+          "structure": "absolute",
+          "relations": "absolute",
+          "graph": "absolute",
+          "import": "absolute"
+        },
+        "layerOpacities": {
+          "folder": "1",
+          "structure": "0",
+          "relations": "0",
+          "graph": "0",
+          "import": "0"
+        },
+        "navToggleDisplay": "none",
+        "siteNavDisplay": "flex",
+        "stepsVisible": 6,
+        "revealHiddenBecauseNoRevealReady": false,
+        "errors": {
+          "consoleErrors": [],
+          "logErrors": [],
+          "badResponses": []
+        }
+      },
+      {
+        "width": 1024,
+        "height": 800,
+        "horizontalOverflow": false,
+        "scrollWidth": 1009,
+        "clientWidth": 1009,
+        "bodyScrollWidth": 1009,
+        "htmlClasses": "js reveal-ready story-ready",
+        "storyReady": true,
+        "storyLayoutDisplay": "grid",
+        "stageFrameDisplay": "block",
+        "stagePosition": "sticky",
+        "layerPositions": {
+          "folder": "absolute",
+          "structure": "absolute",
+          "relations": "absolute",
+          "graph": "absolute",
+          "import": "absolute"
+        },
+        "layerOpacities": {
+          "folder": "1",
+          "structure": "0",
+          "relations": "0",
+          "graph": "0",
+          "import": "0"
+        },
+        "navToggleDisplay": "none",
+        "siteNavDisplay": "flex",
+        "stepsVisible": 6,
+        "revealHiddenBecauseNoRevealReady": false,
+        "errors": {
+          "consoleErrors": [],
+          "logErrors": [],
+          "badResponses": []
+        }
+      },
+      {
+        "width": 960,
+        "height": 800,
+        "horizontalOverflow": false,
+        "scrollWidth": 945,
+        "clientWidth": 945,
+        "bodyScrollWidth": 945,
+        "htmlClasses": "js reveal-ready story-ready",
+        "storyReady": true,
+        "storyLayoutDisplay": "grid",
+        "stageFrameDisplay": "block",
+        "stagePosition": "sticky",
+        "layerPositions": {
+          "folder": "absolute",
+          "structure": "absolute",
+          "relations": "absolute",
+          "graph": "absolute",
+          "import": "absolute"
+        },
+        "layerOpacities": {
+          "folder": "1",
+          "structure": "0",
+          "relations": "0",
+          "graph": "0",
+          "import": "0"
+        },
+        "navToggleDisplay": "none",
+        "siteNavDisplay": "flex",
+        "stepsVisible": 6,
+        "revealHiddenBecauseNoRevealReady": false,
+        "errors": {
+          "consoleErrors": [],
+          "logErrors": [],
+          "badResponses": []
+        }
+      },
+      {
+        "width": 901,
+        "height": 800,
+        "horizontalOverflow": false,
+        "scrollWidth": 886,
+        "clientWidth": 886,
+        "bodyScrollWidth": 886,
+        "htmlClasses": "js reveal-ready story-ready",
+        "storyReady": true,
+        "storyLayoutDisplay": "grid",
+        "stageFrameDisplay": "block",
+        "stagePosition": "sticky",
+        "layerPositions": {
+          "folder": "absolute",
+          "structure": "absolute",
+          "relations": "absolute",
+          "graph": "absolute",
+          "import": "absolute"
+        },
+        "layerOpacities": {
+          "folder": "1",
+          "structure": "0",
+          "relations": "0",
+          "graph": "0",
+          "import": "0"
+        },
+        "navToggleDisplay": "none",
+        "siteNavDisplay": "flex",
+        "stepsVisible": 6,
+        "revealHiddenBecauseNoRevealReady": false,
+        "errors": {
+          "consoleErrors": [],
+          "logErrors": [],
+          "badResponses": []
+        }
+      },
+      {
+        "width": 900,
+        "height": 800,
+        "horizontalOverflow": false,
+        "scrollWidth": 885,
+        "clientWidth": 885,
+        "bodyScrollWidth": 885,
+        "htmlClasses": "js reveal-ready",
+        "storyReady": false,
+        "storyLayoutDisplay": "block",
+        "stageFrameDisplay": "grid",
+        "stagePosition": "static",
+        "layerPositions": {
+          "folder": "relative",
+          "structure": "relative",
+          "relations": "relative",
+          "graph": "relative",
+          "import": "relative"
+        },
+        "layerOpacities": {
+          "folder": "1",
+          "structure": "1",
+          "relations": "1",
+          "graph": "1",
+          "import": "1"
+        },
+        "navToggleDisplay": "none",
+        "siteNavDisplay": "flex",
+        "stepsVisible": 6,
+        "revealHiddenBecauseNoRevealReady": false,
+        "errors": {
+          "consoleErrors": [],
+          "logErrors": [],
+          "badResponses": []
+        }
+      },
+      {
+        "width": 820,
+        "height": 800,
+        "horizontalOverflow": false,
+        "scrollWidth": 805,
+        "clientWidth": 805,
+        "bodyScrollWidth": 805,
+        "htmlClasses": "js reveal-ready",
+        "storyReady": false,
+        "storyLayoutDisplay": "block",
+        "stageFrameDisplay": "grid",
+        "stagePosition": "static",
+        "layerPositions": {
+          "folder": "relative",
+          "structure": "relative",
+          "relations": "relative",
+          "graph": "relative",
+          "import": "relative"
+        },
+        "layerOpacities": {
+          "folder": "1",
+          "structure": "1",
+          "relations": "1",
+          "graph": "1",
+          "import": "1"
+        },
+        "navToggleDisplay": "flex",
+        "siteNavDisplay": "none",
+        "stepsVisible": 6,
+        "revealHiddenBecauseNoRevealReady": false,
+        "errors": {
+          "consoleErrors": [],
+          "logErrors": [],
+          "badResponses": []
+        }
+      },
+      {
+        "width": 768,
+        "height": 1024,
+        "horizontalOverflow": false,
+        "scrollWidth": 753,
+        "clientWidth": 753,
+        "bodyScrollWidth": 753,
+        "htmlClasses": "js reveal-ready",
+        "storyReady": false,
+        "storyLayoutDisplay": "block",
+        "stageFrameDisplay": "grid",
+        "stagePosition": "static",
+        "layerPositions": {
+          "folder": "relative",
+          "structure": "relative",
+          "relations": "relative",
+          "graph": "relative",
+          "import": "relative"
+        },
+        "layerOpacities": {
+          "folder": "1",
+          "structure": "1",
+          "relations": "1",
+          "graph": "1",
+          "import": "1"
+        },
+        "navToggleDisplay": "flex",
+        "siteNavDisplay": "none",
+        "stepsVisible": 6,
+        "revealHiddenBecauseNoRevealReady": false,
+        "errors": {
+          "consoleErrors": [],
+          "logErrors": [],
+          "badResponses": []
+        }
+      },
+      {
+        "width": 640,
+        "height": 900,
+        "horizontalOverflow": false,
+        "scrollWidth": 625,
+        "clientWidth": 625,
+        "bodyScrollWidth": 625,
+        "htmlClasses": "js reveal-ready",
+        "storyReady": false,
+        "storyLayoutDisplay": "block",
+        "stageFrameDisplay": "grid",
+        "stagePosition": "static",
+        "layerPositions": {
+          "folder": "relative",
+          "structure": "relative",
+          "relations": "relative",
+          "graph": "relative",
+          "import": "relative"
+        },
+        "layerOpacities": {
+          "folder": "1",
+          "structure": "1",
+          "relations": "1",
+          "graph": "1",
+          "import": "1"
+        },
+        "navToggleDisplay": "flex",
+        "siteNavDisplay": "none",
+        "stepsVisible": 6,
+        "revealHiddenBecauseNoRevealReady": false,
+        "errors": {
+          "consoleErrors": [],
+          "logErrors": [],
+          "badResponses": []
+        }
+      },
+      {
+        "width": 430,
+        "height": 900,
+        "horizontalOverflow": false,
+        "scrollWidth": 415,
+        "clientWidth": 415,
+        "bodyScrollWidth": 415,
+        "htmlClasses": "js reveal-ready",
+        "storyReady": false,
+        "storyLayoutDisplay": "block",
+        "stageFrameDisplay": "grid",
+        "stagePosition": "static",
+        "layerPositions": {
+          "folder": "relative",
+          "structure": "relative",
+          "relations": "relative",
+          "graph": "relative",
+          "import": "relative"
+        },
+        "layerOpacities": {
+          "folder": "1",
+          "structure": "1",
+          "relations": "1",
+          "graph": "1",
+          "import": "1"
+        },
+        "navToggleDisplay": "flex",
+        "siteNavDisplay": "none",
+        "stepsVisible": 6,
+        "revealHiddenBecauseNoRevealReady": false,
+        "errors": {
+          "consoleErrors": [],
+          "logErrors": [],
+          "badResponses": []
+        }
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "horizontalOverflow": false,
+        "scrollWidth": 375,
+        "clientWidth": 375,
+        "bodyScrollWidth": 375,
+        "htmlClasses": "js reveal-ready",
+        "storyReady": false,
+        "storyLayoutDisplay": "block",
+        "stageFrameDisplay": "grid",
+        "stagePosition": "static",
+        "layerPositions": {
+          "folder": "relative",
+          "structure": "relative",
+          "relations": "relative",
+          "graph": "relative",
+          "import": "relative"
+        },
+        "layerOpacities": {
+          "folder": "1",
+          "structure": "1",
+          "relations": "1",
+          "graph": "1",
+          "import": "1"
+        },
+        "navToggleDisplay": "flex",
+        "siteNavDisplay": "none",
+        "stepsVisible": 6,
+        "revealHiddenBecauseNoRevealReady": false,
+        "errors": {
+          "consoleErrors": [],
+          "logErrors": [],
+          "badResponses": []
+        }
+      },
+      {
+        "width": 375,
+        "height": 812,
+        "horizontalOverflow": false,
+        "scrollWidth": 360,
+        "clientWidth": 360,
+        "bodyScrollWidth": 360,
+        "htmlClasses": "js reveal-ready",
+        "storyReady": false,
+        "storyLayoutDisplay": "block",
+        "stageFrameDisplay": "grid",
+        "stagePosition": "static",
+        "layerPositions": {
+          "folder": "relative",
+          "structure": "relative",
+          "relations": "relative",
+          "graph": "relative",
+          "import": "relative"
+        },
+        "layerOpacities": {
+          "folder": "1",
+          "structure": "1",
+          "relations": "1",
+          "graph": "1",
+          "import": "1"
+        },
+        "navToggleDisplay": "flex",
+        "siteNavDisplay": "none",
+        "stepsVisible": 6,
+        "revealHiddenBecauseNoRevealReady": false,
+        "errors": {
+          "consoleErrors": [],
+          "logErrors": [],
+          "badResponses": []
+        }
+      },
+      {
+        "width": 320,
+        "height": 568,
+        "horizontalOverflow": false,
+        "scrollWidth": 305,
+        "clientWidth": 305,
+        "bodyScrollWidth": 305,
+        "htmlClasses": "js reveal-ready",
+        "storyReady": false,
+        "storyLayoutDisplay": "block",
+        "stageFrameDisplay": "grid",
+        "stagePosition": "static",
+        "layerPositions": {
+          "folder": "relative",
+          "structure": "relative",
+          "relations": "relative",
+          "graph": "relative",
+          "import": "relative"
+        },
+        "layerOpacities": {
+          "folder": "1",
+          "structure": "1",
+          "relations": "1",
+          "graph": "1",
+          "import": "1"
+        },
+        "navToggleDisplay": "flex",
+        "siteNavDisplay": "none",
+        "stepsVisible": 6,
+        "revealHiddenBecauseNoRevealReady": false,
+        "errors": {
+          "consoleErrors": [],
+          "logErrors": [],
+          "badResponses": []
+        }
+      }
+    ],
+    "landingMobileStaticStory": {
+      "storyReady": false,
+      "stageFrameDisplay": "grid",
+      "storyLayoutDisplay": "block",
+      "layerPositions": {
+        "folder": "relative",
+        "structure": "relative",
+        "relations": "relative",
+        "graph": "relative",
+        "import": "relative"
+      },
+      "layers": {
+        "folder": {
+          "display": "block",
+          "position": "relative",
+          "opacity": "1",
+          "width": 335,
+          "height": 251.3
+        },
+        "structure": {
+          "display": "block",
+          "position": "relative",
+          "opacity": "1",
+          "width": 335,
+          "height": 251.3
+        },
+        "relations": {
+          "display": "block",
+          "position": "relative",
+          "opacity": "1",
+          "width": 335,
+          "height": 251.3
+        },
+        "graph": {
+          "display": "block",
+          "position": "relative",
+          "opacity": "1",
+          "width": 335,
+          "height": 251.3
+        },
+        "import": {
+          "display": "block",
+          "position": "relative",
+          "opacity": "1",
+          "width": 335,
+          "height": 402.7
+        }
+      },
+      "horizontalOverflow": false,
+      "allStepsVisible": true
+    },
+    "anonymousIndex": {
+      "url": "http://127.0.0.1:8017/login/?next=/analyzer/index/",
+      "hasShell": false,
+      "consoleErrors": [],
+      "logErrors": [],
+      "badResponses": []
+    },
+    "anonymousHistory": {
+      "url": "http://127.0.0.1:8017/login/?next=/analyzer/history/",
+      "hasShell": false,
+      "consoleErrors": [],
+      "logErrors": [],
+      "badResponses": []
+    },
+    "anonymousLanding": {
+      "url": "http://127.0.0.1:8017/",
+      "hasShell": false,
+      "consoleErrors": [],
+      "logErrors": [],
+      "badResponses": []
+    },
+    "login": {
+      "url": "http://127.0.0.1:8017/analyzer/index/",
+      "hasShell": true,
+      "consoleErrors": [],
+      "logErrors": [],
+      "badResponses": []
+    },
+    "desktop1440Expanded": {
+      "measurements": {
+        "url": "http://127.0.0.1:8017/analyzer/index/",
+        "title": "CodeGraph — Codebase Knowledge Graph",
+        "innerWidth": 1440,
+        "innerHeight": 1000,
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "horizontalOverflow": false,
+        "bodyScrollWidth": 1440,
+        "htmlClasses": "js",
+        "bodyClasses": "app-body",
+        "bodyOverflow": "clip visible",
+        "storedCollapsed": null,
+        "hasShell": true,
+        "sidebar": {
+          "position": "sticky",
+          "width": 256,
+          "left": 0,
+          "right": 256,
+          "visibility": "visible",
+          "transform": "none"
+        },
+        "mainColumnLeft": 256,
+        "mainColumnWidth": 1184,
+        "desktopToggle": {
+          "display": "flex",
+          "ariaExpanded": "true",
+          "ariaLabel": "Collapse sidebar",
+          "title": "Collapse sidebar"
+        },
+        "mobileTopbar": {
+          "display": "none",
+          "height": 0
+        },
+        "openButton": {
+          "display": "inline-block",
+          "ariaExpanded": "false",
+          "ariaControls": "app-sidebar"
+        },
+        "closeButton": {
+          "display": "none"
+        },
+        "sidebarLabelDisplays": [
+          "block",
+          "block",
+          "block",
+          "block"
+        ],
+        "brandTextDisplay": "block",
+        "sectionLabelDisplay": "block",
+        "accountInfoDisplay": "flex",
+        "username": "phase2_v2_check",
+        "avatar": "P",
+        "logoutHref": "/logout/",
+        "nav": {
+          "home": {
+            "active": true,
+            "ariaCurrent": "page",
+            "href": "/analyzer/index/"
+          },
+          "analysis": {
+            "active": false,
+            "ariaCurrent": null,
+            "href": "/analyzer/index/?section=analysis#analysis"
+          },
+          "history": {
+            "active": false,
+            "ariaCurrent": null,
+            "href": "/analyzer/history/"
+          }
+        },
+        "activeNavStyle": {
+          "background": "rgb(240, 240, 238)",
+          "color": "rgb(21, 21, 21)",
+          "fontWeight": "600",
+          "beforeBackground": "rgb(255, 107, 53)",
+          "beforeWidth": "3px"
+        },
+        "backdrop": {
+          "opacity": "1",
+          "visibility": "visible"
+        },
+        "activeElement": {
+          "tag": "body",
+          "id": null,
+          "navKey": null,
+          "isOpenButton": false,
+          "isCloseButton": false,
+          "isLogout": false
+        },
+        "content": {
+          "h1": "See your codebase before you read a single file.",
+          "heroSub": "Point CodeGraph at any Django / Python project and get an interactive architecture graph — URL flow, model relationships, function call graph, dead code, and circular dependencies — generated automatically.",
+          "analysisSection": true,
+          "cards": 3,
+          "forms": {
+            "sample": true,
+            "upload": true,
+            "github": true
+          },
+          "scanRows": 0,
+          "firstScanName": null,
+          "messages": []
+        },
+        "offenders": []
+      },
+      "consoleErrors": [],
+      "logErrors": [],
+      "badResponses": []
+    },
+    "desktopCollapse": {
+      "collapsed": {
+        "url": "http://127.0.0.1:8017/analyzer/index/",
+        "title": "CodeGraph — Codebase Knowledge Graph",
+        "innerWidth": 1440,
+        "innerHeight": 1000,
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "horizontalOverflow": false,
+        "bodyScrollWidth": 1440,
+        "htmlClasses": "js sidebar-collapsed",
+        "bodyClasses": "app-body",
+        "bodyOverflow": "clip visible",
+        "storedCollapsed": "1",
+        "hasShell": true,
+        "sidebar": {
+          "position": "sticky",
+          "width": 76,
+          "left": 0,
+          "right": 76,
+          "visibility": "visible",
+          "transform": "none"
+        },
+        "mainColumnLeft": 76,
+        "mainColumnWidth": 1364,
+        "desktopToggle": {
+          "display": "flex",
+          "ariaExpanded": "false",
+          "ariaLabel": "Expand sidebar",
+          "title": "Expand sidebar"
+        },
+        "mobileTopbar": {
+          "display": "none",
+          "height": 0
+        },
+        "openButton": {
+          "display": "inline-block",
+          "ariaExpanded": "false",
+          "ariaControls": "app-sidebar"
+        },
+        "closeButton": {
+          "display": "none"
+        },
+        "sidebarLabelDisplays": [
+          "none",
+          "none",
+          "none",
+          "none"
+        ],
+        "brandTextDisplay": "none",
+        "sectionLabelDisplay": "none",
+        "accountInfoDisplay": "none",
+        "username": "phase2_v2_check",
+        "avatar": "P",
+        "logoutHref": "/logout/",
+        "nav": {
+          "home": {
+            "active": true,
+            "ariaCurrent": "page",
+            "href": "/analyzer/index/"
+          },
+          "analysis": {
+            "active": false,
+            "ariaCurrent": null,
+            "href": "/analyzer/index/?section=analysis#analysis"
+          },
+          "history": {
+            "active": false,
+            "ariaCurrent": null,
+            "href": "/analyzer/history/"
+          }
+        },
+        "activeNavStyle": {
+          "background": "rgb(240, 240, 238)",
+          "color": "rgb(21, 21, 21)",
+          "fontWeight": "600",
+          "beforeBackground": "rgb(255, 107, 53)",
+          "beforeWidth": "3px"
+        },
+        "backdrop": {
+          "opacity": "1",
+          "visibility": "visible"
+        },
+        "activeElement": {
+          "tag": "button",
+          "id": null,
+          "navKey": null,
+          "isOpenButton": false,
+          "isCloseButton": false,
+          "isLogout": false
+        },
+        "content": {
+          "h1": "See your codebase before you read a single file.",
+          "heroSub": "Point CodeGraph at any Django / Python project and get an interactive architecture graph — URL flow, model relationships, function call graph, dead code, and circular dependencies — generated automatically.",
+          "analysisSection": true,
+          "cards": 3,
+          "forms": {
+            "sample": true,
+            "upload": true,
+            "github": true
+          },
+          "scanRows": 0,
+          "firstScanName": null,
+          "messages": []
+        },
+        "offenders": []
+      },
+      "reloadCollapsed": {
+        "url": "http://127.0.0.1:8017/analyzer/index/",
+        "title": "CodeGraph — Codebase Knowledge Graph",
+        "innerWidth": 1440,
+        "innerHeight": 1000,
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "horizontalOverflow": false,
+        "bodyScrollWidth": 1440,
+        "htmlClasses": "js sidebar-collapsed",
+        "bodyClasses": "app-body",
+        "bodyOverflow": "clip visible",
+        "storedCollapsed": "1",
+        "hasShell": true,
+        "sidebar": {
+          "position": "sticky",
+          "width": 76,
+          "left": 0,
+          "right": 76,
+          "visibility": "visible",
+          "transform": "none"
+        },
+        "mainColumnLeft": 76,
+        "mainColumnWidth": 1364,
+        "desktopToggle": {
+          "display": "flex",
+          "ariaExpanded": "false",
+          "ariaLabel": "Expand sidebar",
+          "title": "Expand sidebar"
+        },
+        "mobileTopbar": {
+          "display": "none",
+          "height": 0
+        },
+        "openButton": {
+          "display": "inline-block",
+          "ariaExpanded": "false",
+          "ariaControls": "app-sidebar"
+        },
+        "closeButton": {
+          "display": "none"
+        },
+        "sidebarLabelDisplays": [
+          "none",
+          "none",
+          "none",
+          "none"
+        ],
+        "brandTextDisplay": "none",
+        "sectionLabelDisplay": "none",
+        "accountInfoDisplay": "none",
+        "username": "phase2_v2_check",
+        "avatar": "P",
+        "logoutHref": "/logout/",
+        "nav": {
+          "home": {
+            "active": true,
+            "ariaCurrent": "page",
+            "href": "/analyzer/index/"
+          },
+          "analysis": {
+            "active": false,
+            "ariaCurrent": null,
+            "href": "/analyzer/index/?section=analysis#analysis"
+          },
+          "history": {
+            "active": false,
+            "ariaCurrent": null,
+            "href": "/analyzer/history/"
+          }
+        },
+        "activeNavStyle": {
+          "background": "rgb(240, 240, 238)",
+          "color": "rgb(21, 21, 21)",
+          "fontWeight": "600",
+          "beforeBackground": "rgb(255, 107, 53)",
+          "beforeWidth": "3px"
+        },
+        "backdrop": {
+          "opacity": "1",
+          "visibility": "visible"
+        },
+        "activeElement": {
+          "tag": "body",
+          "id": null,
+          "navKey": null,
+          "isOpenButton": false,
+          "isCloseButton": false,
+          "isLogout": false
+        },
+        "content": {
+          "h1": "See your codebase before you read a single file.",
+          "heroSub": "Point CodeGraph at any Django / Python project and get an interactive architecture graph — URL flow, model relationships, function call graph, dead code, and circular dependencies — generated automatically.",
+          "analysisSection": true,
+          "cards": 3,
+          "forms": {
+            "sample": true,
+            "upload": true,
+            "github": true
+          },
+          "scanRows": 0,
+          "firstScanName": null,
+          "messages": []
+        },
+        "offenders": []
+      },
+      "expandedAgain": {
+        "url": "http://127.0.0.1:8017/analyzer/index/",
+        "title": "CodeGraph — Codebase Knowledge Graph",
+        "innerWidth": 1440,
+        "innerHeight": 1000,
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "horizontalOverflow": false,
+        "bodyScrollWidth": 1440,
+        "htmlClasses": "js",
+        "bodyClasses": "app-body",
+        "bodyOverflow": "clip visible",
+        "storedCollapsed": "0",
+        "hasShell": true,
+        "sidebar": {
+          "position": "sticky",
+          "width": 256,
+          "left": 0,
+          "right": 256,
+          "visibility": "visible",
+          "transform": "none"
+        },
+        "mainColumnLeft": 256,
+        "mainColumnWidth": 1184,
+        "desktopToggle": {
+          "display": "flex",
+          "ariaExpanded": "true",
+          "ariaLabel": "Collapse sidebar",
+          "title": "Collapse sidebar"
+        },
+        "mobileTopbar": {
+          "display": "none",
+          "height": 0
+        },
+        "openButton": {
+          "display": "inline-block",
+          "ariaExpanded": "false",
+          "ariaControls": "app-sidebar"
+        },
+        "closeButton": {
+          "display": "none"
+        },
+        "sidebarLabelDisplays": [
+          "block",
+          "block",
+          "block",
+          "block"
+        ],
+        "brandTextDisplay": "block",
+        "sectionLabelDisplay": "block",
+        "accountInfoDisplay": "flex",
+        "username": "phase2_v2_check",
+        "avatar": "P",
+        "logoutHref": "/logout/",
+        "nav": {
+          "home": {
+            "active": true,
+            "ariaCurrent": "page",
+            "href": "/analyzer/index/"
+          },
+          "analysis": {
+            "active": false,
+            "ariaCurrent": null,
+            "href": "/analyzer/index/?section=analysis#analysis"
+          },
+          "history": {
+            "active": false,
+            "ariaCurrent": null,
+            "href": "/analyzer/history/"
+          }
+        },
+        "activeNavStyle": {
+          "background": "rgb(240, 240, 238)",
+          "color": "rgb(21, 21, 21)",
+          "fontWeight": "600",
+          "beforeBackground": "rgb(255, 107, 53)",
+          "beforeWidth": "3px"
+        },
+        "backdrop": {
+          "opacity": "1",
+          "visibility": "visible"
+        },
+        "activeElement": {
+          "tag": "body",
+          "id": null,
+          "navKey": null,
+          "isOpenButton": false,
+          "isCloseButton": false,
+          "isLogout": false
+        },
+        "content": {
+          "h1": "See your codebase before you read a single file.",
+          "heroSub": "Point CodeGraph at any Django / Python project and get an interactive architecture graph — URL flow, model relationships, function call graph, dead code, and circular dependencies — generated automatically.",
+          "analysisSection": true,
+          "cards": 3,
+          "forms": {
+            "sample": true,
+            "upload": true,
+            "github": true
+          },
+          "scanRows": 0,
+          "firstScanName": null,
+          "messages": []
+        },
+        "offenders": []
+      },
+      "collapsedScenario": {
+        "consoleErrors": [],
+        "logErrors": [],
+        "badResponses": []
+      },
+      "persistedScenario": {
+        "consoleErrors": [],
+        "logErrors": [],
+        "badResponses": []
+      },
+      "expandedAgainScenario": {
+        "consoleErrors": [],
+        "logErrors": [],
+        "badResponses": []
+      }
+    },
+    "desktopAnalysis": {
+      "measurements": {
+        "url": "http://127.0.0.1:8017/analyzer/index/?section=analysis#analysis",
+        "title": "CodeGraph — Codebase Knowledge Graph",
+        "innerWidth": 1440,
+        "innerHeight": 1000,
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "horizontalOverflow": false,
+        "bodyScrollWidth": 1440,
+        "htmlClasses": "js",
+        "bodyClasses": "app-body",
+        "bodyOverflow": "clip visible",
+        "storedCollapsed": "0",
+        "hasShell": true,
+        "sidebar": {
+          "position": "sticky",
+          "width": 256,
+          "left": 0,
+          "right": 256,
+          "visibility": "visible",
+          "transform": "none"
+        },
+        "mainColumnLeft": 256,
+        "mainColumnWidth": 1184,
+        "desktopToggle": {
+          "display": "flex",
+          "ariaExpanded": "true",
+          "ariaLabel": "Collapse sidebar",
+          "title": "Collapse sidebar"
+        },
+        "mobileTopbar": {
+          "display": "none",
+          "height": 0
+        },
+        "openButton": {
+          "display": "inline-block",
+          "ariaExpanded": "false",
+          "ariaControls": "app-sidebar"
+        },
+        "closeButton": {
+          "display": "none"
+        },
+        "sidebarLabelDisplays": [
+          "block",
+          "block",
+          "block",
+          "block"
+        ],
+        "brandTextDisplay": "block",
+        "sectionLabelDisplay": "block",
+        "accountInfoDisplay": "flex",
+        "username": "phase2_v2_check",
+        "avatar": "P",
+        "logoutHref": "/logout/",
+        "nav": {
+          "home": {
+            "active": false,
+            "ariaCurrent": null,
+            "href": "/analyzer/index/"
+          },
+          "analysis": {
+            "active": true,
+            "ariaCurrent": "page",
+            "href": "/analyzer/index/?section=analysis#analysis"
+          },
+          "history": {
+            "active": false,
+            "ariaCurrent": null,
+            "href": "/analyzer/history/"
+          }
+        },
+        "activeNavStyle": {
+          "background": "rgb(240, 240, 238)",
+          "color": "rgb(21, 21, 21)",
+          "fontWeight": "600",
+          "beforeBackground": "rgb(255, 107, 53)",
+          "beforeWidth": "3px"
+        },
+        "backdrop": {
+          "opacity": "1",
+          "visibility": "visible"
+        },
+        "activeElement": {
+          "tag": "body",
+          "id": null,
+          "navKey": null,
+          "isOpenButton": false,
+          "isCloseButton": false,
+          "isLogout": false
+        },
+        "content": {
+          "h1": "See your codebase before you read a single file.",
+          "heroSub": "Point CodeGraph at any Django / Python project and get an interactive architecture graph — URL flow, model relationships, function call graph, dead code, and circular dependencies — generated automatically.",
+          "analysisSection": true,
+          "cards": 3,
+          "forms": {
+            "sample": true,
+            "upload": true,
+            "github": true
+          },
+          "scanRows": 0,
+          "firstScanName": null,
+          "messages": []
+        },
+        "offenders": []
+      },
+      "consoleErrors": [],
+      "logErrors": [],
+      "badResponses": []
+    },
+    "messageInShell": {
+      "measurements": {
+        "url": "http://127.0.0.1:8017/analyzer/index/",
+        "title": "CodeGraph — Codebase Knowledge Graph",
+        "innerWidth": 1440,
+        "innerHeight": 1000,
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "horizontalOverflow": false,
+        "bodyScrollWidth": 1440,
+        "htmlClasses": "js",
+        "bodyClasses": "app-body",
+        "bodyOverflow": "clip visible",
+        "storedCollapsed": "0",
+        "hasShell": true,
+        "sidebar": {
+          "position": "sticky",
+          "width": 256,
+          "left": 0,
+          "right": 256,
+          "visibility": "visible",
+          "transform": "none"
+        },
+        "mainColumnLeft": 256,
+        "mainColumnWidth": 1184,
+        "desktopToggle": {
+          "display": "flex",
+          "ariaExpanded": "true",
+          "ariaLabel": "Collapse sidebar",
+          "title": "Collapse sidebar"
+        },
+        "mobileTopbar": {
+          "display": "none",
+          "height": 0
+        },
+        "openButton": {
+          "display": "inline-block",
+          "ariaExpanded": "false",
+          "ariaControls": "app-sidebar"
+        },
+        "closeButton": {
+          "display": "none"
+        },
+        "sidebarLabelDisplays": [
+          "block",
+          "block",
+          "block",
+          "block"
+        ],
+        "brandTextDisplay": "block",
+        "sectionLabelDisplay": "block",
+        "accountInfoDisplay": "flex",
+        "username": "phase2_v2_check",
+        "avatar": "P",
+        "logoutHref": "/logout/",
+        "nav": {
+          "home": {
+            "active": true,
+            "ariaCurrent": "page",
+            "href": "/analyzer/index/"
+          },
+          "analysis": {
+            "active": false,
+            "ariaCurrent": null,
+            "href": "/analyzer/index/?section=analysis#analysis"
+          },
+          "history": {
+            "active": false,
+            "ariaCurrent": null,
+            "href": "/analyzer/history/"
+          }
+        },
+        "activeNavStyle": {
+          "background": "rgb(240, 240, 238)",
+          "color": "rgb(21, 21, 21)",
+          "fontWeight": "600",
+          "beforeBackground": "rgb(255, 107, 53)",
+          "beforeWidth": "3px"
+        },
+        "backdrop": {
+          "opacity": "1",
+          "visibility": "visible"
+        },
+        "activeElement": {
+          "tag": "body",
+          "id": null,
+          "navKey": null,
+          "isOpenButton": false,
+          "isCloseButton": false,
+          "isLogout": false
+        },
+        "content": {
+          "h1": "See your codebase before you read a single file.",
+          "heroSub": "Point CodeGraph at any Django / Python project and get an interactive architecture graph — URL flow, model relationships, function call graph, dead code, and circular dependencies — generated automatically.",
+          "analysisSection": true,
+          "cards": 3,
+          "forms": {
+            "sample": true,
+            "upload": true,
+            "github": true
+          },
+          "scanRows": 0,
+          "firstScanName": null,
+          "messages": [
+            {
+              "className": "app-message app-message-error",
+              "role": "alert",
+              "label": "Error",
+              "text": "Please choose a .zip file to upload."
+            }
+          ]
+        },
+        "offenders": []
+      },
+      "consoleErrors": [],
+      "logErrors": [],
+      "badResponses": []
+    },
+    "graphLegacy": {
+      "url": "http://127.0.0.1:8017/analyzer/graph/20/",
+      "title": "Sample Django Project — CodeGraph",
+      "hasGraphData": true,
+      "graphDataLength": 22259,
+      "hasNetwork": true,
+      "hasDetailPanel": true,
+      "hasLegacyTopbar": true,
+      "hasAppShell": false,
+      "hasAppSidebar": false,
+      "hasSidebarJs": false,
+      "hasShellCss": false,
+      "stylesheets": [
+        "style.css"
+      ],
+      "scripts": [
+        "vis-network.min.js",
+        "graph.js"
+      ],
+      "bodyClasses": "",
+      "consoleErrors": [],
+      "logErrors": [],
+      "badResponses": []
+    },
+    "desktopHistory": {
+      "measurements": {
+        "url": "http://127.0.0.1:8017/analyzer/history/",
+        "title": "CodeGraph — Codebase Knowledge Graph",
+        "innerWidth": 1440,
+        "innerHeight": 1000,
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "horizontalOverflow": false,
+        "bodyScrollWidth": 1440,
+        "htmlClasses": "js",
+        "bodyClasses": "app-body",
+        "bodyOverflow": "clip visible",
+        "storedCollapsed": "0",
+        "hasShell": true,
+        "sidebar": {
+          "position": "sticky",
+          "width": 256,
+          "left": 0,
+          "right": 256,
+          "visibility": "visible",
+          "transform": "none"
+        },
+        "mainColumnLeft": 256,
+        "mainColumnWidth": 1184,
+        "desktopToggle": {
+          "display": "flex",
+          "ariaExpanded": "true",
+          "ariaLabel": "Collapse sidebar",
+          "title": "Collapse sidebar"
+        },
+        "mobileTopbar": {
+          "display": "none",
+          "height": 0
+        },
+        "openButton": {
+          "display": "inline-block",
+          "ariaExpanded": "false",
+          "ariaControls": "app-sidebar"
+        },
+        "closeButton": {
+          "display": "none"
+        },
+        "sidebarLabelDisplays": [
+          "block",
+          "block",
+          "block",
+          "block"
+        ],
+        "brandTextDisplay": "block",
+        "sectionLabelDisplay": "block",
+        "accountInfoDisplay": "flex",
+        "username": "phase2_v2_check",
+        "avatar": "P",
+        "logoutHref": "/logout/",
+        "nav": {
+          "home": {
+            "active": false,
+            "ariaCurrent": null,
+            "href": "/analyzer/index/"
+          },
+          "analysis": {
+            "active": false,
+            "ariaCurrent": null,
+            "href": "/analyzer/index/?section=analysis#analysis"
+          },
+          "history": {
+            "active": true,
+            "ariaCurrent": "page",
+            "href": "/analyzer/history/"
+          }
+        },
+        "activeNavStyle": {
+          "background": "rgb(240, 240, 238)",
+          "color": "rgb(21, 21, 21)",
+          "fontWeight": "600",
+          "beforeBackground": "rgb(255, 107, 53)",
+          "beforeWidth": "3px"
+        },
+        "backdrop": {
+          "opacity": "1",
+          "visibility": "visible"
+        },
+        "activeElement": {
+          "tag": "body",
+          "id": null,
+          "navKey": null,
+          "isOpenButton": false,
+          "isCloseButton": false,
+          "isLogout": false
+        },
+        "content": {
+          "h1": "See your codebase before you read a single file.",
+          "heroSub": "Point CodeGraph at any Django / Python project and get an interactive architecture graph — URL flow, model relationships, function call graph, dead code, and circular dependencies — generated automatically.",
+          "analysisSection": true,
+          "cards": 3,
+          "forms": {
+            "sample": true,
+            "upload": true,
+            "github": true
+          },
+          "scanRows": 1,
+          "firstScanName": "Sample Django Project",
+          "messages": []
+        },
+        "offenders": []
+      },
+      "consoleErrors": [],
+      "logErrors": [],
+      "badResponses": []
+    },
+    "mobile390": {
+      "closed": {
+        "url": "http://127.0.0.1:8017/analyzer/index/",
+        "title": "CodeGraph — Codebase Knowledge Graph",
+        "innerWidth": 390,
+        "innerHeight": 844,
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "horizontalOverflow": false,
+        "bodyScrollWidth": 390,
+        "htmlClasses": "js",
+        "bodyClasses": "app-body",
+        "bodyOverflow": "clip visible",
+        "storedCollapsed": "0",
+        "hasShell": true,
+        "sidebar": {
+          "position": "fixed",
+          "width": 286,
+          "left": -300.3,
+          "right": -14.3,
+          "visibility": "hidden",
+          "transform": "matrix(1, 0, 0, 1, -300.3, 0)"
+        },
+        "mainColumnLeft": 0,
+        "mainColumnWidth": 390,
+        "desktopToggle": {
+          "display": "none",
+          "ariaExpanded": "true",
+          "ariaLabel": "Collapse sidebar",
+          "title": "Collapse sidebar"
+        },
+        "mobileTopbar": {
+          "display": "flex",
+          "height": 64
+        },
+        "openButton": {
+          "display": "flex",
+          "ariaExpanded": "false",
+          "ariaControls": "app-sidebar"
+        },
+        "closeButton": {
+          "display": "flex"
+        },
+        "sidebarLabelDisplays": [
+          "block",
+          "block",
+          "block",
+          "block"
+        ],
+        "brandTextDisplay": "block",
+        "sectionLabelDisplay": "block",
+        "accountInfoDisplay": "flex",
+        "username": "phase2_v2_check",
+        "avatar": "P",
+        "logoutHref": "/logout/",
+        "nav": {
+          "home": {
+            "active": true,
+            "ariaCurrent": "page",
+            "href": "/analyzer/index/"
+          },
+          "analysis": {
+            "active": false,
+            "ariaCurrent": null,
+            "href": "/analyzer/index/?section=analysis#analysis"
+          },
+          "history": {
+            "active": false,
+            "ariaCurrent": null,
+            "href": "/analyzer/history/"
+          }
+        },
+        "activeNavStyle": {
+          "background": "rgb(240, 240, 238)",
+          "color": "rgb(21, 21, 21)",
+          "fontWeight": "600",
+          "beforeBackground": "rgb(255, 107, 53)",
+          "beforeWidth": "3px"
+        },
+        "backdrop": {
+          "opacity": "0",
+          "visibility": "hidden"
+        },
+        "activeElement": {
+          "tag": "body",
+          "id": null,
+          "navKey": null,
+          "isOpenButton": false,
+          "isCloseButton": false,
+          "isLogout": false
+        },
+        "content": {
+          "h1": "See your codebase before you read a single file.",
+          "heroSub": "Point CodeGraph at any Django / Python project and get an interactive architecture graph — URL flow, model relationships, function call graph, dead code, and circular dependencies — generated automatically.",
+          "analysisSection": true,
+          "cards": 3,
+          "forms": {
+            "sample": true,
+            "upload": true,
+            "github": true
+          },
+          "scanRows": 1,
+          "firstScanName": "Sample Django Project",
+          "messages": []
+        },
+        "offenders": []
+      },
+      "closedScenario": {
+        "consoleErrors": [],
+        "logErrors": [],
+        "badResponses": []
+      },
+      "focusOnOpenSync": {
+        "activeIsClose": true,
+        "activeInSidebar": true,
+        "bodyOpen": true
+      },
+      "open": {
+        "url": "http://127.0.0.1:8017/analyzer/index/",
+        "title": "CodeGraph — Codebase Knowledge Graph",
+        "innerWidth": 390,
+        "innerHeight": 844,
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "horizontalOverflow": false,
+        "bodyScrollWidth": 390,
+        "htmlClasses": "js",
+        "bodyClasses": "app-body drawer-open",
+        "bodyOverflow": "hidden",
+        "storedCollapsed": "0",
+        "hasShell": true,
+        "sidebar": {
+          "position": "fixed",
+          "width": 286,
+          "left": 0,
+          "right": 286,
+          "visibility": "visible",
+          "transform": "matrix(1, 0, 0, 1, 0, 0)"
+        },
+        "mainColumnLeft": 0,
+        "mainColumnWidth": 390,
+        "desktopToggle": {
+          "display": "none",
+          "ariaExpanded": "true",
+          "ariaLabel": "Collapse sidebar",
+          "title": "Collapse sidebar"
+        },
+        "mobileTopbar": {
+          "display": "flex",
+          "height": 64
+        },
+        "openButton": {
+          "display": "flex",
+          "ariaExpanded": "true",
+          "ariaControls": "app-sidebar"
+        },
+        "closeButton": {
+          "display": "flex"
+        },
+        "sidebarLabelDisplays": [
+          "block",
+          "block",
+          "block",
+          "block"
+        ],
+        "brandTextDisplay": "block",
+        "sectionLabelDisplay": "block",
+        "accountInfoDisplay": "flex",
+        "username": "phase2_v2_check",
+        "avatar": "P",
+        "logoutHref": "/logout/",
+        "nav": {
+          "home": {
+            "active": true,
+            "ariaCurrent": "page",
+            "href": "/analyzer/index/"
+          },
+          "analysis": {
+            "active": false,
+            "ariaCurrent": null,
+            "href": "/analyzer/index/?section=analysis#analysis"
+          },
+          "history": {
+            "active": false,
+            "ariaCurrent": null,
+            "href": "/analyzer/history/"
+          }
+        },
+        "activeNavStyle": {
+          "background": "rgb(240, 240, 238)",
+          "color": "rgb(21, 21, 21)",
+          "fontWeight": "600",
+          "beforeBackground": "rgb(255, 107, 53)",
+          "beforeWidth": "3px"
+        },
+        "backdrop": {
+          "opacity": "1",
+          "visibility": "visible"
+        },
+        "activeElement": {
+          "tag": "button",
+          "id": null,
+          "navKey": null,
+          "isOpenButton": false,
+          "isCloseButton": true,
+          "isLogout": false
+        },
+        "content": {
+          "h1": "See your codebase before you read a single file.",
+          "heroSub": "Point CodeGraph at any Django / Python project and get an interactive architecture graph — URL flow, model relationships, function call graph, dead code, and circular dependencies — generated automatically.",
+          "analysisSection": true,
+          "cards": 3,
+          "forms": {
+            "sample": true,
+            "upload": true,
+            "github": true
+          },
+          "scanRows": 1,
+          "firstScanName": "Sample Django Project",
+          "messages": []
+        },
+        "offenders": []
+      },
+      "openScenario": {
+        "consoleErrors": [],
+        "logErrors": [],
+        "badResponses": []
+      },
+      "tabTrap": {
+        "focusableCount": 6,
+        "firstIsBrand": true,
+        "lastIsLogout": true,
+        "closeIsFocusable": true,
+        "focusedClose": true,
+        "wrappedBackToLast": true,
+        "wrappedForwardToFirst": true
+      },
+      "afterEscape": {
+        "url": "http://127.0.0.1:8017/analyzer/index/",
+        "title": "CodeGraph — Codebase Knowledge Graph",
+        "innerWidth": 390,
+        "innerHeight": 844,
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "horizontalOverflow": false,
+        "bodyScrollWidth": 390,
+        "htmlClasses": "js",
+        "bodyClasses": "app-body",
+        "bodyOverflow": "clip visible",
+        "storedCollapsed": "0",
+        "hasShell": true,
+        "sidebar": {
+          "position": "fixed",
+          "width": 286,
+          "left": -300.3,
+          "right": -14.3,
+          "visibility": "hidden",
+          "transform": "matrix(1, 0, 0, 1, -300.3, 0)"
+        },
+        "mainColumnLeft": 0,
+        "mainColumnWidth": 390,
+        "desktopToggle": {
+          "display": "none",
+          "ariaExpanded": "true",
+          "ariaLabel": "Collapse sidebar",
+          "title": "Collapse sidebar"
+        },
+        "mobileTopbar": {
+          "display": "flex",
+          "height": 64
+        },
+        "openButton": {
+          "display": "flex",
+          "ariaExpanded": "false",
+          "ariaControls": "app-sidebar"
+        },
+        "closeButton": {
+          "display": "flex"
+        },
+        "sidebarLabelDisplays": [
+          "block",
+          "block",
+          "block",
+          "block"
+        ],
+        "brandTextDisplay": "block",
+        "sectionLabelDisplay": "block",
+        "accountInfoDisplay": "flex",
+        "username": "phase2_v2_check",
+        "avatar": "P",
+        "logoutHref": "/logout/",
+        "nav": {
+          "home": {
+            "active": true,
+            "ariaCurrent": "page",
+            "href": "/analyzer/index/"
+          },
+          "analysis": {
+            "active": false,
+            "ariaCurrent": null,
+            "href": "/analyzer/index/?section=analysis#analysis"
+          },
+          "history": {
+            "active": false,
+            "ariaCurrent": null,
+            "href": "/analyzer/history/"
+          }
+        },
+        "activeNavStyle": {
+          "background": "rgb(240, 240, 238)",
+          "color": "rgb(21, 21, 21)",
+          "fontWeight": "600",
+          "beforeBackground": "rgb(255, 107, 53)",
+          "beforeWidth": "3px"
+        },
+        "backdrop": {
+          "opacity": "0",
+          "visibility": "hidden"
+        },
+        "activeElement": {
+          "tag": "button",
+          "id": null,
+          "navKey": null,
+          "isOpenButton": true,
+          "isCloseButton": false,
+          "isLogout": false
+        },
+        "content": {
+          "h1": "See your codebase before you read a single file.",
+          "heroSub": "Point CodeGraph at any Django / Python project and get an interactive architecture graph — URL flow, model relationships, function call graph, dead code, and circular dependencies — generated automatically.",
+          "analysisSection": true,
+          "cards": 3,
+          "forms": {
+            "sample": true,
+            "upload": true,
+            "github": true
+          },
+          "scanRows": 1,
+          "firstScanName": "Sample Django Project",
+          "messages": []
+        },
+        "offenders": []
+      },
+      "escapeScenario": {
+        "consoleErrors": [],
+        "logErrors": [],
+        "badResponses": []
+      },
+      "afterBackdrop": {
+        "url": "http://127.0.0.1:8017/analyzer/index/",
+        "title": "CodeGraph — Codebase Knowledge Graph",
+        "innerWidth": 390,
+        "innerHeight": 844,
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "horizontalOverflow": false,
+        "bodyScrollWidth": 390,
+        "htmlClasses": "js",
+        "bodyClasses": "app-body",
+        "bodyOverflow": "clip visible",
+        "storedCollapsed": "0",
+        "hasShell": true,
+        "sidebar": {
+          "position": "fixed",
+          "width": 286,
+          "left": -300.3,
+          "right": -14.3,
+          "visibility": "hidden",
+          "transform": "matrix(1, 0, 0, 1, -300.3, 0)"
+        },
+        "mainColumnLeft": 0,
+        "mainColumnWidth": 390,
+        "desktopToggle": {
+          "display": "none",
+          "ariaExpanded": "true",
+          "ariaLabel": "Collapse sidebar",
+          "title": "Collapse sidebar"
+        },
+        "mobileTopbar": {
+          "display": "flex",
+          "height": 64
+        },
+        "openButton": {
+          "display": "flex",
+          "ariaExpanded": "false",
+          "ariaControls": "app-sidebar"
+        },
+        "closeButton": {
+          "display": "flex"
+        },
+        "sidebarLabelDisplays": [
+          "block",
+          "block",
+          "block",
+          "block"
+        ],
+        "brandTextDisplay": "block",
+        "sectionLabelDisplay": "block",
+        "accountInfoDisplay": "flex",
+        "username": "phase2_v2_check",
+        "avatar": "P",
+        "logoutHref": "/logout/",
+        "nav": {
+          "home": {
+            "active": true,
+            "ariaCurrent": "page",
+            "href": "/analyzer/index/"
+          },
+          "analysis": {
+            "active": false,
+            "ariaCurrent": null,
+            "href": "/analyzer/index/?section=analysis#analysis"
+          },
+          "history": {
+            "active": false,
+            "ariaCurrent": null,
+            "href": "/analyzer/history/"
+          }
+        },
+        "activeNavStyle": {
+          "background": "rgb(240, 240, 238)",
+          "color": "rgb(21, 21, 21)",
+          "fontWeight": "600",
+          "beforeBackground": "rgb(255, 107, 53)",
+          "beforeWidth": "3px"
+        },
+        "backdrop": {
+          "opacity": "0",
+          "visibility": "hidden"
+        },
+        "activeElement": {
+          "tag": "button",
+          "id": null,
+          "navKey": null,
+          "isOpenButton": true,
+          "isCloseButton": false,
+          "isLogout": false
+        },
+        "content": {
+          "h1": "See your codebase before you read a single file.",
+          "heroSub": "Point CodeGraph at any Django / Python project and get an interactive architecture graph — URL flow, model relationships, function call graph, dead code, and circular dependencies — generated automatically.",
+          "analysisSection": true,
+          "cards": 3,
+          "forms": {
+            "sample": true,
+            "upload": true,
+            "github": true
+          },
+          "scanRows": 1,
+          "firstScanName": "Sample Django Project",
+          "messages": []
+        },
+        "offenders": []
+      },
+      "backdropScenario": {
+        "consoleErrors": [],
+        "logErrors": [],
+        "badResponses": []
+      },
+      "afterCloseButton": {
+        "url": "http://127.0.0.1:8017/analyzer/index/",
+        "title": "CodeGraph — Codebase Knowledge Graph",
+        "innerWidth": 390,
+        "innerHeight": 844,
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "horizontalOverflow": false,
+        "bodyScrollWidth": 390,
+        "htmlClasses": "js",
+        "bodyClasses": "app-body",
+        "bodyOverflow": "clip visible",
+        "storedCollapsed": "0",
+        "hasShell": true,
+        "sidebar": {
+          "position": "fixed",
+          "width": 286,
+          "left": -300.3,
+          "right": -14.3,
+          "visibility": "hidden",
+          "transform": "matrix(1, 0, 0, 1, -300.3, 0)"
+        },
+        "mainColumnLeft": 0,
+        "mainColumnWidth": 390,
+        "desktopToggle": {
+          "display": "none",
+          "ariaExpanded": "true",
+          "ariaLabel": "Collapse sidebar",
+          "title": "Collapse sidebar"
+        },
+        "mobileTopbar": {
+          "display": "flex",
+          "height": 64
+        },
+        "openButton": {
+          "display": "flex",
+          "ariaExpanded": "false",
+          "ariaControls": "app-sidebar"
+        },
+        "closeButton": {
+          "display": "flex"
+        },
+        "sidebarLabelDisplays": [
+          "block",
+          "block",
+          "block",
+          "block"
+        ],
+        "brandTextDisplay": "block",
+        "sectionLabelDisplay": "block",
+        "accountInfoDisplay": "flex",
+        "username": "phase2_v2_check",
+        "avatar": "P",
+        "logoutHref": "/logout/",
+        "nav": {
+          "home": {
+            "active": true,
+            "ariaCurrent": "page",
+            "href": "/analyzer/index/"
+          },
+          "analysis": {
+            "active": false,
+            "ariaCurrent": null,
+            "href": "/analyzer/index/?section=analysis#analysis"
+          },
+          "history": {
+            "active": false,
+            "ariaCurrent": null,
+            "href": "/analyzer/history/"
+          }
+        },
+        "activeNavStyle": {
+          "background": "rgb(240, 240, 238)",
+          "color": "rgb(21, 21, 21)",
+          "fontWeight": "600",
+          "beforeBackground": "rgb(255, 107, 53)",
+          "beforeWidth": "3px"
+        },
+        "backdrop": {
+          "opacity": "0",
+          "visibility": "hidden"
+        },
+        "activeElement": {
+          "tag": "button",
+          "id": null,
+          "navKey": null,
+          "isOpenButton": true,
+          "isCloseButton": false,
+          "isLogout": false
+        },
+        "content": {
+          "h1": "See your codebase before you read a single file.",
+          "heroSub": "Point CodeGraph at any Django / Python project and get an interactive architecture graph — URL flow, model relationships, function call graph, dead code, and circular dependencies — generated automatically.",
+          "analysisSection": true,
+          "cards": 3,
+          "forms": {
+            "sample": true,
+            "upload": true,
+            "github": true
+          },
+          "scanRows": 1,
+          "firstScanName": "Sample Django Project",
+          "messages": []
+        },
+        "offenders": []
+      },
+      "closeButtonScenario": {
+        "consoleErrors": [],
+        "logErrors": [],
+        "badResponses": []
+      },
+      "afterMobileNav": {
+        "url": "http://127.0.0.1:8017/analyzer/index/?section=analysis#analysis",
+        "title": "CodeGraph — Codebase Knowledge Graph",
+        "innerWidth": 390,
+        "innerHeight": 844,
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "horizontalOverflow": false,
+        "bodyScrollWidth": 390,
+        "htmlClasses": "js",
+        "bodyClasses": "app-body",
+        "bodyOverflow": "clip visible",
+        "storedCollapsed": "0",
+        "hasShell": true,
+        "sidebar": {
+          "position": "fixed",
+          "width": 286,
+          "left": -300.3,
+          "right": -14.3,
+          "visibility": "hidden",
+          "transform": "matrix(1, 0, 0, 1, -300.3, 0)"
+        },
+        "mainColumnLeft": 0,
+        "mainColumnWidth": 390,
+        "desktopToggle": {
+          "display": "none",
+          "ariaExpanded": "true",
+          "ariaLabel": "Collapse sidebar",
+          "title": "Collapse sidebar"
+        },
+        "mobileTopbar": {
+          "display": "flex",
+          "height": 64
+        },
+        "openButton": {
+          "display": "flex",
+          "ariaExpanded": "false",
+          "ariaControls": "app-sidebar"
+        },
+        "closeButton": {
+          "display": "flex"
+        },
+        "sidebarLabelDisplays": [
+          "block",
+          "block",
+          "block",
+          "block"
+        ],
+        "brandTextDisplay": "block",
+        "sectionLabelDisplay": "block",
+        "accountInfoDisplay": "flex",
+        "username": "phase2_v2_check",
+        "avatar": "P",
+        "logoutHref": "/logout/",
+        "nav": {
+          "home": {
+            "active": false,
+            "ariaCurrent": null,
+            "href": "/analyzer/index/"
+          },
+          "analysis": {
+            "active": true,
+            "ariaCurrent": "page",
+            "href": "/analyzer/index/?section=analysis#analysis"
+          },
+          "history": {
+            "active": false,
+            "ariaCurrent": null,
+            "href": "/analyzer/history/"
+          }
+        },
+        "activeNavStyle": {
+          "background": "rgb(240, 240, 238)",
+          "color": "rgb(21, 21, 21)",
+          "fontWeight": "600",
+          "beforeBackground": "rgb(255, 107, 53)",
+          "beforeWidth": "3px"
+        },
+        "backdrop": {
+          "opacity": "0",
+          "visibility": "hidden"
+        },
+        "activeElement": {
+          "tag": "body",
+          "id": null,
+          "navKey": null,
+          "isOpenButton": false,
+          "isCloseButton": false,
+          "isLogout": false
+        },
+        "content": {
+          "h1": "See your codebase before you read a single file.",
+          "heroSub": "Point CodeGraph at any Django / Python project and get an interactive architecture graph — URL flow, model relationships, function call graph, dead code, and circular dependencies — generated automatically.",
+          "analysisSection": true,
+          "cards": 3,
+          "forms": {
+            "sample": true,
+            "upload": true,
+            "github": true
+          },
+          "scanRows": 1,
+          "firstScanName": "Sample Django Project",
+          "messages": []
+        },
+        "offenders": []
+      },
+      "mobileNavScenario": {
+        "consoleErrors": [],
+        "logErrors": [],
+        "badResponses": []
+      }
+    },
+    "mobileResize": {
+      "measurements": {
+        "url": "http://127.0.0.1:8017/analyzer/index/?section=analysis#analysis",
+        "title": "CodeGraph — Codebase Knowledge Graph",
+        "innerWidth": 1024,
+        "innerHeight": 800,
+        "scrollWidth": 1009,
+        "clientWidth": 1009,
+        "horizontalOverflow": false,
+        "bodyScrollWidth": 1009,
+        "htmlClasses": "js",
+        "bodyClasses": "app-body",
+        "bodyOverflow": "clip visible",
+        "storedCollapsed": "0",
+        "hasShell": true,
+        "sidebar": {
+          "position": "sticky",
+          "width": 256,
+          "left": 0,
+          "right": 256,
+          "visibility": "visible",
+          "transform": "none"
+        },
+        "mainColumnLeft": 256,
+        "mainColumnWidth": 753,
+        "desktopToggle": {
+          "display": "flex",
+          "ariaExpanded": "true",
+          "ariaLabel": "Collapse sidebar",
+          "title": "Collapse sidebar"
+        },
+        "mobileTopbar": {
+          "display": "none",
+          "height": 0
+        },
+        "openButton": {
+          "display": "inline-block",
+          "ariaExpanded": "false",
+          "ariaControls": "app-sidebar"
+        },
+        "closeButton": {
+          "display": "none"
+        },
+        "sidebarLabelDisplays": [
+          "block",
+          "block",
+          "block",
+          "block"
+        ],
+        "brandTextDisplay": "block",
+        "sectionLabelDisplay": "block",
+        "accountInfoDisplay": "flex",
+        "username": "phase2_v2_check",
+        "avatar": "P",
+        "logoutHref": "/logout/",
+        "nav": {
+          "home": {
+            "active": false,
+            "ariaCurrent": null,
+            "href": "/analyzer/index/"
+          },
+          "analysis": {
+            "active": true,
+            "ariaCurrent": "page",
+            "href": "/analyzer/index/?section=analysis#analysis"
+          },
+          "history": {
+            "active": false,
+            "ariaCurrent": null,
+            "href": "/analyzer/history/"
+          }
+        },
+        "activeNavStyle": {
+          "background": "rgb(240, 240, 238)",
+          "color": "rgb(21, 21, 21)",
+          "fontWeight": "600",
+          "beforeBackground": "rgb(255, 107, 53)",
+          "beforeWidth": "3px"
+        },
+        "backdrop": {
+          "opacity": "1",
+          "visibility": "visible"
+        },
+        "activeElement": {
+          "tag": "body",
+          "id": null,
+          "navKey": null,
+          "isOpenButton": false,
+          "isCloseButton": false,
+          "isLogout": false
+        },
+        "content": {
+          "h1": "See your codebase before you read a single file.",
+          "heroSub": "Point CodeGraph at any Django / Python project and get an interactive architecture graph — URL flow, model relationships, function call graph, dead code, and circular dependencies — generated automatically.",
+          "analysisSection": true,
+          "cards": 3,
+          "forms": {
+            "sample": true,
+            "upload": true,
+            "github": true
+          },
+          "scanRows": 1,
+          "firstScanName": "Sample Django Project",
+          "messages": []
+        },
+        "offenders": []
+      },
+      "consoleErrors": [],
+      "logErrors": [],
+      "badResponses": []
+    },
+    "widthSweep": [
+      {
+        "width": 1440,
+        "height": 1000,
+        "mobileEmulation": false,
+        "horizontalOverflow": false,
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "sidebar": {
+          "position": "sticky",
+          "width": 256,
+          "left": 0,
+          "right": 256,
+          "visibility": "visible",
+          "transform": "none"
+        },
+        "mobileTopbar": {
+          "display": "none",
+          "height": 0
+        },
+        "desktopToggleDisplay": "flex",
+        "openButtonDisplay": "inline-block",
+        "brandTextDisplay": "block",
+        "mainColumnLeft": 256,
+        "offenders": [],
+        "errors": {
+          "consoleErrors": [],
+          "logErrors": [],
+          "badResponses": []
+        }
+      },
+      {
+        "width": 1280,
+        "height": 900,
+        "mobileEmulation": false,
+        "horizontalOverflow": false,
+        "scrollWidth": 1280,
+        "clientWidth": 1280,
+        "sidebar": {
+          "position": "sticky",
+          "width": 256,
+          "left": 0,
+          "right": 256,
+          "visibility": "visible",
+          "transform": "none"
+        },
+        "mobileTopbar": {
+          "display": "none",
+          "height": 0
+        },
+        "desktopToggleDisplay": "flex",
+        "openButtonDisplay": "inline-block",
+        "brandTextDisplay": "block",
+        "mainColumnLeft": 256,
+        "offenders": [],
+        "errors": {
+          "consoleErrors": [],
+          "logErrors": [],
+          "badResponses": []
+        }
+      },
+      {
+        "width": 1024,
+        "height": 800,
+        "mobileEmulation": false,
+        "horizontalOverflow": false,
+        "scrollWidth": 1009,
+        "clientWidth": 1009,
+        "sidebar": {
+          "position": "sticky",
+          "width": 256,
+          "left": 0,
+          "right": 256,
+          "visibility": "visible",
+          "transform": "none"
+        },
+        "mobileTopbar": {
+          "display": "none",
+          "height": 0
+        },
+        "desktopToggleDisplay": "flex",
+        "openButtonDisplay": "inline-block",
+        "brandTextDisplay": "block",
+        "mainColumnLeft": 256,
+        "offenders": [],
+        "errors": {
+          "consoleErrors": [],
+          "logErrors": [],
+          "badResponses": []
+        }
+      },
+      {
+        "width": 901,
+        "height": 800,
+        "mobileEmulation": false,
+        "horizontalOverflow": false,
+        "scrollWidth": 886,
+        "clientWidth": 886,
+        "sidebar": {
+          "position": "sticky",
+          "width": 256,
+          "left": 0,
+          "right": 256,
+          "visibility": "visible",
+          "transform": "none"
+        },
+        "mobileTopbar": {
+          "display": "none",
+          "height": 0
+        },
+        "desktopToggleDisplay": "flex",
+        "openButtonDisplay": "inline-block",
+        "brandTextDisplay": "block",
+        "mainColumnLeft": 256,
+        "offenders": [],
+        "errors": {
+          "consoleErrors": [],
+          "logErrors": [],
+          "badResponses": []
+        }
+      },
+      {
+        "width": 900,
+        "height": 800,
+        "mobileEmulation": true,
+        "horizontalOverflow": false,
+        "scrollWidth": 900,
+        "clientWidth": 900,
+        "sidebar": {
+          "position": "fixed",
+          "width": 286,
+          "left": -300.3,
+          "right": -14.3,
+          "visibility": "hidden",
+          "transform": "matrix(1, 0, 0, 1, -300.3, 0)"
+        },
+        "mobileTopbar": {
+          "display": "flex",
+          "height": 64
+        },
+        "desktopToggleDisplay": "none",
+        "openButtonDisplay": "flex",
+        "brandTextDisplay": "block",
+        "mainColumnLeft": 0,
+        "offenders": [],
+        "errors": {
+          "consoleErrors": [],
+          "logErrors": [],
+          "badResponses": []
+        }
+      },
+      {
+        "width": 768,
+        "height": 1024,
+        "mobileEmulation": true,
+        "horizontalOverflow": false,
+        "scrollWidth": 768,
+        "clientWidth": 768,
+        "sidebar": {
+          "position": "fixed",
+          "width": 286,
+          "left": -300.3,
+          "right": -14.3,
+          "visibility": "hidden",
+          "transform": "matrix(1, 0, 0, 1, -300.3, 0)"
+        },
+        "mobileTopbar": {
+          "display": "flex",
+          "height": 64
+        },
+        "desktopToggleDisplay": "none",
+        "openButtonDisplay": "flex",
+        "brandTextDisplay": "block",
+        "mainColumnLeft": 0,
+        "offenders": [],
+        "errors": {
+          "consoleErrors": [],
+          "logErrors": [],
+          "badResponses": []
+        }
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "mobileEmulation": true,
+        "horizontalOverflow": false,
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "sidebar": {
+          "position": "fixed",
+          "width": 286,
+          "left": -300.3,
+          "right": -14.3,
+          "visibility": "hidden",
+          "transform": "matrix(1, 0, 0, 1, -300.3, 0)"
+        },
+        "mobileTopbar": {
+          "display": "flex",
+          "height": 64
+        },
+        "desktopToggleDisplay": "none",
+        "openButtonDisplay": "flex",
+        "brandTextDisplay": "block",
+        "mainColumnLeft": 0,
+        "offenders": [],
+        "errors": {
+          "consoleErrors": [],
+          "logErrors": [],
+          "badResponses": []
+        }
+      },
+      {
+        "width": 320,
+        "height": 568,
+        "mobileEmulation": true,
+        "horizontalOverflow": false,
+        "scrollWidth": 320,
+        "clientWidth": 320,
+        "sidebar": {
+          "position": "fixed",
+          "width": 275.2,
+          "left": -288.9,
+          "right": -13.8,
+          "visibility": "hidden",
+          "transform": "matrix(1, 0, 0, 1, -288.947, 0)"
+        },
+        "mobileTopbar": {
+          "display": "flex",
+          "height": 64
+        },
+        "desktopToggleDisplay": "none",
+        "openButtonDisplay": "flex",
+        "brandTextDisplay": "block",
+        "mainColumnLeft": 0,
+        "offenders": [],
+        "errors": {
+          "consoleErrors": [],
+          "logErrors": [],
+          "badResponses": []
+        }
+      }
+    ],
+    "collapsed1280": {
+      "measurements": {
+        "url": "http://127.0.0.1:8017/analyzer/index/",
+        "title": "CodeGraph — Codebase Knowledge Graph",
+        "innerWidth": 1280,
+        "innerHeight": 900,
+        "scrollWidth": 1280,
+        "clientWidth": 1280,
+        "horizontalOverflow": false,
+        "bodyScrollWidth": 1280,
+        "htmlClasses": "js sidebar-collapsed",
+        "bodyClasses": "app-body",
+        "bodyOverflow": "clip visible",
+        "storedCollapsed": "1",
+        "hasShell": true,
+        "sidebar": {
+          "position": "sticky",
+          "width": 76,
+          "left": 0,
+          "right": 76,
+          "visibility": "visible",
+          "transform": "none"
+        },
+        "mainColumnLeft": 76,
+        "mainColumnWidth": 1204,
+        "desktopToggle": {
+          "display": "flex",
+          "ariaExpanded": "false",
+          "ariaLabel": "Expand sidebar",
+          "title": "Expand sidebar"
+        },
+        "mobileTopbar": {
+          "display": "none",
+          "height": 0
+        },
+        "openButton": {
+          "display": "inline-block",
+          "ariaExpanded": "false",
+          "ariaControls": "app-sidebar"
+        },
+        "closeButton": {
+          "display": "none"
+        },
+        "sidebarLabelDisplays": [
+          "none",
+          "none",
+          "none",
+          "none"
+        ],
+        "brandTextDisplay": "none",
+        "sectionLabelDisplay": "none",
+        "accountInfoDisplay": "none",
+        "username": "phase2_v2_check",
+        "avatar": "P",
+        "logoutHref": "/logout/",
+        "nav": {
+          "home": {
+            "active": true,
+            "ariaCurrent": "page",
+            "href": "/analyzer/index/"
+          },
+          "analysis": {
+            "active": false,
+            "ariaCurrent": null,
+            "href": "/analyzer/index/?section=analysis#analysis"
+          },
+          "history": {
+            "active": false,
+            "ariaCurrent": null,
+            "href": "/analyzer/history/"
+          }
+        },
+        "activeNavStyle": {
+          "background": "rgb(240, 240, 238)",
+          "color": "rgb(21, 21, 21)",
+          "fontWeight": "600",
+          "beforeBackground": "rgb(255, 107, 53)",
+          "beforeWidth": "3px"
+        },
+        "backdrop": {
+          "opacity": "1",
+          "visibility": "visible"
+        },
+        "activeElement": {
+          "tag": "body",
+          "id": null,
+          "navKey": null,
+          "isOpenButton": false,
+          "isCloseButton": false,
+          "isLogout": false
+        },
+        "content": {
+          "h1": "See your codebase before you read a single file.",
+          "heroSub": "Point CodeGraph at any Django / Python project and get an interactive architecture graph — URL flow, model relationships, function call graph, dead code, and circular dependencies — generated automatically.",
+          "analysisSection": true,
+          "cards": 3,
+          "forms": {
+            "sample": true,
+            "upload": true,
+            "github": true
+          },
+          "scanRows": 1,
+          "firstScanName": "Sample Django Project",
+          "messages": []
+        },
+        "offenders": []
+      },
+      "consoleErrors": [],
+      "logErrors": [],
+      "badResponses": []
+    },
+    "reducedMotion": {
+      "sidebarTransitionDuration": "1e-05s",
+      "buttonTransitionDuration": "1e-05s",
+      "consoleErrors": [],
+      "logErrors": [],
+      "badResponses": []
+    }
+  },
+  "screenshotDir": "docs/phase-2"
+}

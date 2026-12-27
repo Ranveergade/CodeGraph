@@ -3,9 +3,13 @@ from django.urls import path, include
 from django.conf import settings
 from django.conf.urls.static import static
 
+from analyzer import views as analyzer_views
+
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('', include('analyzer.urls')),
+    path('', analyzer_views.landing, name='landing'),
+    path('analyzer/', include('analyzer.urls')),
+    path('',include('accounts.urls')),
 ]
 
 if settings.DEBUG:

@@ -1,4 +1,5 @@
-{% extends 'analyzer/base.html' %}
+{% extends 'analyzer/app_base.html' %}
+{% load static %}
 {% block title %}CodeGraph — Codebase Knowledge Graph{% endblock %}
 
 {% block content %}
@@ -11,7 +12,7 @@
     </p>
 </section>
 
-<section class="analyze-grid">
+<section class="analyze-grid" id="analysis">
     <div class="card analyze-card">
         <h2>1. Try the sample project</h2>
         <p>A small Django app (models, views, urls, utils) with an intentional
@@ -34,6 +35,29 @@
             <input type="hidden" name="source" value="upload">
             <input type="file" name="project_zip" accept=".zip" required>
             <button type="submit" class="btn btn-secondary">Upload &amp; analyze</button>
+        </form>
+    </div>
+
+    <div class="card analyze-card">
+        <h2>3. Import from GitHub</h2>
+        <p>Paste the URL of a public GitHub repository. CodeGraph downloads
+           the source and parses its Python files with <code>ast</code>
+           &mdash; nothing is executed.</p>
+        <p class="card-hint">Public repositories only. Add
+           <code>/tree/&lt;branch&gt;</code> to analyze a specific branch.</p>
+        <form method="post" action="{% url 'analyzer:github_import' %}"
+              id="github-import-form" class="github-import-form"
+              data-github-import-form data-loading-text="Importing from GitHub...">
+            {% csrf_token %}
+            <label for="github-url-input" class="sr-only">Public GitHub repository URL</label>
+            <input type="url" id="github-url-input" name="github_url"
+                   class="github-url-input"
+                   placeholder="https://github.com/owner/repository"
+                   autocomplete="url" maxlength="2048" required>
+            <button type="submit" class="btn btn-primary"
+                    data-github-import-submit>Import from GitHub</button>
+            <p class="import-status" data-github-import-status
+               role="status" aria-live="polite"></p>
         </form>
     </div>
 </section>
@@ -61,4 +85,8 @@
     <p class="empty-state">No scans yet &mdash; run the sample project above to get started.</p>
     {% endif %}
 </section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{% static 'analyzer/js/import.js' %}" defer></script>
 {% endblock %}

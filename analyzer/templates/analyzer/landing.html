@@ -1,0 +1,732 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeGraph — Your codebase has a structure. See it.</title>
+    <meta name="description" content="CodeGraph maps a Python repository's files, classes, functions, routes and relationships into an interactive graph. Static analysis only — repository code is never executed.">
+    <link rel="icon" type="image/svg+xml" href="{% static 'analyzer/favicon.svg' %}">
+    <script>document.documentElement.classList.add('js');</script>
+    <link rel="stylesheet" href="{% static 'analyzer/css/tokens.css' %}">
+    <link rel="stylesheet" href="{% static 'analyzer/css/landing.css' %}">
+</head>
+<body class="landing-page">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <header class="site-header" data-site-header>
+        <div class="landing-container header-inner">
+            <a href="{% url 'landing' %}" class="wordmark" aria-label="CodeGraph home">
+                <span class="wordmark-mark" aria-hidden="true">&lt;/&gt;</span>
+                <span>CodeGraph</span>
+            </a>
+
+            <button class="nav-toggle" type="button"
+                    data-nav-toggle
+                    aria-controls="site-nav"
+                    aria-expanded="false">
+                <span class="nav-toggle-label">Menu</span>
+                <span class="nav-toggle-icon" aria-hidden="true">
+                    <span></span><span></span>
+                </span>
+            </button>
+
+            <nav class="site-nav" id="site-nav" aria-label="Primary">
+                <ul class="site-nav-links">
+                    <li><a href="#how-it-works">How it works</a></li>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#about">About</a></li>
+                </ul>
+                <div class="site-nav-actions">
+                    {% if user.is_authenticated %}
+                    <a href="{% url 'analyzer:index' %}" class="btn btn-primary btn-small">Open workspace</a>
+                    {% else %}
+                    <a href="{% url 'accounts:login' %}" class="site-nav-login">Login</a>
+                    <a href="{% url 'accounts:register' %}" class="btn btn-primary btn-small">Get started</a>
+                    {% endif %}
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <section class="landing-hero" aria-labelledby="hero-heading">
+            <div class="landing-container hero-copy">
+                <p class="eyebrow">Static Python analysis &middot; repository to graph</p>
+                <h1 id="hero-heading">Your codebase has a structure. <span class="hero-accent">See it.</span></h1>
+                <p class="lead">
+                    Explore repositories, understand relationships and discover how your code fits together.
+                    CodeGraph reads Python source with Python&rsquo;s <code>ast</code> module and maps it into an
+                    interactive graph. Repository code is never executed.
+                </p>
+                <div class="hero-actions">
+                    {% if user.is_authenticated %}
+                    <a href="{% url 'analyzer:index' %}" class="btn btn-primary btn-large">Analyse a repository</a>
+                    <a href="#how-it-works" class="btn btn-secondary btn-large">See how it works</a>
+                    {% else %}
+                    <a href="{% url 'accounts:register' %}" class="btn btn-primary btn-large">Get started</a>
+                    <a href="#how-it-works" class="btn btn-secondary btn-large">See how it works</a>
+                    {% endif %}
+                </div>
+                <ul class="hero-facts" aria-label="What CodeGraph accepts">
+                    <li>Public GitHub repositories</li>
+                    <li>ZIP upload or sample project</li>
+                    <li>Python only</li>
+                </ul>
+            </div>
+
+            <div class="hero-visual" aria-hidden="true">
+                <div class="hero-ring"></div>
+                <div class="hero-folder">
+                    <span class="hf-tab"></span>
+                    <span class="hf-back"></span>
+                    <span class="hf-sheet"></span>
+                    <span class="hf-front">
+                        <span class="hf-label">repository /</span>
+                        <span class="hf-meta">Python source</span>
+                    </span>
+                    <span class="hf-lid"></span>
+                </div>
+                <span class="hero-chip hero-chip-a">models.py</span>
+                <span class="hero-chip hero-chip-b">urls.py</span>
+                <span class="hero-chip hero-chip-c">views.py</span>
+            </div>
+        </section>
+
+        <section class="story-section" id="how-it-works" aria-labelledby="story-heading">
+            <div class="landing-container story-intro" data-reveal>
+                <p class="eyebrow">How it works</p>
+                <h2 id="story-heading">From a repository folder to a readable graph.</h2>
+                <p class="section-lead">
+                    Scroll to follow a repository from a closed folder to the relationships inside it.
+                    Filenames and layout are illustrative; the live graph is a separate workspace.
+                </p>
+            </div>
+
+            <div class="landing-container story-track" data-story-track>
+                <div class="story-layout">
+                    <div class="story-stage-column">
+                        <figure class="story-stage" data-story-stage aria-label="Illustrative scroll sequence showing a repository folder opening into files, code structure, relationships, a dependency graph and findings.">
+                            <div class="stage-frame">
+                                <div class="stage-layer stage-layer-folder" data-stage-layer="folder">
+                                    <span class="layer-tag">Folder opens &middot; files emerge</span>
+                                    <div class="story-folder" aria-hidden="true">
+                                        <span class="sf-lid"></span>
+                                        <span class="sf-back"></span>
+                                        <span class="sf-front"><span class="sf-label">repository /</span></span>
+                                    </div>
+                                    <ul class="file-sheets" aria-hidden="true">
+                                        <li class="file-sheet sheet-1"><strong>urls.py</strong><span>routing</span></li>
+                                        <li class="file-sheet sheet-2"><strong>views.py</strong><span>handlers</span></li>
+                                        <li class="file-sheet sheet-3"><strong>models.py</strong><span>classes</span></li>
+                                        <li class="file-sheet sheet-4"><strong>services.py</strong><span>logic</span></li>
+                                        <li class="file-sheet sheet-5"><strong>utils.py</strong><span>helpers</span></li>
+                                        <li class="file-sheet sheet-6"><strong>main.py</strong><span>entry</span></li>
+                                    </ul>
+                                </div>
+
+                                <div class="stage-layer stage-layer-structure" data-stage-layer="structure">
+                                    <span class="layer-tag">Code structure &middot; parsed from source</span>
+                                    <div class="code-card" aria-hidden="true">
+                                        <div class="code-card-head">
+                                            <span class="code-dots"><i></i><i></i><i></i></span>
+                                            <span>models.py</span>
+                                        </div>
+                                        <pre class="code-block"><code><span class="tok-kw">class</span> <span class="tok-class">Book</span>(models.Model):
+  title = models.CharField(max_length=<span class="tok-num">200</span>)
+  author = models.ForeignKey(<span class="tok-class">Author</span>, ...)
+
+  <span class="tok-kw">def</span> <span class="tok-fn">is_recent</span>(self):
+      <span class="tok-kw">return</span> self.published_year &gt;= <span class="tok-num">2020</span></code></pre>
+                                        <div class="code-tags">
+                                            <span class="tag-pill tag-blue">import</span>
+                                            <span class="tag-pill tag-violet">class</span>
+                                            <span class="tag-pill tag-orange">function</span>
+                                            <span class="tag-pill tag-neutral">method</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="stage-layer stage-layer-relations" data-stage-layer="relations">
+                                    <span class="layer-tag">Relationships &middot; imports, calls &amp; inheritance</span>
+                                    <svg class="stage-svg relation-svg" viewBox="0 0 640 480" aria-hidden="true">
+                                        <path class="rel-edge rel-import" pathLength="1" d="M128 77 C176 44 272 44 320 62"></path>
+                                        <path class="rel-edge rel-import" pathLength="1" d="M320 62 C368 44 464 48 512 77"></path>
+                                        <path class="rel-edge rel-import" pathLength="1" d="M320 62 C258 126 180 166 128 221"></path>
+                                        <path class="rel-edge rel-import" pathLength="1" d="M128 221 C186 250 262 240 320 206"></path>
+                                        <path class="rel-edge rel-class" pathLength="1" d="M320 206 C384 240 448 240 512 221"></path>
+                                        <path class="rel-edge rel-import" pathLength="1" d="M320 62 C342 118 342 150 320 206"></path>
+                                        <circle class="rel-focus" cx="320" cy="62" r="39"></circle>
+                                    </svg>
+                                    <ul class="relation-nodes" aria-hidden="true">
+                                        <li class="rel-node rel-node-1">urls.py</li>
+                                        <li class="rel-node rel-node-2">views.py</li>
+                                        <li class="rel-node rel-node-3">models.py</li>
+                                        <li class="rel-node rel-node-4">services.py</li>
+                                        <li class="rel-node rel-node-5">utils.py</li>
+                                        <li class="rel-node rel-node-6">main.py</li>
+                                    </ul>
+                                    <div class="relation-legend" aria-hidden="true">
+                                        <span><i class="swatch swatch-blue"></i>Import</span>
+                                        <span><i class="swatch swatch-violet"></i>Class &amp; relation</span>
+                                        <span><i class="swatch swatch-orange"></i>Current focus</span>
+                                    </div>
+                                </div>
+
+                                <div class="stage-layer stage-layer-graph" data-stage-layer="graph">
+                                    <span class="layer-tag">Dependency graph &middot; findings</span>
+                                    <svg class="stage-svg graph-svg" viewBox="0 0 640 480" aria-hidden="true">
+                                        <path class="graph-edge edge-url" pathLength="1" d="M84 74 C126 58 172 54 214 57"></path>
+                                        <path class="graph-edge edge-url" pathLength="1" d="M246 74 L246 126"></path>
+                                        <path class="graph-edge edge-import" pathLength="1" d="M108 90 C150 108 196 128 220 142"></path>
+                                        <path class="graph-edge edge-call" pathLength="1" d="M278 142 C330 120 368 114 402 116"></path>
+                                        <path class="graph-edge edge-call" pathLength="1" d="M418 146 C392 188 350 232 320 252"></path>
+                                        <path class="graph-edge edge-import" pathLength="1" d="M270 164 C326 188 378 208 404 220"></path>
+                                        <path class="graph-edge edge-import" pathLength="1" d="M220 162 C182 194 132 224 106 244"></path>
+                                        <path class="graph-edge edge-relation" pathLength="1" d="M332 280 C396 300 462 300 518 290"></path>
+                                        <path class="graph-edge edge-contains" pathLength="1" d="M404 242 C376 254 348 264 326 270"></path>
+                                        <path class="graph-edge edge-contains" pathLength="1" d="M88 288 L92 320"></path>
+                                        <path class="graph-edge edge-contains" pathLength="1" d="M330 360 C392 360 440 362 466 366"></path>
+                                        <path class="graph-edge edge-cycle" pathLength="1" d="M116 290 C172 328 224 352 270 360"></path>
+                                        <path class="graph-edge edge-cycle" pathLength="1" d="M274 356 C210 326 146 296 112 278"></path>
+                                    </svg>
+                                    <ul class="graph-nodes" aria-hidden="true">
+                                        <li class="graph-node gn-file gn-urls">urls.py</li>
+                                        <li class="graph-node gn-url gn-books">/books/</li>
+                                        <li class="graph-node gn-file gn-views">views.py</li>
+                                        <li class="graph-node gn-view gn-book-list">book_list()</li>
+                                        <li class="graph-node gn-file gn-models">models.py</li>
+                                        <li class="graph-node gn-model gn-book">Book</li>
+                                        <li class="graph-node gn-model gn-author">Author</li>
+                                        <li class="graph-node gn-file gn-utils">utils.py</li>
+                                        <li class="graph-node gn-func gn-calc">calculate_discount()</li>
+                                        <li class="graph-node gn-file gn-helpers is-flagged">helpers.py</li>
+                                        <li class="graph-node gn-func gn-format">format_currency()</li>
+                                    </ul>
+                                    <div class="findings-bar" aria-hidden="true">
+                                        <span class="finding finding-cycle"><b>Circular import</b> helpers.py &harr; utils.py</span>
+                                        <span class="finding finding-dead"><b>Dead-code candidate</b> legacy_tax_calculator()</span>
+                                    </div>
+                                </div>
+
+                                <div class="stage-layer stage-layer-import" data-stage-layer="import">
+                                    <span class="layer-tag">Repository import &middot; validated inputs</span>
+                                    <div class="import-flow" aria-hidden="true">
+                                        <div class="import-card import-card-source">
+                                            <span class="import-kicker">Input</span>
+                                            <strong>Public GitHub URL</strong>
+                                            <span class="import-url">github.com/owner/repo</span>
+                                            <span>/tree/&lt;branch&gt; &middot; ZIP &middot; sample</span>
+                                        </div>
+                                        <span class="import-arrow">
+                                            <svg viewBox="0 0 24 18"><path d="M2 9h18m-6-6 6 6-6 6"/></svg>
+                                        </span>
+                                        <div class="import-card import-card-process">
+                                            <span class="import-kicker">Validate &amp; extract</span>
+                                            <strong>Python source only</strong>
+                                            <span>Type, size and archive checks</span>
+                                            <span>Temporary workspace</span>
+                                        </div>
+                                        <span class="import-arrow">
+                                            <svg viewBox="0 0 24 18"><path d="M2 9h18m-6-6 6 6-6 6"/></svg>
+                                        </span>
+                                        <div class="import-card import-card-result">
+                                            <span class="import-kicker">Static analysis</span>
+                                            <strong>ast.parse()</strong>
+                                            <span>Files, classes, functions</span>
+                                            <span>Relationships and findings</span>
+                                            <span class="import-note">Code is never executed</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <figcaption class="story-figcaption">
+                                <span class="stage-indicator" aria-hidden="true">
+                                    <span data-stage-scene>Scene 02</span> &middot; <span data-stage-title>Folder opens</span>
+                                </span>
+                                <span>Illustrative sequence; the live graph is separate.</span>
+                            </figcaption>
+                        </figure>
+                    </div>
+
+                    <ol class="story-steps">
+                        <li class="story-step" data-story-step data-scene="2" data-scene-title="Folder opens">
+                            <div class="story-step-inner">
+                                <p class="step-index">02 &middot; Folder opens</p>
+                                <h3>A repository is more than a folder of files.</h3>
+                                <p>CodeGraph validates the repository input, extracts Python source in a temporary workspace and starts reading each file. Repository code is never imported or executed.</p>
+                                <p class="step-note">Illustrative filenames: main.py, models.py, views.py, services.py, utils.py, urls.py.</p>
+                            </div>
+                        </li>
+                        <li class="story-step" data-story-step data-scene="3" data-scene-title="Code structure">
+                            <div class="story-step-inner">
+                                <p class="step-index">03 &middot; Code structure</p>
+                                <h3>Every file reveals its internal structure.</h3>
+                                <p>Each Python file is parsed with Python&rsquo;s built-in <code>ast</code> module. Modules, classes, functions, methods, imports and declared URL routes are read from source text &mdash; no runtime needed.</p>
+                                <p class="step-note">Django conventions are recognised where present.</p>
+                            </div>
+                        </li>
+                        <li class="story-step" data-story-step data-scene="4" data-scene-title="Relationships">
+                            <div class="story-step-inner">
+                                <p class="step-index">04 &middot; Relationships</p>
+                                <h3>Connections become visible.</h3>
+                                <p>Imports, function calls, class inheritance, model relations and URL routing become edges. Blue traces imports and routing, violet marks class and model relationships, and orange shows the current focus.</p>
+                                <p class="step-note">Colour is always paired with labels and line meaning.</p>
+                            </div>
+                        </li>
+                        <li class="story-step" data-story-step data-scene="5" data-scene-title="Dependency graph">
+                            <div class="story-step-inner">
+                                <p class="step-index">05 &middot; Graph generation</p>
+                                <h3>The codebase resolves into a graph.</h3>
+                                <p>Files, models, views, functions and URL routes resolve into one interactive dependency graph. Search, filter by node or edge type, and select a node to inspect its source and connections.</p>
+                                <p class="step-note">The live graph is its own workspace and keeps its existing data contract.</p>
+                            </div>
+                        </li>
+                        <li class="story-step" data-story-step data-scene="6" data-scene-title="Problem detection">
+                            <div class="story-step-inner">
+                                <p class="step-index">06 &middot; Problem detection</p>
+                                <h3>Spot structure worth reviewing.</h3>
+                                <p>CodeGraph detects circular imports at file level and flags dead-code candidates. A dead-code candidate is a signal to review &mdash; not a confirmed defect &mdash; and findings are highlighted in the graph.</p>
+                                <p class="step-note">The sample project includes one circular import and dead-code candidates for demonstration.</p>
+                            </div>
+                        </li>
+                        <li class="story-step" data-story-step data-scene="7" data-scene-title="Repository import">
+                            <div class="story-step-inner">
+                                <p class="step-index">07 &middot; Repository import</p>
+                                <h3>Start from a repository you already have.</h3>
+                                <p>Paste a public GitHub repository URL (optionally with <code>/tree/&lt;branch&gt;</code>), upload a project ZIP, or run the bundled sample project. Invalid URLs, unsupported types, size limits and archive entries are checked before extraction.</p>
+                                <p class="step-note">Python source is analysed; uploaded repository code is never executed.</p>
+                            </div>
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <section class="section features-section" id="features" aria-labelledby="features-heading">
+            <div class="landing-container">
+                <div class="section-head" data-reveal>
+                    <p class="eyebrow">Features</p>
+                    <h2 id="features-heading">Grounded in what a codebase actually contains.</h2>
+                    <p class="section-lead">
+                        These capabilities exist in CodeGraph today. No predictive analysis, runtime tracing,
+                        fabricated metrics or unsupported languages.
+                    </p>
+                </div>
+
+                <div class="feature-stories">
+                    <article class="feature-story story-point" data-story-point="1" data-point-theme="summary" data-reveal>
+                        <figure class="point-visual pv-summary" data-point-visual role="img" aria-label="An illustrative repository folder opens, six Python files emerge, structure labels appear, connection lines draw and the files assemble into a readable dependency graph.">
+                            <div class="point-frame" aria-hidden="true">
+                                <svg class="point-svg p1-paths" viewBox="0 0 480 330" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                                    <path class="p1-edge p1-edge-import" pathLength="1" d="M86 88 C140 64 184 58 240 60"></path>
+                                    <path class="p1-edge p1-edge-import" pathLength="1" d="M240 60 C300 58 346 68 394 88"></path>
+                                    <path class="p1-edge" pathLength="1" d="M240 60 C212 104 144 164 96 224"></path>
+                                    <path class="p1-edge" pathLength="1" d="M96 224 C150 250 196 250 240 244"></path>
+                                    <path class="p1-edge p1-edge-import" pathLength="1" d="M240 244 C294 246 340 232 388 214"></path>
+                                    <path class="p1-edge p1-edge-class" pathLength="1" d="M394 88 C320 138 184 186 96 224"></path>
+                                </svg>
+                                <div class="p1-folder">
+                                    <span class="p1-lid"></span>
+                                    <span class="p1-back"></span>
+                                    <span class="p1-front">repository /</span>
+                                </div>
+                                <span class="p1-node p1-node-1" style="--x:18%;--y:28%;--rot:-4deg"><b>urls.py</b><em>route</em></span>
+                                <span class="p1-node p1-node-2" style="--x:50%;--y:19%;--rot:2deg"><b>views.py</b><em>def</em></span>
+                                <span class="p1-node p1-node-3" style="--x:82%;--y:28%;--rot:4deg"><b>models.py</b><em>class</em></span>
+                                <span class="p1-node p1-node-4" style="--x:20%;--y:70%;--rot:-2deg"><b>services.py</b><em>def</em></span>
+                                <span class="p1-node p1-node-5" style="--x:50%;--y:76%;--rot:2deg"><b>utils.py</b><em>def</em></span>
+                                <span class="p1-node p1-node-6" style="--x:81%;--y:67%;--rot:3deg"><b>main.py</b><em>entry</em></span>
+                            </div>
+                            <figcaption class="point-caption">Repository &rarr; files &rarr; structure &rarr; relationships &rarr; graph</figcaption>
+                        </figure>
+                        <div class="point-copy feature-copy">
+                            <p class="feature-index">01 &middot; Repository to graph</p>
+                            <h3>From a repository folder to a readable graph.</h3>
+                            <p>A repository opens into the Python files inside it. CodeGraph reads their structure, connects the parts that relate and assembles the result into a readable dependency graph.</p>
+                            <ul class="feature-points">
+                                <li>Repository &rarr; files &rarr; structure &rarr; relationships &rarr; graph</li>
+                                <li>Parsed as source text with Python&rsquo;s <code>ast</code> module</li>
+                                <li>Repository code is never imported or executed</li>
+                            </ul>
+                        </div>
+                    </article>
+
+                    <article class="feature-story story-point" data-story-point="2" data-point-theme="organization" data-reveal>
+                        <figure class="point-visual pv-repo" data-point-visual role="img" aria-label="An illustrative repository folder opens into nested core, data and web directories. Files named main.py, services.py, models.py, views.py and urls.py move from the folder into the directories with short purpose labels.">
+                            <div class="point-frame" aria-hidden="true">
+                                <svg class="point-svg p2-tree" viewBox="0 0 480 330" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                                    <path class="p2-branch" pathLength="1" d="M240 100 V136"></path>
+                                    <path class="p2-branch" pathLength="1" d="M91 136 H389"></path>
+                                    <path class="p2-branch" pathLength="1" d="M91 136 V156"></path>
+                                    <path class="p2-branch" pathLength="1" d="M240 136 V156"></path>
+                                    <path class="p2-branch" pathLength="1" d="M389 136 V156"></path>
+                                </svg>
+                                <div class="p2-folder">
+                                    <span class="p2-lid"></span>
+                                    <span class="p2-back"></span>
+                                    <span class="p2-front">repo /</span>
+                                </div>
+                                <div class="p2-dir p2-dir-core"><span>core/</span><i>entry &amp; logic</i></div>
+                                <div class="p2-dir p2-dir-data"><span>data/</span><i>models</i></div>
+                                <div class="p2-dir p2-dir-web"><span>web/</span><i>requests &amp; routes</i></div>
+                                <span class="p2-file p2-file-main" style="--x:19%;--y:63%;--d:.26"><b>main.py</b><em>entry point</em></span>
+                                <span class="p2-file p2-file-services" style="--x:19%;--y:79%;--d:.31"><b>services.py</b><em>logic</em></span>
+                                <span class="p2-file p2-file-models" style="--x:50%;--y:71%;--d:.36"><b>models.py</b><em>data models</em></span>
+                                <span class="p2-file p2-file-views" style="--x:81%;--y:63%;--d:.41"><b>views.py</b><em>handlers</em></span>
+                                <span class="p2-file p2-file-urls" style="--x:81%;--y:79%;--d:.46"><b>urls.py</b><em>routing</em></span>
+                            </div>
+                            <figcaption class="point-caption">Illustrative layout &middot; files arranged by role</figcaption>
+                        </figure>
+                        <div class="point-copy feature-copy">
+                            <p class="feature-index">02 &middot; Repository organization</p>
+                            <h3>A repository is more than a folder of files.</h3>
+                            <p>Directories and modules give a project its shape. The visual shows an illustrative project structure: entry points, models, views, services and routes each have a place, and files are read in that context.</p>
+                            <ul class="feature-points">
+                                <li>Illustrative layout: <code>core/</code>, <code>data/</code> and <code>web/</code></li>
+                                <li>Files such as <code>main.py</code>, <code>models.py</code>, <code>views.py</code>, <code>services.py</code> and <code>urls.py</code></li>
+                                <li>Layouts and filenames are illustrative; source is parsed as text only</li>
+                            </ul>
+                        </div>
+                    </article>
+
+                    <article class="feature-story story-point" data-story-point="3" data-point-theme="structure" data-reveal>
+                        <figure class="point-visual pv-structure" data-point-visual role="img" aria-label="An illustrative models.py file opens to reveal imports, classes, variables, methods and functions. Connector lines lead to a structure map grouping imports, classes, methods, variables and functions.">
+                            <div class="point-frame" aria-hidden="true">
+                                <div class="p3-file">
+                                    <div class="p3-file-head">
+                                        <span class="p3-dots"><i></i><i></i><i></i></span>
+                                        <span>models.py</span>
+                                        <em>opened by ast</em>
+                                    </div>
+                                    <div class="p3-code">
+                                        <span class="p3-line p3-line-import" style="--d:.10"><i>01</i><code><b>from</b> django.db <b>import</b> models</code></span>
+                                        <span class="p3-line p3-line-class" style="--d:.17"><i>03</i><code><b>class</b> Book(models.Model):</code></span>
+                                        <span class="p3-line p3-line-var" style="--d:.24"><i>04</i><code>&nbsp;&nbsp;title = models.CharField(...)</code></span>
+                                        <span class="p3-line p3-line-var" style="--d:.30"><i>05</i><code>&nbsp;&nbsp;author = models.ForeignKey(...)</code></span>
+                                        <span class="p3-line p3-line-method" style="--d:.37"><i>07</i><code>&nbsp;&nbsp;<b>def</b> is_recent(self): ...</code></span>
+                                        <span class="p3-line p3-line-method" style="--d:.43"><i>10</i><code>&nbsp;&nbsp;<b>def</b> save(self): ...</code></span>
+                                        <span class="p3-line p3-line-fn" style="--d:.49"><i>13</i><code><b>def</b> format_currency(...): ...</code></span>
+                                    </div>
+                                </div>
+                                <svg class="point-svg p3-links" viewBox="0 0 480 330" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                                    <path class="p3-link" pathLength="1" d="M226 86 C242 86 244 80 260 80"></path>
+                                    <path class="p3-link" pathLength="1" d="M226 150 C242 150 244 142 260 142"></path>
+                                    <path class="p3-link" pathLength="1" d="M226 214 C242 214 244 206 260 206"></path>
+                                </svg>
+                                <div class="p3-structure">
+                                    <div class="p3-tree">
+                                        <p class="p3-group p3-group-import" style="--d:.18"><span>Imports</span><code>django.db.models</code></p>
+                                        <p class="p3-group p3-group-class" style="--d:.27"><span>Classes</span><b>Book</b><i>models.Model</i></p>
+                                        <p class="p3-group p3-group-method p3-indent" style="--d:.41"><span>Methods</span><code>is_recent()</code><code>save()</code></p>
+                                        <p class="p3-group p3-group-var p3-indent" style="--d:.47"><span>Variables</span><code>title</code><code>author</code></p>
+                                        <p class="p3-group p3-group-fn" style="--d:.53"><span>Functions</span><code>format_currency()</code></p>
+                                    </div>
+                                </div>
+                            </div>
+                            <figcaption class="point-caption">File &rarr; imports, classes, methods, variables, functions</figcaption>
+                        </figure>
+                        <div class="point-copy feature-copy">
+                            <p class="feature-index">03 &middot; Code structure</p>
+                            <h3>Every file reveals its internal structure.</h3>
+                            <p>Each Python file is parsed with Python&rsquo;s built-in <code>ast</code> module. Imports, classes, functions, methods and model fields are read from source text and exposed as structured parts of the file.</p>
+                            <ul class="feature-points">
+                                <li>Imports, classes, functions, methods and variables / model fields</li>
+                                <li>Django models, views and URL routes recognised where present</li>
+                                <li>Source snippets available when a node is selected</li>
+                            </ul>
+                        </div>
+                    </article>
+
+                    <article class="feature-story story-point" data-story-point="4" data-point-theme="connections" data-reveal>
+                        <figure class="point-visual pv-connections" data-point-visual role="img" aria-label="Illustrative file and structure nodes connect progressively. Blue lines mark imports, a violet line marks class inheritance, and an orange ring marks the focused source node views.py.">
+                            <div class="point-frame" aria-hidden="true">
+                                <svg class="point-svg p4-lines" viewBox="0 0 480 330" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                                    <defs>
+                                        <marker id="sp4-arrow-blue" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="p4-marker-blue" d="M1 1 L7 4 L1 7 Z"></path></marker>
+                                        <marker id="sp4-arrow-violet" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="p4-marker-violet" d="M1 1 L7 4 L1 7 Z"></path></marker>
+                                        <marker id="sp4-arrow-grey" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="p4-marker-grey" d="M1 1 L7 4 L1 7 Z"></path></marker>
+                                    </defs>
+                                    <path class="p4-edge p4-edge-import" style="--d:.14" pathLength="1" d="M112 132 C150 88 188 64 212 57" marker-end="url(#sp4-arrow-blue)"></path>
+                                    <path class="p4-edge p4-edge-import" style="--d:.22" pathLength="1" d="M110 157 C145 186 174 202 193 207" marker-end="url(#sp4-arrow-blue)"></path>
+                                    <path class="p4-edge p4-edge-contain" style="--d:.30" pathLength="1" d="M274 56 C310 60 342 65 365 69"></path>
+                                    <path class="p4-edge p4-edge-inherit" style="--d:.38" pathLength="1" d="M396 96 C400 118 394 140 387 152" marker-end="url(#sp4-arrow-violet)"></path>
+                                    <path class="p4-edge p4-edge-call" style="--d:.46" pathLength="1" d="M251 218 C292 231 332 244 361 252" marker-end="url(#sp4-arrow-grey)"></path>
+                                    <text class="p4-edge-label p4-edge-label-import" x="150" y="79" style="--d:.22">import</text>
+                                    <text class="p4-edge-label p4-edge-label-import" x="142" y="194" style="--d:.30">import</text>
+                                    <text class="p4-edge-label" x="318" y="48" style="--d:.36">contains</text>
+                                    <text class="p4-edge-label" x="404" y="129" style="--d:.46">inherits</text>
+                                    <text class="p4-edge-label p4-edge-label-call" x="312" y="249" style="--d:.54">call</text>
+                                </svg>
+                                <span class="p4-node p4-node-views" style="--x:18%;--y:44%;--d:.02">views.py<em>current focus</em></span>
+                                <span class="p4-node p4-node-models" style="--x:50%;--y:16%;--d:.06">models.py</span>
+                                <span class="p4-node p4-node-book" style="--x:82%;--y:22%;--d:.10">Book</span>
+                                <span class="p4-node p4-node-base" style="--x:80%;--y:53%;--d:.12">models.Model</span>
+                                <span class="p4-node p4-node-utils" style="--x:46%;--y:64%;--d:.08">utils.py</span>
+                                <span class="p4-node p4-node-fn" style="--x:82%;--y:78%;--d:.14">format_currency()</span>
+                                <div class="p4-legend">
+                                    <span><i class="swatch swatch-blue"></i>Import</span>
+                                    <span><i class="swatch swatch-violet"></i>Inheritance</span>
+                                    <span><i class="swatch swatch-orange"></i>Current focus</span>
+                                </div>
+                            </div>
+                            <figcaption class="point-caption">Blue imports &middot; violet inheritance &middot; orange focus</figcaption>
+                        </figure>
+                        <div class="point-copy feature-copy">
+                            <p class="feature-index">04 &middot; Relationships</p>
+                            <h3>Connections become visual.</h3>
+                            <p>Imports, function calls, class inheritance, model relations and URL routing become edges between files and their internal nodes. The source node and each destination are visible, with colour always paired with labels.</p>
+                            <ul class="feature-points">
+                                <li>Blue traces imports; violet marks class and inheritance relationships</li>
+                                <li>Orange identifies the current focus without hiding other connections</li>
+                                <li>Directional indicators and labels explain each relationship</li>
+                            </ul>
+                        </div>
+                    </article>
+
+                    <article class="feature-story story-point" data-story-point="5" data-point-theme="graph" data-reveal>
+                        <figure class="point-visual pv-graph" data-point-visual role="img" aria-label="Illustrative nodes appear first as files, then expand into a structured dependency graph with URL route, view, class model and function nodes. Edges draw between related nodes and a small connected component is highlighted in orange.">
+                            <div class="point-frame" aria-hidden="true">
+                                <svg class="point-svg p5-edges" viewBox="0 0 480 330" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                                    <path class="p5-edge p5-edge-route p5-edge-route-urls" style="--d:.34" pathLength="1" d="M80 58 C106 49 136 45 158 45"></path>
+                                    <path class="p5-edge p5-edge-route p5-edge-route-books" style="--d:.38" pathLength="1" d="M207 45 C240 46 276 51 294 57"></path>
+                                    <path class="p5-edge p5-edge-call" style="--d:.42" pathLength="1" d="M339 75 C368 92 388 106 402 115"></path>
+                                    <path class="p5-edge p5-edge-import" style="--d:.46" pathLength="1" d="M296 76 C239 114 145 148 93 168"></path>
+                                    <path class="p5-edge p5-edge-import" style="--d:.50" pathLength="1" d="M294 77 C229 130 132 214 91 258"></path>
+                                    <path class="p5-edge p5-edge-contain" style="--d:.54" pathLength="1" d="M98 175 C125 175 152 175 180 175"></path>
+                                    <path class="p5-edge p5-edge-contain p5-edge-models-author" style="--d:.58" pathLength="1" d="M89 191 C142 226 228 239 315 231"></path>
+                                    <path class="p5-edge p5-edge-relation p5-edge-book-author" style="--d:.62" pathLength="1" d="M231 186 C265 199 292 209 318 216"></path>
+                                    <path class="p5-edge p5-edge-contain p5-edge-utils-fn" style="--d:.66" pathLength="1" d="M98 274 C132 278 162 281 190 281"></path>
+                                    <path class="p5-edge p5-edge-call" style="--d:.70" pathLength="1" d="M391 130 C342 150 290 166 234 172"></path>
+                                    <path class="p5-highlight p5-highlight-book" style="--d:.76" pathLength="1" d="M391 130 C342 150 290 166 234 172"></path>
+                                    <path class="p5-highlight p5-highlight-models" style="--d:.80" pathLength="1" d="M98 175 C125 175 152 175 180 175"></path>
+                                    <path class="p5-highlight p5-highlight-author" style="--d:.84" pathLength="1" d="M231 186 C265 199 292 209 318 216"></path>
+                                </svg>
+                                <span class="p5-node p5-node-file p5-node-urls" style="--x:12%;--y:19%;--d:.02">urls.py</span>
+                                <span class="p5-node p5-node-url" style="--x:38%;--y:14%;--d:.16">/books/</span>
+                                <span class="p5-node p5-node-file p5-node-views" style="--x:66%;--y:19%;--d:.06">views.py</span>
+                                <span class="p5-node p5-node-view p5-node-booklist" style="--x:86%;--y:37%;--d:.18">book_list()</span>
+                                <span class="p5-node p5-node-file p5-node-models" style="--x:15%;--y:53%;--d:.08">models.py</span>
+                                <span class="p5-node p5-node-model p5-node-book" style="--x:43%;--y:53%;--d:.22">Book</span>
+                                <span class="p5-node p5-node-model p5-node-author" style="--x:71%;--y:68%;--d:.26">Author</span>
+                                <span class="p5-node p5-node-file p5-node-utils" style="--x:15%;--y:83%;--d:.10">utils.py</span>
+                                <span class="p5-node p5-node-fn p5-node-function" style="--x:45%;--y:85%;--d:.30">format_currency()</span>
+                                <div class="p5-legend">
+                                    <span><i class="p5-key p5-key-file"></i>File</span>
+                                    <span><i class="p5-key p5-key-url"></i>Route</span>
+                                    <span><i class="p5-key p5-key-view"></i>View</span>
+                                    <span><i class="p5-key p5-key-model"></i>Model / class</span>
+                                    <span><i class="p5-key p5-key-fn"></i>Function</span>
+                                </div>
+                            </div>
+                            <figcaption class="point-caption">Node and edge categories from the supported graph &middot; connected component highlighted</figcaption>
+                        </figure>
+                        <div class="point-copy feature-copy">
+                            <p class="feature-index">05 &middot; Graph generation</p>
+                            <h3>A codebase evolves into a graph.</h3>
+                            <p>Files, views, Django models, classes, functions and URL routes resolve into one interactive dependency graph. Each node keeps its category, each edge keeps its meaning, and connected parts can be followed by selection.</p>
+                            <ul class="feature-points">
+                                <li>Node categories: file, URL route, view, class / model and function</li>
+                                <li>Edge categories: import, call, inherit, relation, URL route and structure</li>
+                                <li>Search, filter by type and select a node to inspect its source and connections</li>
+                            </ul>
+                        </div>
+                    </article>
+
+                    <article class="feature-story story-point" data-story-point="6" data-point-theme="review" data-reveal>
+                        <figure class="point-visual pv-findings" data-point-visual role="img" aria-label="An illustrative small dependency graph highlights a circular import candidate between helpers.py and utils.py with an animated orange cycle path, and a potentially unused function named legacy_tax_calculator with a warning indicator. Labels identify a circular import candidate, a potentially unused function and a dependency relationship.">
+                            <div class="point-frame" aria-hidden="true">
+                                <svg class="point-svg p6-lines" viewBox="0 0 480 330" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                                    <defs>
+                                        <marker id="sp6-arrow-orange" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="p6-marker-orange" d="M1 1 L7 4 L1 7 Z"></path></marker>
+                                        <marker id="sp6-arrow-grey" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="p6-marker-grey" d="M1 1 L7 4 L1 7 Z"></path></marker>
+                                    </defs>
+                                    <path class="p6-line p6-dep" style="--d:.12" pathLength="1" d="M82 206 C82 176 90 148 99 130" marker-end="url(#sp6-arrow-grey)"></path>
+                                    <path class="p6-line p6-cycle" style="--d:.28" pathLength="1" d="M131 99 C174 55 226 56 249 82" marker-end="url(#sp6-arrow-orange)"></path>
+                                    <path class="p6-line p6-cycle" style="--d:.38" pathLength="1" d="M246 105 C208 145 166 136 134 121" marker-end="url(#sp6-arrow-orange)"></path>
+                                    <path class="p6-line p6-defines" style="--d:.48" pathLength="1" d="M276 114 C304 140 330 162 350 180"></path>
+                                    <text class="p6-edge-label" x="315" y="151" style="--d:.54">defines</text>
+                                </svg>
+                                <span class="p6-node p6-node-views" style="--x:16%;--y:68%;--d:.02">views.py</span>
+                                <span class="p6-node p6-node-helpers" style="--x:22%;--y:32%;--d:.06">helpers.py</span>
+                                <span class="p6-node p6-node-utils" style="--x:56%;--y:27%;--d:.10">utils.py</span>
+                                <span class="p6-node p6-node-fn" style="--x:70%;--y:58%;--d:.40"><i class="p6-warning">!</i>legacy_tax_calculator()</span>
+                                <div class="p6-callouts">
+                                    <span class="p6-chip p6-chip-dep" style="--d:.16">Dependency relationship</span>
+                                    <span class="p6-chip p6-chip-cycle" style="--d:.36">Circular import candidate</span>
+                                    <span class="p6-chip p6-chip-dead" style="--d:.52">Potentially unused function</span>
+                                </div>
+                            </div>
+                            <figcaption class="point-caption">Illustrative sample findings &middot; review prompts, not confirmed defects</figcaption>
+                        </figure>
+                        <div class="point-copy feature-copy">
+                            <p class="feature-index">06 &middot; Architecture review</p>
+                            <h3>Spot structure worth reviewing.</h3>
+                            <p>CodeGraph detects circular imports at file level and flags dead-code candidates. A dead-code candidate is a signal to review &mdash; not a confirmed defect &mdash; and findings are highlighted in the graph workspace.</p>
+                            <ul class="feature-points">
+                                <li>Circular import candidate at file level with the cycle path</li>
+                                <li>Potentially unused function flagged for review, not declared broken</li>
+                                <li>Filter flagged nodes and inspect their source context</li>
+                            </ul>
+                        </div>
+                    </article>
+
+                    <article class="feature-story story-point" data-story-point="7" data-point-theme="import" data-reveal>
+                        <figure class="point-visual pv-import" data-point-visual role="img" aria-label="Illustrative import flow: a public GitHub URL enters an import field while a ZIP file moves into an upload area and a bundled sample appears as a third option. The selected repository moves into an illustrative scanning state with a small progress indicator and ends in a miniature graph preview.">
+                            <div class="point-frame" aria-hidden="true">
+                                <div class="p7-options">
+                                    <div class="p7-option p7-option-github" style="--d:.02">
+                                        <span class="p7-option-label">GitHub URL</span>
+                                        <div class="p7-input"><span>github.com/</span><b>owner/repo</b></div>
+                                    </div>
+                                    <div class="p7-option p7-option-zip" style="--d:.05">
+                                        <span class="p7-option-label">ZIP upload</span>
+                                        <div class="p7-drop"><span class="p7-zip-file">project.zip</span></div>
+                                    </div>
+                                    <div class="p7-option p7-option-sample" style="--d:.08">
+                                        <span class="p7-option-label">Sample project</span>
+                                        <div class="p7-sample"><span class="p7-mini-folder"></span><b>Bundled sample</b></div>
+                                    </div>
+                                </div>
+                                <div class="p7-scan">
+                                    <div class="p7-scan-head"><span>Selected input &middot; illustrative</span><b>owner/repo</b></div>
+                                    <div class="p7-progress"><span class="p7-progress-fill"></span></div>
+                                    <div class="p7-stages">
+                                        <span style="--d:.42">Validate</span>
+                                        <span style="--d:.55">Extract</span>
+                                        <span style="--d:.67">Parse AST</span>
+                                    </div>
+                                </div>
+                                <div class="p7-selected">owner/repo</div>
+                                <div class="p7-result">
+                                    <div class="p7-result-head"><span>Graph preview</span><b>Ready</b></div>
+                                    <div class="p7-mini-graph">
+                                        <svg viewBox="0 0 420 70" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                                            <path class="p7-mini-edge" pathLength="1" d="M38 42 C70 22 112 20 156 36"></path>
+                                            <path class="p7-mini-edge" pathLength="1" d="M108 20 C136 18 160 24 182 34"></path>
+                                            <path class="p7-mini-edge" pathLength="1" d="M190 40 C220 44 244 34 270 24"></path>
+                                            <path class="p7-mini-edge" pathLength="1" d="M190 46 C230 58 262 58 302 44"></path>
+                                            <g class="p7-mini-node p7-mini-file"><rect x="8" y="34" width="32" height="16" rx="3"></rect></g>
+                                            <g class="p7-mini-node p7-mini-url"><rect x="96" y="12" width="28" height="12" rx="4"></rect></g>
+                                            <g class="p7-mini-node p7-mini-view"><circle cx="174" cy="38" r="11"></circle></g>
+                                            <g class="p7-mini-node p7-mini-model"><rect x="264" y="14" width="26" height="20" rx="3" transform="rotate(45 277 24)"></rect></g>
+                                            <g class="p7-mini-node p7-mini-fn"><rect x="296" y="34" width="44" height="18" rx="9"></rect></g>
+                                        </svg>
+                                    </div>
+                                </div>
+                            </div>
+                            <figcaption class="point-caption">Illustrative import flow &middot; actual validation and scanning run in the workspace</figcaption>
+                        </figure>
+                        <div class="point-copy feature-copy">
+                            <p class="feature-index">07 &middot; Repository import</p>
+                            <h3>Start from a repository you already have.</h3>
+                            <p>Paste a public GitHub repository URL (optionally with <code>/tree/&lt;branch&gt;</code>), upload a project ZIP, or run the bundled sample project. Type, size and archive entries are checked before extraction.</p>
+                            <ul class="feature-points">
+                                <li>Public GitHub repositories only</li>
+                                <li>ZIP upload and a one-click bundled sample</li>
+                                <li>Repository code is parsed as text and never executed</li>
+                            </ul>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section sample-section" id="product-preview" aria-labelledby="preview-heading">
+            <div class="landing-container preview-layout">
+                <div class="preview-copy" data-reveal>
+                    <p class="eyebrow">Product preview</p>
+                    <h2 id="preview-heading">Grounded in a real sample scan.</h2>
+                    <p class="section-lead">
+                        The bundled sample project is included so you can see a complete scan immediately.
+                        These are the actual values from that sample project &mdash; not estimates or live repository statistics.
+                    </p>
+                    <ul class="preview-notes">
+                        <li>Search and filter the graph by node or edge type.</li>
+                        <li>Select a node to read its source and incoming or outgoing connections.</li>
+                        <li>Highlight dead-code candidates and circular imports in the workspace.</li>
+                    </ul>
+                </div>
+                <div class="sample-scan" data-reveal aria-label="Actual values from scanning the bundled sample project">
+                    <p class="sample-scan-label">Bundled sample project &middot; actual scan values</p>
+                    <dl class="sample-stats">
+                        <div><dt>Python files</dt><dd>6</dd></div>
+                        <div><dt>Graph nodes</dt><dd>33</dd></div>
+                        <div><dt>Graph edges</dt><dd>47</dd></div>
+                        <div><dt>Dead-code candidates</dt><dd>5</dd></div>
+                        <div><dt>Circular imports</dt><dd>1</dd></div>
+                    </dl>
+                    <p class="sample-scan-note">Static analysis only &mdash; no repository code is executed.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section about-section" id="about" aria-labelledby="about-heading">
+            <div class="landing-container about-layout">
+                <div data-reveal>
+                    <p class="eyebrow">About CodeGraph</p>
+                    <h2 id="about-heading">Static analysis, not execution.</h2>
+                </div>
+                <div class="about-copy" data-reveal>
+                    <p>
+                        A repository scan reads Python source with Python&rsquo;s built-in <code>ast</code> module and
+                        builds a structural map of the project: files, Django models and views, classes, functions,
+                        methods and URL routes, together with the relationships between them.
+                    </p>
+                    <p>
+                        Imports, function calls, inheritance, model relations and URL routing become graph edges.
+                        CodeGraph also flags dead-code candidates and detects circular imports at file level.
+                    </p>
+                    <p class="about-language">
+                        <span class="tag-pill">Python</span>
+                        Supported language today. Django conventions are recognised where present; other languages are not supported yet.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="final-cta" aria-labelledby="cta-heading">
+            <div class="landing-container final-cta-inner" data-reveal>
+                <p class="eyebrow">Scene 08 &middot; Explore</p>
+                <h2 id="cta-heading">Understand what lives inside your codebase.</h2>
+                <p>Import a public repository or start with the bundled sample and explore the structure as an interactive graph.</p>
+                <div class="final-actions">
+                    {% if user.is_authenticated %}
+                    <a href="{% url 'analyzer:index' %}" class="btn btn-primary btn-large">Explore CodeGraph</a>
+                    {% else %}
+                    <a href="{% url 'accounts:register' %}" class="btn btn-primary btn-large">Explore CodeGraph</a>
+                    <a href="{% url 'accounts:login' %}" class="btn btn-secondary btn-large">Login</a>
+                    {% endif %}
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="landing-container footer-inner">
+            <div class="footer-brand">
+                <a href="{% url 'landing' %}" class="wordmark" aria-label="CodeGraph home">
+                    <span class="wordmark-mark" aria-hidden="true">&lt;/&gt;</span>
+                    <span>CodeGraph</span>
+                </a>
+                <p>Static Python analysis mapped as an interactive graph. Repository code is never executed.</p>
+            </div>
+            <nav aria-label="Footer">
+                <ul class="footer-links">
+                    <li><a href="#how-it-works">How it works</a></li>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#about">About</a></li>
+                    {% if user.is_authenticated %}
+                    <li><a href="{% url 'analyzer:index' %}">Workspace</a></li>
+                    {% else %}
+                    <li><a href="{% url 'accounts:login' %}">Login</a></li>
+                    <li><a href="{% url 'accounts:register' %}">Register</a></li>
+                    {% endif %}
+                </ul>
+            </nav>
+        </div>
+    </footer>
+
+    <script src="{% static 'analyzer/js/landing.js' %}" defer></script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+/* CodeGraph design tokens — v2 monochrome-first visual system. */
+
+:root {
+    /* Core monochrome palette */
+    --cg-black: #090909;
+    --cg-ink: #151515;
+    --cg-white: #FFFFFF;
+    --cg-paper: #F7F7F5;
+    --cg-grey-100: #F0F0EE;
+    --cg-grey-200: #DEDEDA;
+    --cg-grey-400: #999994;
+    --cg-grey-600: #666661;
+    --cg-grey-800: #333330;
+    --cg-grey-900: #20201E;
+
+    /* Selective accents */
+    --cg-orange: #FF6B35;
+    --cg-blue: #4C8DFF;
+    --cg-violet: #9270F5;
+    --cg-green: #35A875;
+    --cg-yellow: #E8B94F;
+    --cg-red: #E45B5B;
+
+    /* Accessible text variants on light surfaces (WCAG AA) */
+    --cg-orange-ink: #B54010;
+    --cg-blue-ink: #2457B8;
+    --cg-violet-ink: #5B3DB5;
+    --cg-green-ink: #1D6B4A;
+    --cg-yellow-ink: #7A5A0A;
+    --cg-red-ink: #B33030;
+
+    /* Backward-compatible semantic aliases */
+    --cg-page: #F7F7F5;
+    --cg-surface: #FFFFFF;
+    --cg-surface-muted: #F0F0EE;
+    --cg-text: #151515;
+    --cg-text-muted: #666661;
+    --cg-border: #DEDEDA;
+    --cg-border-strong: #B8B8B2;
+    --cg-accent: #FF6B35;
+    --cg-accent-hover: #F25A22;
+    --cg-accent-soft: #FFF1EA;
+    --cg-accent-ink: #B54010;
+    --cg-success: #35A875;
+    --cg-success-ink: #1D6B4A;
+    --cg-warning: #E8B94F;
+    --cg-warning-ink: #7A5A0A;
+    --cg-danger: #E45B5B;
+    --cg-danger-ink: #B33030;
+    --cg-info: #4C8DFF;
+    --cg-info-ink: #2457B8;
+
+    --cg-font-display:
+        'Space Grotesk',
+        'Inter',
+        'Segoe UI',
+        -apple-system,
+        BlinkMacSystemFont,
+        Roboto,
+        Helvetica,
+        Arial,
+        sans-serif;
+    --cg-font-heading:
+        'Space Grotesk',
+        'Inter',
+        'Segoe UI',
+        -apple-system,
+        BlinkMacSystemFont,
+        Roboto,
+        Helvetica,
+        Arial,
+        sans-serif;
+    --cg-font-body:
+        'Inter',
+        'Segoe UI',
+        -apple-system,
+        BlinkMacSystemFont,
+        Roboto,
+        Helvetica,
+        Arial,
+        sans-serif;
+    --cg-font-mono:
+        'JetBrains Mono',
+        'SFMono-Regular',
+        Consolas,
+        'Liberation Mono',
+        Menlo,
+        monospace;
+
+    --cg-space-1: 4px;
+    --cg-space-2: 8px;
+    --cg-space-3: 12px;
+    --cg-space-4: 16px;
+    --cg-space-5: 24px;
+    --cg-space-6: 32px;
+    --cg-space-7: 48px;
+    --cg-space-8: 64px;
+    --cg-space-9: 96px;
+
+    --cg-radius-sm: 4px;
+    --cg-radius: 6px;
+    --cg-radius-lg: 10px;
+
+    --cg-container: 1360px;
+    --cg-header-height: 68px;
+
+    --cg-shadow-soft: 0 18px 50px rgba(9, 9, 9, 0.08);
+    --cg-shadow-hover: 0 12px 28px rgba(9, 9, 9, 0.1);
+
+    --cg-transition: 180ms ease;
+
+    /* Graph node identity aliases (v2 palette) */
+    --cg-node-file: #666661;
+    --cg-node-model: #9270F5;
+    --cg-node-class: #4C8DFF;
+    --cg-node-view: #35A875;
+    --cg-node-function: #E8B94F;
+    --cg-node-url: #FF6B35;
+}

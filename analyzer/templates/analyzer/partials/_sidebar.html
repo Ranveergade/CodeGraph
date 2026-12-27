@@ -1,0 +1,101 @@
+{% with url_name=request.resolver_match.url_name section=request.GET.section %}
+<aside class="app-sidebar" id="app-sidebar" data-app-sidebar aria-label="Workspace navigation">
+    <div class="sidebar-header">
+        <a href="{% url 'analyzer:index' %}" class="sidebar-brand" aria-label="CodeGraph home">
+            <span class="app-brand-mark" aria-hidden="true">&lt;/&gt;</span>
+            <span class="sidebar-brand-text">CodeGraph</span>
+        </a>
+        <button type="button" class="sidebar-icon-button sidebar-collapse-toggle"
+                data-sidebar-toggle
+                aria-controls="app-sidebar"
+                aria-expanded="true"
+                aria-label="Collapse sidebar"
+                title="Collapse sidebar">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M14 7l-5 5 5 5"/>
+                <path d="M19 7l-5 5 5 5"/>
+            </svg>
+        </button>
+        <button type="button" class="sidebar-icon-button sidebar-close-button"
+                data-drawer-close
+                aria-label="Close navigation"
+                title="Close navigation">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 6l12 12M18 6L6 18"/>
+            </svg>
+        </button>
+    </div>
+
+    <nav class="sidebar-nav" aria-label="Primary">
+        <p class="sidebar-section-label">Workspace</p>
+        <ul class="sidebar-nav-list">
+            <li>
+                <a href="{% url 'analyzer:index' %}"
+                   class="sidebar-link{% if url_name == 'index' and section != 'analysis' %} is-active{% endif %}"
+                   data-nav-key="home"
+                   title="Home"
+                   aria-label="Home"
+                   {% if url_name == 'index' and section != 'analysis' %}aria-current="page"{% endif %}>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M3.5 10.5 12 3.5l8.5 7"/>
+                        <path d="M5.5 9.5V20h13V9.5"/>
+                        <path d="M9.5 20v-6h5v6"/>
+                    </svg>
+                    <span class="sidebar-label">Home</span>
+                </a>
+            </li>
+            <li>
+                <a href="{% url 'analyzer:index' %}?section=analysis#analysis"
+                   class="sidebar-link{% if url_name == 'index' and section == 'analysis' %} is-active{% endif %}"
+                   data-nav-key="analysis"
+                   title="Analysis"
+                   aria-label="Analysis"
+                   {% if url_name == 'index' and section == 'analysis' %}aria-current="page"{% endif %}>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M8 5H5v14h3M16 5h3v14h-3"/>
+                        <path d="M10 9h4M10 12h4M10 15h3"/>
+                    </svg>
+                    <span class="sidebar-label">Analysis</span>
+                </a>
+            </li>
+            <li>
+                <a href="{% url 'analyzer:history' %}"
+                   class="sidebar-link{% if url_name == 'history' %} is-active{% endif %}"
+                   data-nav-key="history"
+                   title="History"
+                   aria-label="History"
+                   {% if url_name == 'history' %}aria-current="page"{% endif %}>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M4 12a8 8 0 1 0 2.3-5.6L4 8.5"/>
+                        <path d="M4 4.5v4h4"/>
+                        <path d="M12 8v4l3 2"/>
+                    </svg>
+                    <span class="sidebar-label">History</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <div class="sidebar-account">
+        <div class="sidebar-user" title="{{ request.user.username }}">
+            <span class="sidebar-avatar" aria-hidden="true">{{ request.user.username|slice:":1"|upper }}</span>
+            <span class="sidebar-account-info">
+                <span class="sidebar-account-caption">Signed in as</span>
+                <span class="sidebar-username">{{ request.user.username }}</span>
+            </span>
+        </div>
+        <a href="{% url 'accounts:logout' %}"
+           class="sidebar-link sidebar-logout"
+           data-sidebar-link
+           title="Logout"
+           aria-label="Logout">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M10 5H5v14h5"/>
+                <path d="M14 8l4 4-4 4"/>
+                <path d="M18 12H9"/>
+            </svg>
+            <span class="sidebar-label">Logout</span>
+        </a>
+    </div>
+</aside>
+{% endwith %}

@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}CodeGraph{% endblock %}</title>
+    <link rel="icon" type="image/svg+xml" href="{% static 'analyzer/favicon.svg' %}">
     <link rel="stylesheet" href="{% static 'analyzer/css/style.css' %}">
     {% block extra_head %}{% endblock %}
 </head>
@@ -16,6 +17,7 @@
         <nav class="topnav">
             <a href="{% url 'analyzer:index' %}">Analyze</a>
             <a href="{% url 'analyzer:history' %}">History</a>
+            <a class="logout-btn" href="{% url 'accounts:logout' %}">Logout</a>
         </nav>
     </header>
 
@@ -32,7 +34,9 @@
     </main>
 
     <footer class="footer">
-        Codebase Knowledge Graph &mdash; built for the hackathon with Django + AST
+        Codebase Knowledge Graph &mdash;
     </footer>
+
+    {% block extra_scripts %}{% endblock %}
 </body>
 </html>

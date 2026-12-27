@@ -4,8 +4,9 @@ from . import views
 app_name = 'analyzer'
 
 urlpatterns = [
-    path('', views.index, name='index'),
+    path('index/', views.index, name='index'),
     path('analyze/', views.analyze, name='analyze'),
+    path('import/github/', views.github_import, name='github_import'),
     path('graph/<int:pk>/', views.graph_detail, name='graph_detail'),
     path('history/', views.history, name='history'),
     path('graph/<int:pk>/delete/', views.delete_scan, name='delete_scan'),

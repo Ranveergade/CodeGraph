@@ -1,4 +1,5 @@
 from django.db import models
+from django.contrib.auth.models import User
 
 
 class Scan(models.Model):
@@ -7,6 +8,7 @@ class Scan(models.Model):
     The full computed graph (nodes + edges + stats) is stored as JSON
     so the frontend can render it instantly without re-parsing anything.
     """
+    user= models.ForeignKey(User,on_delete=models.CASCADE,related_name="scan")
     name = models.CharField(max_length=255, default="Untitled Project")
     source_label = models.CharField(
         max_length=255,

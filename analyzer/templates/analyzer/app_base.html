@@ -1,0 +1,60 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}CodeGraph{% endblock %}</title>
+    <link rel="icon" type="image/svg+xml" href="{% static 'analyzer/favicon.svg' %}">
+    <script>
+        document.documentElement.classList.add('js');
+        try {
+            if (localStorage.getItem('cg.appSidebarCollapsed') === '1') {
+                document.documentElement.classList.add('sidebar-collapsed');
+            }
+        } catch (error) {
+            /* Storage may be unavailable; keep the expanded default. */
+        }
+    </script>
+    <link rel="stylesheet" href="{% static 'analyzer/css/tokens.css' %}">
+    <link rel="stylesheet" href="{% static 'analyzer/css/components.css' %}">
+    <link rel="stylesheet" href="{% static 'analyzer/css/app-shell.css' %}">
+    {% block extra_head %}{% endblock %}
+</head>
+<body class="app-body">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <div class="app-shell" data-app-shell>
+        {% include 'analyzer/partials/_sidebar.html' %}
+        <div class="app-drawer-backdrop" data-drawer-backdrop aria-hidden="true"></div>
+
+        <div class="app-main-column">
+            <header class="app-mobile-topbar">
+                <a href="{% url 'analyzer:index' %}" class="app-mobile-brand" aria-label="CodeGraph home">
+                    <span class="app-brand-mark" aria-hidden="true">&lt;/&gt;</span>
+                    <span>CodeGraph</span>
+                </a>
+                <button type="button" class="app-menu-button"
+                        data-drawer-open
+                        aria-controls="app-sidebar"
+                        aria-expanded="false">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M4 7h16M4 12h16M4 17h16"/>
+                    </svg>
+                    <span>Menu</span>
+                </button>
+            </header>
+
+            <main class="app-main" id="main-content" tabindex="-1">
+                <div class="app-content">
+                    {% include 'analyzer/partials/_messages.html' %}
+                    {% block content %}{% endblock %}
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="{% static 'analyzer/js/sidebar.js' %}" defer></script>
+    {% block extra_scripts %}{% endblock %}
+</body>
+</html>

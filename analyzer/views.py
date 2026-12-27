@@ -1,51 +1,63 @@
+import logging
 import os
 import shutil
 import tempfile
-import traceback
-import zipfile
 
 from django.conf import settings
 from django.contrib import messages
 from django.shortcuts import render, redirect, get_object_or_404
-from django.urls import reverse
+from django.contrib.auth.decorators import login_required
 
 from .models import Scan
+from .services.archive_handler import extract_archive, find_effective_root
 from .services.code_scanner import scan_project
+from .services.github_errors import GitHubImportError, NoPythonFilesError
+from .services.github_import import import_github_repository
 
+
+logger = logging.getLogger(__name__)
 SAMPLE_PROJECT_DIR = os.path.join(settings.BASE_DIR, 'sample_project')
 
 
+def landing(request):
+    return render(request, 'analyzer/landing.html')
+
+
+@login_required
 def index(request):
-    recent_scans = Scan.objects.all()[:8]
-    return render(request, 'analyzer/index.html', {'recent_scans': recent_scans})
+    scans = Scan.objects.filter(user=request.user)
+
+    stats = {
+        'total_projects': scans.count(),
+        'total_files': sum(scan.total_files for scan in scans),
+        'total_nodes': sum(scan.total_nodes for scan in scans),
+        'total_dead_code': sum(scan.dead_code_count for scan in scans),
+        'total_cycles': sum(scan.cycle_count for scan in scans),
+    }
+
+    recent_scans = scans[:8]
+
+    return render(
+        request,
+        'analyzer/index.html',
+        {
+            'recent_scans': recent_scans,
+            'stats': stats,
+        }
+    )
 
 
-def _safe_extract(zip_path, dest_dir):
-    """Extract a zip file while guarding against path-traversal ('zip slip')."""
-    dest_dir = os.path.normpath(dest_dir)
-    with zipfile.ZipFile(zip_path) as zf:
-        safe_members = []
-        for member in zf.namelist():
-            member_path = os.path.normpath(os.path.join(dest_dir, member))
-            if member_path == dest_dir or member_path.startswith(dest_dir + os.sep):
-                safe_members.append(member)
-        zf.extractall(dest_dir, members=safe_members)
+def _format_upload_limit(num_bytes):
+    if num_bytes >= 1024 * 1024 and num_bytes % (1024 * 1024) == 0:
+        return f'{num_bytes // (1024 * 1024)} MB'
+    if num_bytes >= 1024 and num_bytes % 1024 == 0:
+        return f'{num_bytes // 1024} KB'
+    return f'{num_bytes} byte' if num_bytes == 1 else f'{num_bytes} bytes'
 
 
-def _find_effective_root(extracted_dir):
-    """
-    If the zip contains a single top-level folder (common when zipping a
-    project directory), scan inside that folder instead of the wrapper.
-    """
-    entries = [e for e in os.listdir(extracted_dir) if not e.startswith('__MACOSX')]
-    if len(entries) == 1:
-        candidate = os.path.join(extracted_dir, entries[0])
-        if os.path.isdir(candidate):
-            return candidate
-    return extracted_dir
-
-
+@login_required
 def analyze(request):
+
     if request.method != 'POST':
         return redirect('analyzer:index')
 
@@ -53,33 +65,97 @@ def analyze(request):
     tmp_dir = None
 
     try:
+
         if source == 'sample':
+
             root_path = SAMPLE_PROJECT_DIR
             label = 'sample_project'
             name = 'Sample Django Project'
+
         elif source == 'upload':
+
             uploaded = request.FILES.get('project_zip')
+
             if not uploaded:
-                messages.error(request, 'Please choose a .zip file to upload.')
-                return redirect('analyzer:index')
-            if not uploaded.name.lower().endswith('.zip'):
-                messages.error(request, 'Only .zip files are supported.')
+                messages.error(
+                    request,
+                    'Please choose a .zip file to upload.'
+                )
                 return redirect('analyzer:index')
 
-            tmp_dir = tempfile.mkdtemp(prefix='codegraph_')
-            zip_path = os.path.join(tmp_dir, uploaded.name)
+            if not uploaded.name.lower().endswith('.zip'):
+                messages.error(
+                    request,
+                    'Only .zip files are supported.'
+                )
+                return redirect('analyzer:index')
+
+            max_upload_bytes = int(settings.UPLOAD_MAX_ARCHIVE_BYTES)
+            uploaded_size = getattr(uploaded, 'size', 0) or 0
+            if uploaded_size > max_upload_bytes:
+                messages.error(
+                    request,
+                    'That zip file is too large to upload. The maximum size is '
+                    f'{_format_upload_limit(max_upload_bytes)}.'
+                )
+                return redirect('analyzer:index')
+
+            tmp_dir = tempfile.mkdtemp(
+                prefix='codegraph_'
+            )
+
+            zip_path = os.path.join(
+                tmp_dir,
+                'upload.zip'
+            )
+
             with open(zip_path, 'wb') as f:
                 for chunk in uploaded.chunks():
                     f.write(chunk)
 
-            extract_dir = os.path.join(tmp_dir, 'extracted')
-            os.makedirs(extract_dir, exist_ok=True)
-            _safe_extract(zip_path, extract_dir)
-            root_path = _find_effective_root(extract_dir)
+            extract_dir = os.path.join(
+                tmp_dir,
+                'extracted'
+            )
+
+            os.makedirs(
+                extract_dir,
+                exist_ok=True
+            )
+
+            try:
+                extraction = extract_archive(
+                    zip_path,
+                    extract_dir
+                )
+            except NoPythonFilesError:
+                messages.error(
+                    request,
+                    'No .py files were found in that project — '
+                    'check the zip contains your source code, not just assets.'
+                )
+                return redirect('analyzer:index')
+            except GitHubImportError as exc:
+                messages.error(
+                    request,
+                    exc.user_message
+                )
+                return redirect('analyzer:index')
+
+            root_path = find_effective_root(
+                extraction.extract_dir
+            )
+
             label = uploaded.name
             name = uploaded.name.rsplit('.', 1)[0]
+
         else:
-            messages.error(request, 'Unknown analysis source.')
+
+            messages.error(
+                request,
+                'Unknown analysis source.'
+            )
+
             return redirect('analyzer:index')
 
         has_py_files = any(
@@ -87,19 +163,34 @@ def analyze(request):
             for _, _, files in os.walk(root_path)
             for f in files
         )
+
         if not has_py_files:
-            messages.error(request, 'No .py files were found in that project — check the zip contains your source code, not just assets.')
+
+            messages.error(
+                request,
+                'No .py files were found in that project — '
+                'check the zip contains your source code, not just assets.'
+            )
+
             return redirect('analyzer:index')
 
         try:
+
             result = scan_project(root_path)
+
         except Exception:
-            tb = traceback.format_exc()
-            return render(request, 'analyzer/scan_error.html', {'traceback': tb, 'name': name}, status=200)
+
+            logger.exception('Unexpected error while scanning a project.')
+            messages.error(
+                request,
+                'Something went wrong while analyzing that project. Try again.'
+            )
+            return redirect('analyzer:index')
 
         stats = result['stats']
 
         scan = Scan.objects.create(
+            user=request.user,
             name=name,
             source_label=label,
             total_files=stats['total_files'],
@@ -109,26 +200,121 @@ def analyze(request):
             cycle_count=stats['cycle_count'],
             result_json=result,
         )
-        return redirect('analyzer:graph_detail', pk=scan.pk)
+
+        return redirect(
+            'analyzer:graph_detail',
+            pk=scan.pk
+        )
 
     finally:
+
         if tmp_dir and os.path.isdir(tmp_dir):
-            shutil.rmtree(tmp_dir, ignore_errors=True)
+            shutil.rmtree(
+                tmp_dir,
+                ignore_errors=True
+            )
 
 
+@login_required
+def github_import(request):
+
+    if request.method != 'POST':
+        return redirect('analyzer:index')
+
+    repo_url = request.POST.get('github_url', '')
+
+    try:
+
+        imported = import_github_repository(repo_url)
+        result = imported.scan_result
+        stats = result['stats']
+
+        scan = Scan.objects.create(
+            user=request.user,
+            name=imported.scan_name,
+            source_label=imported.source_label,
+            total_files=stats['total_files'],
+            total_nodes=stats['total_nodes'],
+            total_edges=stats['total_edges'],
+            dead_code_count=stats['dead_code_count'],
+            cycle_count=stats['cycle_count'],
+            result_json=result,
+        )
+
+    except GitHubImportError as exc:
+
+        messages.error(
+            request,
+            exc.user_message
+        )
+        return redirect('analyzer:index')
+
+    except Exception:
+
+        logger.exception(
+            'Unexpected error while importing a GitHub repository.'
+        )
+        messages.error(
+            request,
+            'Something went wrong while importing that GitHub repository. '
+            'Try again.'
+        )
+        return redirect('analyzer:index')
+
+    return redirect(
+        'analyzer:graph_detail',
+        pk=scan.pk
+    )
+
+
+@login_required
 def graph_detail(request, pk):
-    scan = get_object_or_404(Scan, pk=pk)
-    return render(request, 'analyzer/graph.html', {'scan': scan})
+
+    scan = get_object_or_404(
+        Scan,
+        pk=pk,
+        user=request.user
+    )
+
+    return render(
+        request,
+        'analyzer/graph.html',
+        {'scan': scan}
+    )
 
 
+@login_required
 def history(request):
-    scans = Scan.objects.all()
-    return render(request, 'analyzer/index.html', {'recent_scans': scans, 'show_all': True})
+
+    scans = Scan.objects.filter(
+        user=request.user
+    )
+
+    return render(
+        request,
+        'analyzer/index.html',
+        {
+            'recent_scans': scans,
+            'show_all': True
+        }
+    )
 
 
+@login_required
 def delete_scan(request, pk):
-    scan = get_object_or_404(Scan, pk=pk)
+
+    scan = get_object_or_404(
+        Scan,
+        pk=pk,
+        user=request.user
+    )
+
     if request.method == 'POST':
         scan.delete()
-        messages.success(request, 'Scan deleted.')
+
+        messages.success(
+            request,
+            'Scan deleted.'
+        )
+
     return redirect('analyzer:index')
