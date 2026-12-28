@@ -1,0 +1,154 @@
+{% extends 'analyzer/app_base.html' %}
+{% load static %}
+{% block title %}History — CodeGraph{% endblock %}
+{% block meta_description %}Browse and manage your saved CodeGraph repository scans.{% endblock %}
+
+{% block content %}
+<div class="history-page" data-history-page>
+    <header class="history-header">
+        <div>
+            <p class="eyebrow">Workspace archive</p>
+            <h1>Scan history</h1>
+            <p>
+                Reopen any previous analysis or remove scans you no longer need.
+                Each row reflects the graph stored when that scan finished.
+            </p>
+        </div>
+        <a href="{% url 'analyzer:analysis' %}" class="btn btn-primary">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 5v14M5 12h14"/>
+            </svg>
+            New analysis
+        </a>
+    </header>
+
+    {% if recent_scans %}
+    <div class="history-toolbar">
+        <div class="history-search">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="11" cy="11" r="6.5"/>
+                <path d="m16 16 4.5 4.5"/>
+            </svg>
+            <label for="history-search" class="sr-only">Search scans</label>
+            <input type="search" id="history-search" class="input"
+                   placeholder="Search by name or source…"
+                   autocomplete="off" data-history-search>
+        </div>
+        <div class="history-toolbar-right">
+            <label for="history-filter" class="sr-only">Filter scans</label>
+            <select id="history-filter" class="select history-filter" data-history-filter>
+                <option value="all">All scans</option>
+                <option value="findings">With findings</option>
+                <option value="clean">No findings</option>
+            </select>
+            <span class="history-count" data-history-count aria-live="polite">
+                {{ recent_scans|length }} scan{{ recent_scans|length|pluralize }}
+            </span>
+        </div>
+    </div>
+
+    <div class="cg-table-wrap history-table-wrap">
+        <table class="cg-table history-table">
+            <thead>
+                <tr>
+                    <th scope="col">Project</th>
+                    <th scope="col">Scanned</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Files</th>
+                    <th scope="col">Nodes</th>
+                    <th scope="col">Edges</th>
+                    <th scope="col">Dead code</th>
+                    <th scope="col">Cycles</th>
+                    <th scope="col"><span class="sr-only">Actions</span></th>
+                </tr>
+            </thead>
+            <tbody data-history-rows>
+                {% for scan in recent_scans %}
+                <tr data-history-row
+                    data-scan-search="{{ scan.name|lower }} {{ scan.source_label|lower }}"
+                    data-scan-findings="{% if scan.dead_code_count or scan.cycle_count %}1{% else %}0{% endif %}">
+                    <td class="history-cell-project" data-label="Project">
+                        <div class="history-project">
+                            <span class="history-project-name">{{ scan.name }}</span>
+                            <span class="history-project-source">{{ scan.source_label }}</span>
+                        </div>
+                    </td>
+                    <td data-label="Scanned">
+                        <time datetime="{{ scan.created_at|date:'c' }}">{{ scan.created_at|date:"M d, Y · H:i" }}</time>
+                    </td>
+                    <td data-label="Status">
+                        <span class="badge badge-success">Analyzed</span>
+                    </td>
+                    <td data-label="Files" class="history-num">{{ scan.total_files }}</td>
+                    <td data-label="Nodes" class="history-num">{{ scan.total_nodes }}</td>
+                    <td data-label="Edges" class="history-num">{{ scan.total_edges }}</td>
+                    <td data-label="Dead code" class="history-num{% if scan.dead_code_count %} stat-warn{% endif %}">
+                        {{ scan.dead_code_count }}
+                    </td>
+                    <td data-label="Cycles" class="history-num{% if scan.cycle_count %} stat-danger{% endif %}">
+                        {{ scan.cycle_count }}
+                    </td>
+                    <td class="history-cell-actions">
+                        <div class="history-actions">
+                            <a href="{% url 'analyzer:graph_detail' scan.pk %}"
+                               class="btn btn-secondary btn-small">View</a>
+                            <form method="post"
+                                  action="{% url 'analyzer:delete_scan' scan.pk %}"
+                                  class="delete-form"
+                                  data-confirm="Delete this scan?"
+                                  data-confirm-title="Delete scan"
+                                  data-confirm-message="Delete “{{ scan.name }}” and its graph? This cannot be undone."
+                                  data-confirm-label="Delete scan">
+                                {% csrf_token %}
+                                <input type="hidden" name="next" value="history">
+                                <button type="submit" class="btn btn-danger-ghost btn-small"
+                                        aria-label="Delete {{ scan.name }}">Delete</button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        <p class="history-empty-filter" data-history-empty hidden>
+            No scans match your search or filter.
+        </p>
+        {% if is_paginated %}
+        <nav class="history-pagination" aria-label="History pagination">
+            {% if page_obj.has_previous %}
+            <a class="btn btn-secondary btn-small"
+               href="?page={{ page_obj.previous_page_number }}">Previous</a>
+            {% endif %}
+            <span class="history-pagination-status">
+                Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+            </span>
+            {% if page_obj.has_next %}
+            <a class="btn btn-secondary btn-small"
+               href="?page={{ page_obj.next_page_number }}">Next</a>
+            {% endif %}
+        </nav>
+        {% endif %}
+    </div>
+    {% else %}
+    <div class="empty-state-card">
+        <span class="empty-state-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+                <path d="M4 12a8 8 0 1 0 2.3-5.6L4 8.5"/>
+                <path d="M4 4.5v4h4"/>
+                <path d="M12 8v4l3 2"/>
+            </svg>
+        </span>
+        <h2>No scans yet</h2>
+        <p>
+            Analyze a public GitHub repository or upload a ZIP of a Python project.
+            Completed scans will be listed here with their graph statistics.
+        </p>
+        <a href="{% url 'analyzer:analysis' %}" class="btn btn-primary btn-small">Start an analysis</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{% static 'analyzer/js/history.js' %}" defer></script>
+{% endblock %}

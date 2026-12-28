@@ -371,8 +371,8 @@ class AuthenticationRoutingTests(TestCase):
             {
                 'username': 'new-user',
                 'email': 'new@example.com',
-                'password': 'secret',
-                'confirm_password': 'secret',
+                'password': 'Str0ng-Passw0rd!2026',
+                'confirm_password': 'Str0ng-Passw0rd!2026',
             },
             follow=True,
         )
@@ -380,7 +380,7 @@ class AuthenticationRoutingTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, 'Register successfully,Please login')
         user = get_user_model().objects.get(username='new-user')
-        self.assertTrue(user.check_password('secret'))
+        self.assertTrue(user.check_password('Str0ng-Passw0rd!2026'))
 
     def test_registration_password_mismatch_is_rejected(self):
         response = self.client.post(
@@ -403,6 +403,7 @@ class AuthenticationRoutingTests(TestCase):
     def test_protected_routes_redirect_to_login_with_next(self):
         protected = [
             ('analyzer:index', '/analyzer/index/'),
+            ('analyzer:analysis', '/analyzer/analysis/'),
             ('analyzer:history', '/analyzer/history/'),
             ('analyzer:analyze', '/analyzer/analyze/'),
             ('analyzer:github_import', '/analyzer/import/github/'),
@@ -435,9 +436,16 @@ class AuthenticationRoutingTests(TestCase):
 
         index = self.client.get(reverse('analyzer:index'))
         self.assertEqual(index.status_code, 200)
-        self.assertContains(index, 'name="github_url"')
-        self.assertContains(index, 'name="project_zip"')
-        self.assertContains(index, 'name="source" value="sample"')
+        self.assertContains(index, 'data-home-page')
+        self.assertNotContains(index, 'name="github_url"')
+        self.assertNotContains(index, 'name="project_zip"')
+        self.assertNotContains(index, 'name="source" value="sample"')
+
+        analysis = self.client.get(reverse('analyzer:analysis'))
+        self.assertEqual(analysis.status_code, 200)
+        self.assertContains(analysis, 'name="github_url"')
+        self.assertContains(analysis, 'name="project_zip"')
+        self.assertNotContains(analysis, 'name="source" value="sample"')
 
         history = self.client.get(reverse('analyzer:history'))
         self.assertEqual(history.status_code, 200)

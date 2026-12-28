@@ -1,89 +1,485 @@
-{% extends 'analyzer/base.html' %}
-{% load static %}
+{% extends 'analyzer/app_base.html' %}
+{% load static csp %}
 {% block title %}{{ scan.name }} — CodeGraph{% endblock %}
+{% block meta_description %}Private interactive architecture graph for {{ scan.name }}.{% endblock %}
 
 {% block extra_head %}
-<script src="https://unpkg.com/vis-network@9.1.9/standalone/umd/vis-network.min.js"
-        onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/npm/vis-network@9.1.9/standalone/umd/vis-network.min.js';"></script>
+<link rel="stylesheet" href="{% static 'analyzer/css/graph.css' %}">
+<script src="https://unpkg.com/vis-network@9.1.9/standalone/umd/vis-network.min.js"></script>
+<script nonce="{{ request.csp_nonce }}">
+    (function () {
+        if (typeof vis !== 'undefined') return;
+        var fallback = document.createElement('script');
+        fallback.src = 'https://cdn.jsdelivr.net/npm/vis-network@9.1.9/standalone/umd/vis-network.min.js';
+        fallback.async = false;
+        document.write(fallback.outerHTML);
+    })();
+</script>
 {% endblock %}
 
-{% block content %}
-<div class="graph-page">
+{% block app_content_class %}app-content app-content--wide{% endblock %}
 
-    <div class="graph-statsbar">
-        <div class="statsbar-left">
-            <h1 class="graph-title">{{ scan.name }}</h1>
-            <span class="graph-sub">{{ scan.source_label }}</span>
+{% block content %}
+<div class="graph-page" data-graph-page
+     data-scan-id="{{ scan.pk }}"
+     data-user-id="{{ request.user.pk }}"
+     data-scan-name="{{ scan.name }}">
+
+    <header class="graph-header">
+        <div class="graph-heading">
+            <nav class="graph-breadcrumb" aria-label="Breadcrumb">
+                <a href="{% url 'analyzer:index' %}">Home</a>
+                <span aria-hidden="true">/</span>
+                <a href="{% url 'analyzer:analysis' %}">Analysis</a>
+                <span aria-hidden="true">/</span>
+                <span aria-current="page">{{ scan.name }}</span>
+            </nav>
+            <div class="graph-title-row">
+                <h1 class="graph-title">{{ scan.name }}</h1>
+                <span class="badge badge-neutral graph-source-badge">{{ scan.source_label }}</span>
+            </div>
+            <p class="graph-sub">
+                Scanned {{ scan.created_at|date:"M d, Y · H:i" }} &middot; Static AST graph
+            </p>
         </div>
-        <div class="statsbar-stats">
-            <div class="stat-pill"><b id="stat-files"></b>files</div>
-            <div class="stat-pill"><b id="stat-nodes"></b>nodes</div>
-            <div class="stat-pill"><b id="stat-edges"></b>edges</div>
-            <div class="stat-pill stat-pill-warn"><b id="stat-dead"></b>dead code</div>
-            <div class="stat-pill stat-pill-danger"><b id="stat-cycles"></b>circular imports</div>
+
+        <div class="graph-header-actions">
+            <a href="{% url 'analyzer:history' %}" class="btn btn-secondary btn-small">Back to history</a>
+            <form method="post" action="{% url 'analyzer:delete_scan' scan.pk %}"
+                  data-delete-form
+                  class="delete-form"
+                  data-confirm="Delete this scan?"
+                  data-confirm-title="Delete scan"
+                  data-confirm-message="Delete “{{ scan.name }}” and its graph? This cannot be undone."
+                  data-confirm-label="Delete scan">
+                {% csrf_token %}
+                <input type="hidden" name="next" value="history">
+                <button type="submit" class="btn btn-danger-ghost btn-small">Delete scan</button>
+            </form>
         </div>
-        <form method="post" action="{% url 'analyzer:delete_scan' scan.pk %}" onsubmit="return confirm('Delete this scan?');" class="delete-form">
-            {% csrf_token %}
-            <button type="submit" class="btn btn-ghost btn-small">Delete</button>
-        </form>
+    </header>
+
+    <div class="graph-statsbar" aria-label="Scan totals">
+        <div class="graph-stat">
+            <span class="graph-stat-label">Files</span>
+            <b id="stat-files">—</b>
+        </div>
+        <div class="graph-stat">
+            <span class="graph-stat-label">Nodes</span>
+            <b id="stat-nodes">—</b>
+        </div>
+        <div class="graph-stat">
+            <span class="graph-stat-label">Edges</span>
+            <b id="stat-edges">—</b>
+        </div>
+        <div class="graph-stat graph-stat--warn">
+            <span class="graph-stat-label">Dead-code candidates</span>
+            <b id="stat-dead">—</b>
+        </div>
+        <div class="graph-stat graph-stat--danger">
+            <span class="graph-stat-label">Circular imports</span>
+            <b id="stat-cycles">—</b>
+        </div>
     </div>
 
-    <div class="graph-body">
-        <aside class="graph-controls">
-            <div class="control-block">
-                <h3>Search</h3>
-                <input type="text" id="search-input" placeholder="Find a node by name…">
-            </div>
-
-            <div class="control-block">
-                <h3>Node types</h3>
-                <label class="legend-row"><input type="checkbox" class="type-toggle" value="file" checked><span class="dot dot-file"></span>Files</label>
-                <label class="legend-row"><input type="checkbox" class="type-toggle" value="model" checked><span class="dot dot-model"></span>Models</label>
-                <label class="legend-row"><input type="checkbox" class="type-toggle" value="class" checked><span class="dot dot-class"></span>Classes</label>
-                <label class="legend-row"><input type="checkbox" class="type-toggle" value="view" checked><span class="dot dot-view"></span>Views</label>
-                <label class="legend-row"><input type="checkbox" class="type-toggle" value="function" checked><span class="dot dot-function"></span>Functions</label>
-                <label class="legend-row"><input type="checkbox" class="type-toggle" value="method" checked><span class="dot dot-method"></span>Methods</label>
-                <label class="legend-row"><input type="checkbox" class="type-toggle" value="url" checked><span class="dot dot-url"></span>URL routes</label>
-                <label class="legend-row"><input type="checkbox" class="type-toggle" value="test" checked><span class="dot dot-test"></span>Tests</label>
-            </div>
-
-            <div class="control-block">
-                <h3>Edge types</h3>
-                <label class="legend-row"><input type="checkbox" class="edge-toggle" value="import" checked><span class="line line-import"></span>Imports</label>
-                <label class="legend-row"><input type="checkbox" class="edge-toggle" value="call" checked><span class="line line-call"></span>Calls</label>
-                <label class="legend-row"><input type="checkbox" class="edge-toggle" value="inherit" checked><span class="line line-inherit"></span>Inheritance</label>
-                <label class="legend-row"><input type="checkbox" class="edge-toggle" value="relation" checked><span class="line line-relation"></span>Model relations</label>
-                <label class="legend-row"><input type="checkbox" class="edge-toggle" value="url" checked><span class="line line-url"></span>URL routing</label>
-                <label class="legend-row"><input type="checkbox" class="edge-toggle" value="contains"><span class="line line-contains"></span>Structure (contains)</label>
-            </div>
-
-            <div class="control-block">
-                <h3>Highlight</h3>
-                <button class="btn btn-outline btn-small full-width" id="btn-highlight-dead">Highlight dead code</button>
-                <button class="btn btn-outline btn-small full-width" id="btn-highlight-cycles">Highlight circular imports</button>
-                <button class="btn btn-ghost btn-small full-width" id="btn-reset">Reset view</button>
-            </div>
-
-            <div class="control-block" id="cycles-block" style="display:none;">
-                <h3>Circular imports found</h3>
-                <div id="cycles-list"></div>
-            </div>
-        </aside>
-
-        <div class="graph-canvas-wrap">
-            <div id="network-status" class="network-status">Loading graph…</div>
-            <div id="network"></div>
+    <div class="graph-toolbar" role="toolbar" aria-label="Graph controls">
+        <div class="graph-toolbar-left">
+            <button type="button" class="btn btn-secondary btn-small graph-filters-toggle"
+                    data-graph-filters-toggle
+                    aria-controls="graph-controls"
+                    aria-expanded="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 6h16M7 12h10M10 18h4"/>
+                </svg>
+                <span>Filters</span>
+            </button>
+            <span class="graph-toolbar-status" id="graph-toolbar-status" aria-live="polite">
+                Click a module or edge to inspect
+            </span>
         </div>
 
-        <aside class="graph-detail" id="detail-panel">
-            <div class="detail-empty">
-                <p>Click any node to see what it is, its source, and everything
-                   it calls or is called by.</p>
+        <div class="graph-toolbar-actions">
+            <label class="graph-select-wrap" title="Switch layout algorithm">
+                <span class="graph-select-label">Layout</span>
+                <select id="layout-select" class="graph-select" aria-label="Layout algorithm">
+                    <option value="layered" selected>Layered</option>
+                    <option value="grid">Grid</option>
+                    <option value="circular">Circular</option>
+                </select>
+            </label>
+
+            <label class="graph-select-wrap" title="Filter edges by dependency weight">
+                <span class="graph-select-label">Density</span>
+                <select id="density-select" class="graph-select" aria-label="Edge density">
+                    <option value="all" selected>All</option>
+                    <option value="heavy">Heavy (&gt;20)</option>
+                    <option value="medium">Medium (5–20)</option>
+                    <option value="light">Light (1–4)</option>
+                </select>
+            </label>
+
+            <button type="button" class="graph-tool-button graph-tool-button--text graph-tool-button--pill"
+                    id="btn-toggle-orphans"
+                    aria-pressed="false"
+                    title="Show or hide isolated modules with no external edges">
+                <span id="orphan-toggle-label">Show orphans</span>
+            </button>
+
+            <div class="graph-view-switch" role="group" aria-label="Graph exploration level">
+                <button type="button" class="graph-tool-button graph-tool-button--text is-active"
+                        id="btn-view-overview" data-view-mode="overview"
+                        aria-pressed="true"
+                        title="Show high-level repository package overview">
+                    <span>Overview</span>
+                </button>
+                <button type="button" class="graph-tool-button graph-tool-button--text"
+                        id="btn-expand-all" data-view-mode="expanded"
+                        aria-pressed="false"
+                        title="Expand all groups to show individual nodes">
+                    <span>Expand all</span>
+                </button>
+            </div>
+
+            <span class="graph-toolbar-divider" aria-hidden="true"></span>
+
+            <button type="button" class="graph-tool-button graph-tool-button--text"
+                    data-graph-highlight="dead"
+                    title="Highlight dead-code candidates">
+                <span class="toolbar-dot toolbar-dot--warn" aria-hidden="true"></span>
+                <span>Dead code</span>
+            </button>
+            <button type="button" class="graph-tool-button graph-tool-button--text"
+                    data-graph-highlight="cycles"
+                    title="Highlight circular imports">
+                <span class="toolbar-ring" aria-hidden="true"></span>
+                <span>Cycles</span>
+            </button>
+
+            <span class="graph-toolbar-divider" aria-hidden="true"></span>
+
+            <button type="button" class="graph-tool-button" id="btn-zoom-out"
+                    aria-label="Zoom out" title="Zoom out">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 12h14"/>
+                </svg>
+            </button>
+            <span class="zoom-level" id="zoom-level" aria-live="polite">100%</span>
+            <button type="button" class="graph-tool-button" id="btn-zoom-in"
+                    aria-label="Zoom in" title="Zoom in">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 5v14M5 12h14"/>
+                </svg>
+            </button>
+
+            <button type="button" class="graph-tool-button graph-tool-button--text" id="btn-fit"
+                    title="Fit graph to the view">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M9 4H4v5M15 4h5v5M20 15v5h-5M4 15v5h5"/>
+                </svg>
+                <span>Fit view</span>
+            </button>
+            <button type="button" class="graph-tool-button graph-tool-button--text" id="btn-fullscreen"
+                    title="Toggle fullscreen graph view" aria-pressed="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>
+                </svg>
+                <span id="fullscreen-label">Fullscreen</span>
+            </button>
+            <button type="button" class="graph-tool-button graph-tool-button--text" id="btn-reset"
+                    title="Reset selection, search and view">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 12a8 8 0 1 0 2.3-5.6L4 8.5"/>
+                    <path d="M4 4.5v4h4"/>
+                </svg>
+                <span>Reset</span>
+            </button>
+            <button type="button" class="graph-tool-button graph-tool-button--text" id="btn-export"
+                    title="Download the current graph as a PNG">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 4v11"/>
+                    <path d="m8 11 4 4 4-4"/>
+                    <path d="M5 19h14"/>
+                </svg>
+                <span>Export PNG</span>
+            </button>
+
+            <span class="graph-toolbar-divider" aria-hidden="true"></span>
+
+            <button type="button" class="graph-tool-button graph-tool-button--text"
+                    id="btn-detail-toggle" data-detail-toggle
+                    aria-controls="detail-panel" aria-expanded="true"
+                    title="Show or hide node details">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/>
+                    <path d="M14.5 4.5v15"/>
+                </svg>
+                <span>Details</span>
+            </button>
+        </div>
+    </div>
+
+    <div class="graph-body" data-graph-body>
+        <button type="button" class="graph-filters-backdrop"
+                data-graph-filters-backdrop tabindex="-1"
+                aria-label="Close filters"></button>
+
+        <aside class="graph-controls" id="graph-controls" aria-label="Graph filters and search">
+            <div class="graph-controls-head">
+                <div>
+                    <p class="eyebrow">Refine</p>
+                    <h2>Filters &amp; search</h2>
+                </div>
+                <button type="button" class="graph-controls-close"
+                        data-graph-filters-close aria-label="Close filters" title="Close filters">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M6 6l12 12M18 6L6 18"/>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="graph-controls-scroll">
+                <div class="control-block">
+                    <label for="search-input" class="control-title">Search nodes</label>
+                    <div class="graph-search-wrap">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="11" cy="11" r="6.5"/>
+                            <path d="m16 16 4.5 4.5"/>
+                        </svg>
+                        <input type="text" id="search-input" class="input graph-search-input"
+                               placeholder="Find a node by name…"
+                               autocomplete="off" aria-describedby="search-summary">
+                        <button type="button" class="graph-search-clear" id="search-clear"
+                                data-graph-search-clear hidden aria-label="Clear search" title="Clear search">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M7 7l10 10M17 7 7 17"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <p class="control-hint" id="search-summary" data-search-summary aria-live="polite"></p>
+                    <div class="search-matches" id="search-matches" data-search-matches hidden aria-label="Search matches"></div>
+                </div>
+
+                <details class="control-block control-section" open>
+                    <summary class="control-section-summary">
+                        <span class="control-title">Node types</span>
+                        <span class="control-meta" data-type-summary></span>
+                    </summary>
+                    <div class="legend-grid">
+                        <label class="legend-row">
+                            <input type="checkbox" class="type-toggle" value="file" checked>
+                            <span class="dot dot-file"></span>
+                            <span class="legend-name">Files</span>
+                            <span class="legend-count" data-type-count="file"></span>
+                        </label>
+                        <label class="legend-row">
+                            <input type="checkbox" class="type-toggle" value="model" checked>
+                            <span class="dot dot-model"></span>
+                            <span class="legend-name">Models</span>
+                            <span class="legend-count" data-type-count="model"></span>
+                        </label>
+                        <label class="legend-row">
+                            <input type="checkbox" class="type-toggle" value="class" checked>
+                            <span class="dot dot-class"></span>
+                            <span class="legend-name">Classes</span>
+                            <span class="legend-count" data-type-count="class"></span>
+                        </label>
+                        <label class="legend-row">
+                            <input type="checkbox" class="type-toggle" value="view" checked>
+                            <span class="dot dot-view"></span>
+                            <span class="legend-name">Views</span>
+                            <span class="legend-count" data-type-count="view"></span>
+                        </label>
+                        <label class="legend-row">
+                            <input type="checkbox" class="type-toggle" value="function" checked>
+                            <span class="dot dot-function"></span>
+                            <span class="legend-name">Functions</span>
+                            <span class="legend-count" data-type-count="function"></span>
+                        </label>
+                        <label class="legend-row">
+                            <input type="checkbox" class="type-toggle" value="method" checked>
+                            <span class="dot dot-method"></span>
+                            <span class="legend-name">Methods</span>
+                            <span class="legend-count" data-type-count="method"></span>
+                        </label>
+                        <label class="legend-row">
+                            <input type="checkbox" class="type-toggle" value="url" checked>
+                            <span class="dot dot-url"></span>
+                            <span class="legend-name">URL routes</span>
+                            <span class="legend-count" data-type-count="url"></span>
+                        </label>
+                        <label class="legend-row">
+                            <input type="checkbox" class="type-toggle" value="test" checked>
+                            <span class="dot dot-test"></span>
+                            <span class="legend-name">Tests</span>
+                            <span class="legend-count" data-type-count="test"></span>
+                        </label>
+                    </div>
+                </details>
+
+                <details class="control-block control-section" open>
+                    <summary class="control-section-summary">
+                        <span class="control-title">Relationships</span>
+                        <span class="control-meta" data-edge-summary></span>
+                    </summary>
+                    <div class="legend-grid">
+                        <label class="legend-row">
+                            <input type="checkbox" class="edge-toggle" value="import" checked>
+                            <span class="line line-import"></span>
+                            <span class="legend-name">Imports</span>
+                            <span class="legend-count" data-edge-count="import"></span>
+                        </label>
+                        <label class="legend-row">
+                            <input type="checkbox" class="edge-toggle" value="call" checked>
+                            <span class="line line-call"></span>
+                            <span class="legend-name">Calls</span>
+                            <span class="legend-count" data-edge-count="call"></span>
+                        </label>
+                        <label class="legend-row">
+                            <input type="checkbox" class="edge-toggle" value="inherit" checked>
+                            <span class="line line-inherit"></span>
+                            <span class="legend-name">Inheritance</span>
+                            <span class="legend-count" data-edge-count="inherit"></span>
+                        </label>
+                        <label class="legend-row">
+                            <input type="checkbox" class="edge-toggle" value="relation" checked>
+                            <span class="line line-relation"></span>
+                            <span class="legend-name">Model relations</span>
+                            <span class="legend-count" data-edge-count="relation"></span>
+                        </label>
+                        <label class="legend-row">
+                            <input type="checkbox" class="edge-toggle" value="url" checked>
+                            <span class="line line-url"></span>
+                            <span class="legend-name">URL routing</span>
+                            <span class="legend-count" data-edge-count="url"></span>
+                        </label>
+                        <label class="legend-row">
+                            <input type="checkbox" class="edge-toggle" value="contains">
+                            <span class="line line-contains"></span>
+                            <span class="legend-name">Structure</span>
+                            <span class="legend-count" data-edge-count="contains"></span>
+                        </label>
+                    </div>
+                </details>
+
+                <div class="control-block">
+                    <h3 class="control-title">Highlight findings</h3>
+                    <div class="control-actions-stack">
+                        <button type="button" class="btn btn-outline btn-small full-width" id="btn-highlight-dead">
+                            Highlight dead code
+                        </button>
+                        <button type="button" class="btn btn-outline btn-small full-width" id="btn-highlight-cycles">
+                            Highlight circular imports
+                        </button>
+                        <button type="button" class="btn btn-ghost btn-small full-width" id="btn-reset-filters">
+                            Reset filters
+                        </button>
+                    </div>
+                </div>
+
+                <div class="control-block" id="cycles-block" hidden>
+                    <h3 class="control-title">Circular imports found</h3>
+                    <div id="cycles-list" class="cycles-list"></div>
+                </div>
             </div>
         </aside>
+
+        <section class="graph-canvas-wrap" aria-label="Dependency graph">
+            <div class="graph-level-bar" id="graph-level-bar" aria-live="polite">
+                <span class="graph-level-pill" id="graph-level-pill">Level 1 &middot; Architecture overview</span>
+                <span class="graph-level-meta" id="graph-level-meta"></span>
+                <button type="button" class="graph-level-reset" id="btn-collapse-all" hidden>Collapse all</button>
+            </div>
+
+            <div class="graph-edge-legend" aria-label="Dependency weight legend">
+                <div class="edge-legend-row">
+                    <span class="edge-swatch edge-swatch--heavy" aria-hidden="true"></span>
+                    <span>Heavy (&gt;20)</span>
+                </div>
+                <div class="edge-legend-row">
+                    <span class="edge-swatch edge-swatch--medium" aria-hidden="true"></span>
+                    <span>Medium (5–20)</span>
+                </div>
+                <div class="edge-legend-row">
+                    <span class="edge-swatch edge-swatch--light" aria-hidden="true"></span>
+                    <span>Light (1–4)</span>
+                </div>
+                <div class="edge-legend-row">
+                    <span class="edge-swatch edge-swatch--orphan" aria-hidden="true"></span>
+                    <span>Isolated module</span>
+                </div>
+            </div>
+
+            <div id="network-status" class="network-status" role="status" aria-live="polite">Loading graph…</div>
+            <div id="network" role="application"
+                 aria-label="Interactive dependency graph. Click a module to expand, drag to pan, scroll to zoom, or right-click a node for actions."></div>
+
+            <div class="graph-zoom-rail" role="group" aria-label="Zoom controls">
+                <button type="button" class="zoom-rail-btn" id="rail-zoom-in" aria-label="Zoom in" title="Zoom in">+</button>
+                <button type="button" class="zoom-rail-btn" id="rail-zoom-out" aria-label="Zoom out" title="Zoom out">&minus;</button>
+                <button type="button" class="zoom-rail-btn" id="rail-fit" aria-label="Fit view" title="Fit view">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M20 15v5h-5M4 15v5h5"/></svg>
+                </button>
+            </div>
+
+            <div class="graph-minimap" id="graph-minimap-wrap" aria-hidden="true">
+                <canvas id="graph-minimap" width="188" height="118"></canvas>
+            </div>
+
+            <div class="graph-canvas-foot" aria-hidden="true">
+                <span class="canvas-tip"><span class="canvas-key">Click</span> expand / inspect</span>
+                <span class="canvas-tip"><span class="canvas-key">Drag</span> pan</span>
+                <span class="canvas-tip"><span class="canvas-key">Scroll</span> zoom</span>
+            </div>
+        </section>
+
+        <button type="button" class="detail-backdrop" data-detail-backdrop
+                tabindex="-1" aria-label="Close node details"></button>
+
+        <aside class="graph-detail" id="detail-panel" aria-label="Selected node details">
+            <div class="detail-empty detail-guide">
+                <p class="detail-empty-eyebrow">Graph guide</p>
+                <h2>Explore dependencies</h2>
+                <p class="detail-empty-copy">
+                    Click a module card or dependency edge to inspect it. Press Enter in the search box to focus the first matching module.
+                </p>
+                <div class="top-deps-block" id="top-deps-block">
+                    <h3 class="top-deps-heading">Top dependencies</h3>
+                    <div class="top-deps-list" id="top-deps-list">
+                        <p class="rel-empty">Analyzing module relationships…</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <div class="graph-context-menu" id="graph-context-menu"
+         data-graph-context-menu role="menu" aria-label="Node actions" hidden>
+        <button type="button" class="graph-context-item" role="menuitem" data-context-action="inspect">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 12h16M12 4v16"/>
+            </svg>
+            Open details
+        </button>
+        <button type="button" class="graph-context-item" role="menuitem" data-context-action="focus">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="6"/>
+                <path d="M12 3v3M12 18v3M3 12h3M18 12h3"/>
+            </svg>
+            Zoom to node
+        </button>
+        <button type="button" class="graph-context-item" role="menuitem" data-context-action="copy">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="8" y="8" width="11" height="11" rx="2"/>
+                <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>
+            </svg>
+            Copy node ID
+        </button>
     </div>
 </div>
 
-{{ scan.result_json|json_script:"graph-data" }}
-<script src="{% static 'analyzer/js/graph.js' %}"></script>
+{% json_script_nonce scan.result_json "graph-data" %}
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{% static 'analyzer/js/graph.js' %}" defer></script>
 {% endblock %}

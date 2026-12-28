@@ -92,7 +92,9 @@
         if (isOpen) {
             if (!isMobileViewport() || isDrawerOpen()) return;
 
-            lastFocusedElement = document.activeElement;
+            // The drawer is opened from the toolbar button; remember it as the
+            // focus return target even when opened via keyboard/script click.
+            lastFocusedElement = openButton || document.activeElement;
             body.classList.add('drawer-open');
             if (openButton) openButton.setAttribute('aria-expanded', 'true');
 
@@ -114,7 +116,9 @@
         if (openButton) openButton.setAttribute('aria-expanded', 'false');
 
         if (restoreFocus) {
-            var focusTarget = lastFocusedElement || openButton;
+            var focusTarget = lastFocusedElement && document.contains(lastFocusedElement)
+                ? lastFocusedElement
+                : openButton;
             if (focusTarget && typeof focusTarget.focus === 'function') {
                 focusTarget.focus();
             }

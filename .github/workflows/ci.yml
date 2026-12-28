@@ -1,0 +1,164 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master, feature/production-hardening]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Tests (Python + PostgreSQL)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: codegraph
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d codegraph"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      # Suite runs with development-style flags so local-only tests (HTTP
+      # client, static storage) work; production configuration is verified in
+      # the separate production-check job below.
+      DJANGO_DEBUG: "True"
+      DJANGO_ALLOWED_HOSTS: "localhost,127.0.0.1,testserver"
+      DATABASE_URL: "postgresql://postgres:postgres@localhost:5432/codegraph?sslmode=disable"
+      DJANGO_LOG_FORMAT: "console"
+      DJANGO_LOG_LEVEL: "WARNING"
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+          python -m pip check
+
+      - name: Django system checks
+        run: |
+          python manage.py check
+          python manage.py makemigrations --check --dry-run
+
+      - name: Run migrations against PostgreSQL
+        run: |
+          python manage.py migrate --noinput
+          python manage.py migrate --check
+
+      - name: Run Django test suite
+        run: python manage.py test analyzer accounts -v 2
+
+      - name: JavaScript syntax checks
+        run: |
+          find analyzer/static -name '*.js' -print0 | while IFS= read -r -d '' file; do
+            echo "node --check $file"
+            node --check "$file"
+          done
+
+      - name: Verify deploy shell scripts parse
+        run: |
+          for script in deploy/scripts/*.sh; do
+            bash -n "$script"
+          done
+
+      - name: Dependency vulnerability check (non-blocking advisory)
+        continue-on-error: true
+        run: |
+          python -m pip install pip-audit
+          pip-audit -r requirements.txt
+
+  production-check:
+    name: Production configuration + staticfiles + PostgreSQL
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: codegraph
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d codegraph"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      DJANGO_DEBUG: "False"
+      # CI-only placeholder value (not a production credential).
+      DJANGO_SECRET_KEY: "ci-only-not-a-production-secret-7Jp2qLr9Vb3nTf6YkW1sDc8Mh4Gz0aE5uQvNxRyB2jK8mWpL6cZ"
+      DJANGO_ALLOWED_HOSTS: "example.com,localhost,127.0.0.1"
+      DJANGO_CSRF_TRUSTED_ORIGINS: "https://example.com"
+      SITE_URL: "https://example.com"
+      DATABASE_URL: "postgresql://postgres:postgres@localhost:5432/codegraph?sslmode=disable"
+      DJANGO_SECURE_SSL_REDIRECT: "True"
+      DJANGO_SESSION_COOKIE_SECURE: "True"
+      DJANGO_CSRF_COOKIE_SECURE: "True"
+      DJANGO_TRUST_X_FORWARDED_PROTO: "True"
+      DJANGO_TRUST_X_FORWARDED_FOR: "True"
+      DJANGO_SECURE_HSTS_SECONDS: "31536000"
+      DJANGO_SECURE_HSTS_INCLUDE_SUBDOMAINS: "True"
+      DJANGO_SECURE_HSTS_PRELOAD: "True"
+      DJANGO_LOG_FORMAT: "json"
+      DJANGO_LOG_LEVEL: "INFO"
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+          python -m pip check
+
+      - name: Django deployment security checks
+        run: python manage.py check --deploy --fail-level WARNING
+
+      - name: Migration and cache table checks (PostgreSQL)
+        run: |
+          python manage.py makemigrations --check --dry-run
+          python manage.py migrate --noinput
+          python manage.py migrate --check
+          python manage.py createcachetable
+
+      - name: Collect static files with manifest storage
+        run: |
+          python manage.py collectstatic --noinput --clear
+          test -f staticfiles/analyzer/css/tokens.css
+          test -f staticfiles/analyzer/js/graph.js
+          test -f staticfiles/analyzer/js/ui.js
+          test -f staticfiles/staticfiles.json

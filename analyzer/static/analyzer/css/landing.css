@@ -1348,6 +1348,17 @@ html.story-ready .story-step.is-active .story-step-inner {
     min-width: 0;
 }
 
+/* Alternating feature zigzag: odd points keep visual left / copy right;
+   even points place copy left / visual right while preserving the same
+   visual/copy animations and DOM order for mobile stacking. */
+.feature-story.story-point:nth-child(even) .point-visual {
+    order: 2;
+}
+
+.feature-story.story-point:nth-child(even) .point-copy {
+    order: 1;
+}
+
 .feature-index {
     margin: 0 0 14px;
     color: var(--cg-accent-ink);
@@ -3078,6 +3089,12 @@ html.reveal-ready [data-reveal].is-visible {
 
     .story-point .point-visual,
     .story-point .point-copy {
+        order: initial;
+    }
+
+    /* Mobile stacks visual first for every point (including even rows). */
+    .feature-story.story-point:nth-child(even) .point-visual,
+    .feature-story.story-point:nth-child(even) .point-copy {
         order: initial;
     }
 

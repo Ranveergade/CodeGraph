@@ -5,8 +5,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}CodeGraph{% endblock %}</title>
+    <meta name="description" content="{% block meta_description %}Private CodeGraph workspace for mapping Python repositories into interactive architecture graphs.{% endblock %}">
+    <meta name="robots" content="noindex, nofollow">
     <link rel="icon" type="image/svg+xml" href="{% static 'analyzer/favicon.svg' %}">
-    <script>
+    <script nonce="{{ request.csp_nonce }}">
         document.documentElement.classList.add('js');
         try {
             if (localStorage.getItem('cg.appSidebarCollapsed') === '1') {
@@ -46,7 +48,7 @@
             </header>
 
             <main class="app-main" id="main-content" tabindex="-1">
-                <div class="app-content">
+                <div class="{% block app_content_class %}app-content{% endblock %}">
                     {% include 'analyzer/partials/_messages.html' %}
                     {% block content %}{% endblock %}
                 </div>
@@ -54,6 +56,7 @@
         </div>
     </div>
 
+    <script src="{% static 'analyzer/js/ui.js' %}" defer></script>
     <script src="{% static 'analyzer/js/sidebar.js' %}" defer></script>
     {% block extra_scripts %}{% endblock %}
 </body>

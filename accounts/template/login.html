@@ -1,97 +1,67 @@
-
-<!DOCTYPE html>
+{% extends 'auth_base.html' %}
 {% load static %}
-<html>
-<head>
-    <meta charset="UTF-8">
-    <title>Login | Code Graphh</title>
-    <link rel="icon" type="image/svg+xml" href="{% static 'analyzer/favicon.svg' %}">
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+{% block title %}Login — CodeGraph{% endblock %}
+{% block meta_description %}Sign in to your CodeGraph workspace to inspect saved Python architecture graphs.{% endblock %}
 
-        body {
-            min-height: 100vh;
-            background: linear-gradient(135deg, #111827, #2563eb);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
+{% block auth_content %}
+<p class="auth-eyebrow">Welcome to CodeGraph</p>
+<h1 id="auth-heading">Welcome Back</h1>
+<p class="auth-lead">Sign in to continue to your CodeGraph workspace.</p>
 
-        .card {
-            width: 380px;
-            background: white;
-            padding: 35px;
-            border-radius: 18px;
-            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
-        }
+<form method="post" action="{% url 'accounts:login' %}"
+      class="auth-form" data-auth-form>
+    {% csrf_token %}
+    {% if request.GET.next %}
+    <input type="hidden" name="next" value="{{ request.GET.next }}">
+    {% endif %}
 
-        h2 { text-align: center; margin-bottom: 10px; color: #111827; }
-        p { text-align: center; color: #6b7280; margin-bottom: 25px; }
-
-        input {
-            width: 100%;
-            padding: 13px;
-            margin-bottom: 15px;
-            border: 1px solid #d1d5db;
-            border-radius: 10px;
-            outline: none;
-        }
-
-        button {
-            width: 100%;
-            padding: 13px;
-            border: none;
-            border-radius: 10px;
-            background: #2563eb;
-            color: white;
-            font-weight: bold;
-            cursor: pointer;
-        }
-
-        button:hover { background: #1d4ed8; }
-
-        .link {
-            margin-top: 18px;
-            text-align: center;
-        }
-
-        .link a {
-            color: #2563eb;
-            text-decoration: none;
-            font-weight: bold;
-        }
-
-        .msg {
-            background: #fee2e2;
-            color: #991b1b;
-            padding: 10px;
-            border-radius: 8px;
-            margin-bottom: 15px;
-            text-align: center;
-        }
-    </style>
-</head>
-<body>
-
-<div class="card">
-    <h2>Welcome Back</h2>
-    <p>Login to Code Graphh</p>
-
-    {% for message in messages %}
-        <div class="msg">{{ message }}</div>
-    {% endfor %}
-
-    <form method="POST">
-        {% csrf_token %}
-        <input type="text" name="username" placeholder="Username" required>
-        <input type="password" name="password" placeholder="Password" required>
-        <button type="submit">Login</button>
-    </form>
-
-    <div class="link">
-        Don't have an account? <a href="{% url 'accounts:register' %}">Register</a>
+    <div class="field">
+        <label for="login-username" class="field-label">Username</label>
+        <div class="auth-input-wrap">
+            <span class="auth-input-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="8" r="3.5"/>
+                    <path d="M5 20a7 7 0 0 1 14 0"/>
+                </svg>
+            </span>
+            <input type="text" id="login-username" name="username"
+                   class="input auth-input"
+                   placeholder="Enter your username"
+                   autocomplete="username" maxlength="150"
+                   required autofocus>
+        </div>
     </div>
-</div>
 
-</body>
-</html>
+    <div class="field">
+        <label for="login-password" class="field-label">Password</label>
+        <div class="auth-input-wrap auth-input-wrap--password">
+            <span class="auth-input-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                    <rect x="5" y="10" width="14" height="10" rx="2"/>
+                    <path d="M8.5 10V7.5a3.5 3.5 0 0 1 7 0V10"/>
+                </svg>
+            </span>
+            <input type="password" id="login-password" name="password"
+                   class="input auth-input"
+                   placeholder="Enter your password"
+                   autocomplete="current-password"
+                   required>
+            <button type="button" class="auth-reveal" data-password-toggle
+                    aria-controls="login-password" aria-label="Show password"
+                    aria-pressed="false" title="Show password">
+                <span data-password-toggle-label>Show</span>
+            </button>
+        </div>
+    </div>
+
+    <button type="submit" class="btn btn-primary btn-large auth-submit"
+            data-auth-submit data-loading-text="Signing in...">
+        Login
+    </button>
+</form>
+
+<div class="auth-switch">
+    <span>Don't have an account?</span>
+    <a href="{% url 'accounts:register' %}">Create one</a>
+</div>
+{% endblock %}
