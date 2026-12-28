@@ -89,7 +89,7 @@ def _env_list(name: str, default: str = '') -> list[str]:
 # ---------------------------------------------------------------------------
 # Core settings
 # ---------------------------------------------------------------------------
-DEBUG = _env_bool('DJANGO_DEBUG', True)
+DEBUG = _env_bool('DJANGO_DEBUG', False)
 
 DEV_SECRET_KEY = (
     'django-insecure-local-dev-only-7f3c9a1e5b2d4f608c9e1a3b5d7f9c2e4a6b8d0f'
