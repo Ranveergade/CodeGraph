@@ -106,7 +106,7 @@ if not SECRET_KEY:
 
 ALLOWED_HOSTS = _env_list(
     'DJANGO_ALLOWED_HOSTS',
-    'https://code-graph-swart.vercel.app'
+    'code-graph-1qpvspy85-b2f1.vercel.app'
     'localhost,127.0.0.1,[::1]' if DEBUG else '',
 )
 CSRF_TRUSTED_ORIGINS = _env_list('DJANGO_CSRF_TRUSTED_ORIGINS', '')
