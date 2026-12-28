@@ -1,10 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "buildCommand": "python manage.py collectstatic --noinput && python manage.py migrate --noinput && python manage.py createcachetable",
-  "functions": {
-    "codegraph/wsgi.py": {
-      "maxDuration": 300
-    }
-  },
+  "framework": "django",
+  "buildCommand": "python manage.py collectstatic --noinput",
   "regions": ["sin1"]
 }

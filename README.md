@@ -4,8 +4,8 @@
 
 CodeGraph is a Django web application that statically analyzes Python and Django projects and renders their structure as an explorable graph. Import a public GitHub repository or upload a ZIP archive to inspect files, models, views, URLs, call relationships, dead-code candidates, and circular imports.
 
-**Live app:** [codegraphh.onrender.com](https://codegraphh.onrender.com)  
-*(Free hosting may take a moment to wake up on the first request.)*
+**Live app:** [codegraph-xi.vercel.app](https://codegraph-xi.vercel.app/)  
+*(Deployed on Vercel with Neon PostgreSQL.)*
 
 ---
 
