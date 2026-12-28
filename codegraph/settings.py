@@ -89,7 +89,7 @@ def _env_list(name: str, default: str = '') -> list[str]:
 # ---------------------------------------------------------------------------
 # Core settings
 # ---------------------------------------------------------------------------
-DEBUG = _env_bool('DJANGO_DEBUG', False)
+DEBUG = _env_bool('DJANGO_DEBUG', True)
 
 DEV_SECRET_KEY = (
     'django-insecure-local-dev-only-7f3c9a1e5b2d4f608c9e1a3b5d7f9c2e4a6b8d0f'
@@ -104,10 +104,9 @@ if not SECRET_KEY:
             'DJANGO_SECRET_KEY is required when DJANGO_DEBUG=False.'
         )
 
-ALLOWED_HOSTS = 'code-graph-88rbb6qcu-b2f1.vercel.app',_env_list(
+ALLOWED_HOSTS = _env_list(
     'DJANGO_ALLOWED_HOSTS',
-    'code-graph-1qpvspy85-b2f1.vercel.app'
-    'localhost,127.0.0.1,[::1]' if DEBUG else '',
+    'code-graph-swart.vercel.app,localhost,127.0.0.1,[::1]' if DEBUG else ''
 )
 CSRF_TRUSTED_ORIGINS = _env_list('DJANGO_CSRF_TRUSTED_ORIGINS', '')
 
