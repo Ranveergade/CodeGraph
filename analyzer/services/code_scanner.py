@@ -24,7 +24,14 @@ ready to be JSON-serialised and handed to the frontend.
 """
 import ast
 import os
+import time
 from collections import defaultdict
+
+from django.conf import settings
+
+
+class ScanTimeoutError(Exception):
+    """The scanner exceeded its configured wall-clock budget."""
 
 DEFAULT_IGNORE_DIRS = {
     '__pycache__', '.git', 'venv', 'env', '.venv', 'node_modules',
@@ -85,7 +92,7 @@ def _string_const(node):
 
 
 class ProjectScanner:
-    def __init__(self, root_path, ignore_dirs=None):
+    def __init__(self, root_path, ignore_dirs=None, max_seconds=None):
         self.root = root_path
         self.ignore_dirs = ignore_dirs or DEFAULT_IGNORE_DIRS
         self.nodes = {}          # id -> node dict
@@ -95,6 +102,22 @@ class ProjectScanner:
         self.func_by_simplename = defaultdict(list)   # simple name -> [node_id,...]
         self.class_by_name = {}                        # class name -> node_id (first match wins)
         self.errors = []
+        if max_seconds is None:
+            try:
+                max_seconds = int(getattr(settings, 'SCAN_MAX_SECONDS', 120))
+            except Exception:
+                max_seconds = 120
+        self.deadline = (
+            time.monotonic() + max(int(max_seconds), 1)
+            if max_seconds and int(max_seconds) > 0
+            else None
+        )
+
+    def _check_deadline(self):
+        if self.deadline is not None and time.monotonic() > self.deadline:
+            raise ScanTimeoutError(
+                'The project exceeded the configured scan time limit.'
+            )
 
     # ------------------------------------------------------------------ #
     # Pass 0: discover files
@@ -142,6 +165,7 @@ class ProjectScanner:
     # ------------------------------------------------------------------ #
     def pass1_register(self, py_files):
         for path in py_files:
+            self._check_deadline()
             rel = _rel(path, self.root)
             try:
                 with open(path, 'r', encoding='utf-8', errors='replace') as f:
@@ -250,6 +274,7 @@ class ProjectScanner:
                 module_to_rel[f"{root_basename}.{dotted[:-9]}"] = rel
 
         for rel, tree in self.file_trees.items():
+            self._check_deadline()
             file_id = f"file:{rel}"
             try:
                 for node in ast.walk(tree):
@@ -296,6 +321,8 @@ class ProjectScanner:
         # call graph (name-heuristic)
         try:
             self._build_call_graph()
+        except ScanTimeoutError:
+            raise
         except Exception as e:
             self.errors.append(f"call graph error - {e}")
 
@@ -372,6 +399,7 @@ class ProjectScanner:
 
     def _build_call_graph(self):
         for rel, tree in self.file_trees.items():
+            self._check_deadline()
             for node in ast.walk(tree):
                 if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
                     owner_class = None

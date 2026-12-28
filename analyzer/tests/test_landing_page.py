@@ -371,8 +371,8 @@ class AuthenticationRoutingTests(TestCase):
             {
                 'username': 'new-user',
                 'email': 'new@example.com',
-                'password': 'secret',
-                'confirm_password': 'secret',
+                'password': 'Str0ng-Passw0rd!2026',
+                'confirm_password': 'Str0ng-Passw0rd!2026',
             },
             follow=True,
         )
@@ -380,7 +380,7 @@ class AuthenticationRoutingTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, 'Register successfully,Please login')
         user = get_user_model().objects.get(username='new-user')
-        self.assertTrue(user.check_password('secret'))
+        self.assertTrue(user.check_password('Str0ng-Passw0rd!2026'))
 
     def test_registration_password_mismatch_is_rejected(self):
         response = self.client.post(

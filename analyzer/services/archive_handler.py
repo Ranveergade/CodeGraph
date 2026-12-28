@@ -33,6 +33,7 @@ import logging
 import os
 import shutil
 import stat
+import time
 import urllib.parse
 import zipfile
 import zlib
@@ -257,14 +258,28 @@ def _read_limits() -> dict:
         'max_path_length': int(
             getattr(settings, 'GITHUB_IMPORT_MAX_PATH_LENGTH', 512)
         ),
+        'max_seconds': int(
+            getattr(settings, 'GITHUB_IMPORT_MAX_EXTRACTION_SECONDS', 120)
+        ),
     }
 
 
-def _validate_archive(zf: zipfile.ZipFile, limits: dict):
+def _check_deadline(deadline: float | None) -> None:
+    if deadline is not None and time.monotonic() > deadline:
+        raise ArchiveLimitError(
+            'That archive took too long to process and exceeded the import '
+            'time limit.'
+        )
+
+
+def _validate_archive(
+    zf: zipfile.ZipFile, limits: dict, deadline: float | None = None
+):
     """
     First pass: validate every entry before writing anything to disk.
     Returns the list of selected `(ZipInfo, parts)` regular `.py` files.
     """
+    _check_deadline(deadline)
     infos = zf.infolist()
     if len(infos) > limits['max_entries']:
         raise ArchiveLimitError(
@@ -275,6 +290,7 @@ def _validate_archive(zf: zipfile.ZipFile, limits: dict):
     seen = {}
     selected = []
     for info in infos:
+        _check_deadline(deadline)
         parts = _validate_member_path(info, limits['max_path_length'])
         skip_symlink = _validate_member_type(info)
         _validate_member_encoding(info)
@@ -338,11 +354,14 @@ def _is_within(base_real: str, target_real: str) -> bool:
     return os.path.normcase(common) == os.path.normcase(base_real)
 
 
-def _extract_files(zf, base_real: str, selected, limits: dict) -> ExtractionResult:
+def _extract_files(
+    zf, base_real: str, selected, limits: dict, deadline: float | None = None
+) -> ExtractionResult:
     """Second pass: stream selected `.py` files into the empty destination."""
     total_written = 0
 
     for info, parts in selected:
+        _check_deadline(deadline)
         target = os.path.realpath(os.path.join(base_real, *parts))
         if target == base_real or not _is_within(base_real, target):
             raise _unsafe_path_error()
@@ -366,6 +385,7 @@ def _extract_files(zf, base_real: str, selected, limits: dict) -> ExtractionResu
         with handle:
             with zf.open(info, 'r') as source:
                 while True:
+                    _check_deadline(deadline)
                     chunk = source.read(EXTRACTION_CHUNK_SIZE)
                     if not chunk:
                         break
@@ -438,12 +458,15 @@ def extract_archive(zip_path: str, destination_dir: str) -> ExtractionResult:
         raise ValueError('destination_dir must be empty')
 
     limits = _read_limits()
+    deadline = time.monotonic() + max(int(limits['max_seconds']), 1)
 
     try:
         try:
             with zipfile.ZipFile(zip_path) as zf:
-                selected = _validate_archive(zf, limits)
-                return _extract_files(zf, base_real, selected, limits)
+                selected = _validate_archive(zf, limits, deadline)
+                return _extract_files(
+                    zf, base_real, selected, limits, deadline
+                )
         except (
             zipfile.BadZipFile,
             zipfile.LargeZipFile,

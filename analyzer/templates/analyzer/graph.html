@@ -1,11 +1,20 @@
 {% extends 'analyzer/app_base.html' %}
-{% load static %}
+{% load static csp %}
 {% block title %}{{ scan.name }} — CodeGraph{% endblock %}
+{% block meta_description %}Private interactive architecture graph for {{ scan.name }}.{% endblock %}
 
 {% block extra_head %}
 <link rel="stylesheet" href="{% static 'analyzer/css/graph.css' %}">
-<script src="https://unpkg.com/vis-network@9.1.9/standalone/umd/vis-network.min.js"
-        onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/npm/vis-network@9.1.9/standalone/umd/vis-network.min.js';"></script>
+<script src="https://unpkg.com/vis-network@9.1.9/standalone/umd/vis-network.min.js"></script>
+<script nonce="{{ request.csp_nonce }}">
+    (function () {
+        if (typeof vis !== 'undefined') return;
+        var fallback = document.createElement('script');
+        fallback.src = 'https://cdn.jsdelivr.net/npm/vis-network@9.1.9/standalone/umd/vis-network.min.js';
+        fallback.async = false;
+        document.write(fallback.outerHTML);
+    })();
+</script>
 {% endblock %}
 
 {% block app_content_class %}app-content app-content--wide{% endblock %}
@@ -37,12 +46,12 @@
         <div class="graph-header-actions">
             <a href="{% url 'analyzer:history' %}" class="btn btn-secondary btn-small">Back to history</a>
             <form method="post" action="{% url 'analyzer:delete_scan' scan.pk %}"
+                  data-delete-form
                   class="delete-form"
                   data-confirm="Delete this scan?"
                   data-confirm-title="Delete scan"
                   data-confirm-message="Delete “{{ scan.name }}” and its graph? This cannot be undone."
-                  data-confirm-label="Delete scan"
-                  onsubmit="return window.cgConfirmForm ? window.cgConfirmForm(event, this) : window.confirm('Delete this scan?');">
+                  data-confirm-label="Delete scan">
                 {% csrf_token %}
                 <input type="hidden" name="next" value="history">
                 <button type="submit" class="btn btn-danger-ghost btn-small">Delete scan</button>
@@ -468,7 +477,7 @@
     </div>
 </div>
 
-{{ scan.result_json|json_script:"graph-data" }}
+{% json_script_nonce scan.result_json "graph-data" %}
 {% endblock %}
 
 {% block extra_scripts %}

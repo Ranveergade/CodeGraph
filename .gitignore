@@ -1,21 +1,36 @@
+# Python bytecode and environments
 __pycache__/
 *.pyc
-db.sqlite3
-media/
+*.pyo
 .venv/
 venv/
 *.egg-info/
-CodeGraph_UI_Design_System.md
-CodeGraph_visual_Design_System_v2.md
-DECISIONS.md
-LEARNING_NOTES.md
-NEXT_SESSION.md
-PHASE_1_REPORT.md
-PHASE_2_REPORT.md
-PHASE_2_STORY_REPORT.md
-PHASE_REPORT.md
-UI_DIRECTION_UPDATE.md
-UI_REDESIGN_AUDIT.md
-CODEGRAPH_GRAPH_REDESIGN_REPORT.md
-CODEGRAPH_UI_REDESIGN_REPORT.md
-CODEGRAPH_UI_REDESIGN_AUDIT.md
+
+# Local database and runtime data
+db.sqlite3
+*.sqlite3-journal
+*.sqlite3-wal
+*.sqlite3-shm
+media/
+staticfiles/
+backups/
+
+# Environment files (keep the placeholder example)
+.env
+.env.*
+!.env.example
+
+# Test, coverage and tooling caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.log
+
+# Local notes and planning documents (not part of the app)
+notes/
+
+# OS/editor clutter
+.DS_Store
+Thumbs.db

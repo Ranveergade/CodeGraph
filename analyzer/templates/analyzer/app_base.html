@@ -5,8 +5,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}CodeGraph{% endblock %}</title>
+    <meta name="description" content="{% block meta_description %}Private CodeGraph workspace for mapping Python repositories into interactive architecture graphs.{% endblock %}">
+    <meta name="robots" content="noindex, nofollow">
     <link rel="icon" type="image/svg+xml" href="{% static 'analyzer/favicon.svg' %}">
-    <script>
+    <script nonce="{{ request.csp_nonce }}">
         document.documentElement.classList.add('js');
         try {
             if (localStorage.getItem('cg.appSidebarCollapsed') === '1') {

@@ -1,6 +1,7 @@
 {% extends 'auth_base.html' %}
 {% load static %}
 {% block title %}Login — CodeGraph{% endblock %}
+{% block meta_description %}Sign in to your CodeGraph workspace to inspect saved Python architecture graphs.{% endblock %}
 
 {% block auth_content %}
 <p class="auth-eyebrow">Welcome to CodeGraph</p>
@@ -10,6 +11,9 @@
 <form method="post" action="{% url 'accounts:login' %}"
       class="auth-form" data-auth-form>
     {% csrf_token %}
+    {% if request.GET.next %}
+    <input type="hidden" name="next" value="{{ request.GET.next }}">
+    {% endif %}
 
     <div class="field">
         <label for="login-username" class="field-label">Username</label>

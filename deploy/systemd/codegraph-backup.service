@@ -1,0 +1,12 @@
+[Unit]
+Description=Back up the CodeGraph PostgreSQL database and media artifacts
+After=postgresql.service
+
+[Service]
+Type=oneshot
+User=codegraph
+Group=codegraph
+EnvironmentFile=/etc/codegraph/codegraph.env
+ExecStart=/opt/codegraph/current/deploy/scripts/backup.sh
+Nice=10
+IOSchedulingClass=idle

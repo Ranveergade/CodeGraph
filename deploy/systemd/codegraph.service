@@ -1,0 +1,30 @@
+[Unit]
+Description=CodeGraph Django application (Gunicorn)
+After=network.target postgresql.service
+Wants=postgresql.service
+
+[Service]
+Type=simple
+User=codegraph
+Group=codegraph
+WorkingDirectory=/opt/codegraph/current
+EnvironmentFile=/etc/codegraph/codegraph.env
+ExecStart=/opt/codegraph/venv/bin/gunicorn --config /opt/codegraph/current/deploy/gunicorn.conf.py codegraph.wsgi:application
+ExecReload=/bin/kill -s HUP $MAINPID
+KillMode=mixed
+TimeoutStopSec=45
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+LimitNOFILE=65535
+
+[Install]
+WantedBy=multi-user.target

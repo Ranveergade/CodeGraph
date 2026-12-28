@@ -180,4 +180,19 @@
     window.cgConfirm = openConfirm;
     window.cgConfirmForm = confirmForm;
     window.cgToast = toast;
+
+    // CSP-safe replacement for inline onsubmit handlers on destructive forms.
+    document.addEventListener('submit', function (event) {
+        var form = event.target;
+        if (!form || !form.matches || !form.matches('form[data-confirm]')) return;
+        if (form.dataset.cgSubmitting === '1') {
+            event.preventDefault();
+            return;
+        }
+        if (form.dataset.cgConfirmed === '1') {
+            delete form.dataset.cgConfirmed;
+            return;
+        }
+        confirmForm(event, form);
+    });
 })();

@@ -2173,6 +2173,24 @@
 }
 
 /* -------------------------------------------------------------------------
+   History pagination
+   ------------------------------------------------------------------------- */
+
+.history-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 18px;
+    flex-wrap: wrap;
+}
+
+.history-pagination-status {
+    font-size: 0.85rem;
+    color: var(--cg-text-muted, #5c5c5c);
+}
+
+/* -------------------------------------------------------------------------
    Reduced motion
    ------------------------------------------------------------------------- */
 

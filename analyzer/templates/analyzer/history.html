@@ -1,6 +1,7 @@
 {% extends 'analyzer/app_base.html' %}
 {% load static %}
 {% block title %}History — CodeGraph{% endblock %}
+{% block meta_description %}Browse and manage your saved CodeGraph repository scans.{% endblock %}
 
 {% block content %}
 <div class="history-page" data-history-page>
@@ -97,8 +98,7 @@
                                   data-confirm="Delete this scan?"
                                   data-confirm-title="Delete scan"
                                   data-confirm-message="Delete “{{ scan.name }}” and its graph? This cannot be undone."
-                                  data-confirm-label="Delete scan"
-                                  onsubmit="return window.cgConfirmForm ? window.cgConfirmForm(event, this) : window.confirm('Delete this scan?');">
+                                  data-confirm-label="Delete scan">
                                 {% csrf_token %}
                                 <input type="hidden" name="next" value="history">
                                 <button type="submit" class="btn btn-danger-ghost btn-small"
@@ -113,6 +113,21 @@
         <p class="history-empty-filter" data-history-empty hidden>
             No scans match your search or filter.
         </p>
+        {% if is_paginated %}
+        <nav class="history-pagination" aria-label="History pagination">
+            {% if page_obj.has_previous %}
+            <a class="btn btn-secondary btn-small"
+               href="?page={{ page_obj.previous_page_number }}">Previous</a>
+            {% endif %}
+            <span class="history-pagination-status">
+                Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+            </span>
+            {% if page_obj.has_next %}
+            <a class="btn btn-secondary btn-small"
+               href="?page={{ page_obj.next_page_number }}">Next</a>
+            {% endif %}
+        </nav>
+        {% endif %}
     </div>
     {% else %}
     <div class="empty-state-card">
