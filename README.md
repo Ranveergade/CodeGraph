@@ -1,4 +1,4 @@
-# CodeGraph
+# CodeGrapH
 
 **Turn a Python codebase into an interactive architecture graph.**
 
@@ -9,7 +9,8 @@ CodeGraph is a Django web application that statically analyzes Python and Django
 
 ---
 
-## Features
+## Features 
+
 
 - **Two ways to analyze a project**
   - Import a public GitHub repository by URL, optionally targeting a branch with `/tree/<branch>`.
