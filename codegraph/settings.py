@@ -104,7 +104,7 @@ if not SECRET_KEY:
             'DJANGO_SECRET_KEY is required when DJANGO_DEBUG=False.'
         )
 
-ALLOWED_HOSTS = _env_list(
+ALLOWED_HOSTS = 'code-graph-88rbb6qcu-b2f1.vercel.app',_env_list(
     'DJANGO_ALLOWED_HOSTS',
     'code-graph-1qpvspy85-b2f1.vercel.app'
     'localhost,127.0.0.1,[::1]' if DEBUG else '',
